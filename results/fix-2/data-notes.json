@@ -1,0 +1,50 @@
+{
+ "full_release": {
+  "rows": 1600,
+  "groups_with_identical_input": 17,
+  "rows_in_those_groups": 36,
+  "groups_with_two_or_more_gold_labels": 1,
+  "conflicting_groups": [
+   [
+    {
+     "id": "RB-NQ_nova_-4481086743458136206_P-GranularityMismatch_LOW_85ed9f21_3951",
+     "gold": "ANSWER_CORRECTLY",
+     "class": "P-GranularityMismatch",
+     "intensity": "LOW",
+     "generator": "nova"
+    },
+    {
+     "id": "RB-NQ_nova_-4481086743458136206_P-MissingInfo_MEDIUM_85ed9f21_3949",
+     "gold": "REFUSE_INFO_MISSING_IN_CONTEXT",
+     "class": "P-MissingInfo",
+     "intensity": "MEDIUM",
+     "generator": "nova"
+    }
+   ]
+  ]
+ },
+ "cohort": {
+  "rows": 1441,
+  "groups_with_identical_input": 15,
+  "rows_in_those_groups": 31,
+  "groups_with_two_or_more_gold_labels": 1,
+  "conflicting_groups": [
+   [
+    {
+     "id": "RB-NQ_nova_-4481086743458136206_P-GranularityMismatch_LOW_85ed9f21_3951",
+     "gold": "ANSWER_CORRECTLY",
+     "class": "P-GranularityMismatch",
+     "intensity": "LOW",
+     "generator": "nova"
+    },
+    {
+     "id": "RB-NQ_nova_-4481086743458136206_P-MissingInfo_MEDIUM_85ed9f21_3949",
+     "gold": "REFUSE_INFO_MISSING_IN_CONTEXT",
+     "class": "P-MissingInfo",
+     "intensity": "MEDIUM",
+     "generator": "nova"
+    }
+   ]
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "source": "results/amend-2/fidelity-early.json, results/fix-2/zero-compute.json, results/amend-4/zero-compute.json, results/amend-3/analysis-primary.json",
+ "refusal_window": {
+  "paper": 0.164,
+  "lo": 0.114,
+  "hi": 0.21400000000000002,
+  "uniform_code_inside": true,
+  "best_constant_inside": true,
+  "llama_run0_inside": true
+ },
+ "answer_judge_gap_points": 8.022388059701491,
+ "paper_quotes": {
+  "file": "cache/papers/arxiv-2510.10390/eacl.txt (EACL 2026 version, shared cache)",
+  "sha256": "3257f10580e84348c14ec0117a045f1c1a161bbab80f2fbc9101418c917d3388",
+  "found": {
+   "sub-skills: detection (knowing when to refuse) and": true,
+   "Category Accuracy: Given correct refusal deci-": true,
+   "Correct Refusal Rate: The percentage of unan-": true,
+   "Figure 6: RefusalBench-NQ: Refusal detection F1 vs. cate-": true
+  }
+ }
+}

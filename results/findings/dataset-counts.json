@@ -1,0 +1,6 @@
+{
+ "source": "released RefusalBench-NQ via src/rb/data.py load_rows (sha256 checked)",
+ "n_rows": 1600,
+ "answerable": 536,
+ "unanswerable": 1064
+}

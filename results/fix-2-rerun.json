@@ -1,0 +1,67 @@
+{
+ "label": "clean rerun",
+ "scope": "fix round 2 zero-compute results (scripts/fix2_zero_compute.py: cell counts, second-judge answer accuracy, invalid-label sensitivity, FRR and MRR, joint margin probability) rerun into a new directory. No model output is regenerated: the script reads existing judge files. The AMENDMENT-3 Llama analysis is not covered (no Llama reply existed). The earlier clean rerun of tier 1 generation and the sealed analysis is results/rerun.json.",
+ "environment": "venv rerun/env-fix2/.venv (new, from environment/uv.lock); fresh tree results/rerun-fix2/tree with byte copies of the sealed files and inputs only; PYTHONDONTWRITEBYTECODE=1, HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1, PYTHONHASHSEED=0, empty HF_HOME",
+ "commands": [
+  "python3 rerun/rerun_fix2.py --venv rerun/env-fix2/.venv",
+  "rerun/env-fix2/.venv/bin/python results/rerun-fix2/tree/scripts/fix2_zero_compute.py"
+ ],
+ "copied_files": {
+  "AMENDMENT-1.md": "119bd8f7860efd35b6db7aa2f6a8f7935500202a7bb32e995279e05bee22466d",
+  "AMENDMENT-2.md": "bc450cb9c2dcbc6bf778686bc0a22a5ccafbe069e872dc3a3b3ab18c02886433",
+  "AMENDMENT-3.md": "82c660ca236d7770148c7525cac9290944245cffb95194ec6bb210f3b5bee06f",
+  "PROTOCOL.md": "3bef82272f1a8769b1ba6b94eea2b0fe4494db720ea7a35c6028260c84936917",
+  "environment/pyproject.toml": "13e39db64c11477a1a20386b0e6dede564cfec9042074819d4cedc8bb68aea70",
+  "environment/uv.lock": "74e97fa60b143eb78ba66acbba0c90ab360a85f750276a6c7be4ee10a1cb0d08",
+  "results/amend-1/freeze.json": "9179c43bbdd00f3d64308e0e3ba138e46a3bbbe8d33036cc03a60234399cf0a2",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-judged.jsonl": "a63bf7d6ca7b3c68d3d9d3235a31599ddae31231a9d095899a463bc4b6e00c01",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-judged.jsonl": "ebce652b5d4b3cdf00e2d12168d0d1c2d768c0d5b1d0dc9e659dfa433af362f7",
+  "results/amend-2/freeze.json": "3f15d65637dafa25d532b27dfce5e9ff716940acd02fd45311a8ec86f5cd0f7d",
+  "results/amend-2/olmo2-7b-dpo-s0-dev-judged.jsonl": "c3797b43b1eb4cf83335bb4fe75796dac3f019f1e4fed3f0363592abf5f74a97",
+  "results/amend-2/rejudge/olmo2-7b-dpo-s0-cohort-gemma.jsonl": "1d6ada12fc1357f307a086a48496f5e61c9f2698f8025dd1763fa70856aa836f",
+  "results/amend-2/rejudge/olmo2-7b-dpo-s0-dev-gemma.jsonl": "c056d36c59df1913c68fbaab5a784ce35205ee23e0d7ea65ca56f60bacd43f4a",
+  "results/amend-2/rejudge/olmo2-7b-dpo-s1-cohort-gemma.jsonl": "548059b8428ad115d32a13f6b644f46a989aa58cb25a66439baced706ce0cab1",
+  "results/amend-3/freeze.json": "d33537ce0b5dab8624533033d91886d53a82a7b1a1f8434845a0a6b0e86bbc8b",
+  "results/extension/analysis.json": "0f84dfa2888e28bfe78b8586b06b256d9bc36389beffc00354781790e83e9879",
+  "results/freeze.json": "368cb6a3ebc5ce58d827e1d5d66ee537f82cda588272a4ee437fc73d9c49af56",
+  "scripts/amend2_driver.py": "38f580205dfee859a190bc4cb9fc973587419e96a294965dc439cae6d8c5df05",
+  "scripts/amend3_driver.py": "2e62dae99d408d5a50185431fac3be4d8ab7ae0bdde03db2757f0ec2cc635a5d",
+  "scripts/analyze.py": "74fc5ef990d1fdbbee8bbc464d439f7643a665de57e14fe8a3733bad5cd2d0fc",
+  "scripts/analyze_amend1.py": "c55ad4895a0204b67a76e8a00e8bd21a8ed2e45df3e92130ced1768ddb5b8719",
+  "scripts/analyze_amend2.py": "d419277c921a417d233e951b4176574366d05e7cb9ab03e163c3da5d5a06e20e",
+  "scripts/analyze_amend3.py": "77e7e25a54c097ced4e8c2d0d88e8acf672b37c0f6503670860c8e60814422cd",
+  "scripts/fetch_models.py": "998a9e6229c558fcb745c3c4f9604a675294764cecd178891724876ec16deee6",
+  "scripts/fix2_zero_compute.py": "eca8392df0a7121dea3a57a98366891698e08663d734e7d3bf56fbdaf9292d95",
+  "scripts/power_check.py": "09cc72a79b99915ac7a41baa42debb055b837a402a9d6c57f174431579ce12fb",
+  "scripts/rejudge_amend2.py": "a8639f58261961b45179ef6808b9cfe0e8322ab01ad8627bdf5d812cc768e057",
+  "scripts/rejudge_amend3.py": "35a664bbd6da9965be5955d1b7d39ae2d517160816857f0a13a60a011db17877",
+  "scripts/resume_amend1.py": "d603080457964601b68e73b134decbcf7a7df3ff7ce8a3dd39d80cd892ed5c83",
+  "scripts/run_dev.py": "f1177fa6d271b2e0bab9d4dea7a21ee6bfbb41645a09d606357f7659ad2b6f42",
+  "scripts/run_sealed.py": "18b65638329c175f709fbb9abb66c7e8edf1e64baab39de25edaac83426ed392",
+  "src/rb/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/rb/cli.py": "9efbc042b2e12ddd26b137b18ee6ad1be3518ca25616a6f29102901ebe576626",
+  "src/rb/data.py": "f70ac0d89c17dc86db15dbd59fef7442a8784db5cb3d15931bc4fe04d3f06b65",
+  "src/rb/generate.py": "4f8f293737101800328b589dfbaeb9bd68434b0297dbd992e0f83df0574975a2",
+  "src/rb/prompts.py": "a79941aa3871be536105b64008d79e89630768ca0f3df9739b0d8087441e3392",
+  "src/rb/score.py": "ba32a1ba99f8df19d76194e849e0fe94a4c08de8f8ac79a2ba18f3f27bc59b4c",
+  "src/rb/stats.py": "b95735f8aeaa6436428e7ebd316ff7467de1e4b50c5d492a983119a08da0efb0",
+  "tests/test_rb.py": "0b6c876aaa0f474a4aa0f1bc788a55da8fe1801dfe74a5993fa2ba4fd657f088"
+ },
+ "compared": [
+  "results/fix-2/zero-compute.json vs results/rerun-fix2/tree/results/fix-2/zero-compute.json: every leaf field"
+ ],
+ "excluded_fields": [],
+ "tolerances": {
+  "zero-compute.json": "exact"
+ },
+ "observed": {
+  "leaf_fields_compared": 477,
+  "fields_differing": 0,
+  "exit_code": 0,
+  "seconds": 30.7,
+  "first_sha256": "6ff407fa39356c30dcae84a45684c0927908ea978f4f8d0b32997e0725a9a591",
+  "rerun_sha256": "6ff407fa39356c30dcae84a45684c0927908ea978f4f8d0b32997e0725a9a591"
+ },
+ "matched": true,
+ "differences": []
+}

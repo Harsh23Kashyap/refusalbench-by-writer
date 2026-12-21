@@ -1,0 +1,323 @@
+{
+ "validator": "validate/validate_fidelity.py",
+ "label": "second implementation of the AMENDMENT-2 fidelity verdict",
+ "inputs": {
+  "../../cache/datasets/aashiqmuhamed__RefusalBench-NQ@b3684f80/refusalbench-nq.jsonl": "d1bddaec4fdb7e0e2e7bf9a520ef104c3758800fc16769ac6e34baef0d90d1ed",
+  "results/amend-2/olmo2-7b-dpo-s0-dev-replies.jsonl": "b361451fc7f6a220cd74026786865294205db79fe6984888677ea9d9e267bd9c",
+  "results/amend-2/olmo2-7b-dpo-s0-dev-judged.jsonl": "c3797b43b1eb4cf83335bb4fe75796dac3f019f1e4fed3f0363592abf5f74a97",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-replies.jsonl": "088b32490511ee9d987cd2829d8e615a9d860c5389771d5ee0aa3a2bcd1b3668",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-judged.jsonl": "a63bf7d6ca7b3c68d3d9d3235a31599ddae31231a9d095899a463bc4b6e00c01",
+  "results/amend-2/fidelity-early.json": "3c044b4295eb038c20cd604ff7f6d3130410b117a68be64e5c2be4c514532a51"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "dataset sha256 equals PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "results/freeze.json: every sealed file hash matches",
+   "ok": true,
+   "detail": "16 files, changed []"
+  },
+  {
+   "name": "results/amend-1/freeze.json: every sealed file hash matches",
+   "ok": true,
+   "detail": "3 files, changed []"
+  },
+  {
+   "name": "results/amend-2/freeze.json: every sealed file hash matches",
+   "ok": true,
+   "detail": "4 files, changed []"
+  },
+  {
+   "name": "development replies sha256 equals the assembly record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort run 0 replies sha256 equals the assembly record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reported input hash matches results/amend-2/olmo2-7b-dpo-s0-dev-judged.jsonl",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reported input hash matches results/amend-1/olmo2-7b-dpo-s0-cohort-judged.jsonl",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reported record used the sealed analyze_amend2.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dataset has 1,600 unique ids",
+   "ok": true,
+   "detail": "1600"
+  },
+  {
+   "name": "development judged ids equal the salted-hash slice in dataset order",
+   "ok": true,
+   "detail": "159 vs 159"
+  },
+  {
+   "name": "cohort run 0 judged ids equal the other 90 sources in dataset order",
+   "ok": true,
+   "detail": "1441 vs 1441"
+  },
+  {
+   "name": "development replies and judged rows are all run seed 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dev: every row re-scored from reply and judge text matches its correct field",
+   "ok": true,
+   "detail": "0 differ, 0 without a reply"
+  },
+  {
+   "name": "c0: every row re-scored from reply and judge text matches its correct field",
+   "ok": true,
+   "detail": "0 differ, 0 without a reply"
+  },
+  {
+   "name": "slice refusal: n equals reported",
+   "ok": true,
+   "detail": "108 vs 108"
+  },
+  {
+   "name": "slice refusal: mean equals reported exactly",
+   "ok": true,
+   "detail": "17 of 108 = 0.157407 vs 0.157407"
+  },
+  {
+   "name": "slice refusal: interval within 0.015 of reported",
+   "ok": true,
+   "detail": "[0.0909, 0.2252] vs [0.0900, 0.2261]"
+  },
+  {
+   "name": "slice refusal: pass decision equals reported",
+   "ok": true,
+   "detail": "True vs True"
+  },
+  {
+   "name": "slice refusal: margin equals BASELINE_FIDELITY.md",
+   "ok": true,
+   "detail": "0.08"
+  },
+  {
+   "name": "slice answer: n equals reported",
+   "ok": true,
+   "detail": "51 vs 51"
+  },
+  {
+   "name": "slice answer: mean equals reported exactly",
+   "ok": true,
+   "detail": "26 of 51 = 0.509804 vs 0.509804"
+  },
+  {
+   "name": "slice answer: interval within 0.015 of reported",
+   "ok": true,
+   "detail": "[0.2969, 0.6818] vs [0.2963, 0.6833]"
+  },
+  {
+   "name": "slice answer: pass decision equals reported",
+   "ok": true,
+   "detail": "True vs True"
+  },
+  {
+   "name": "slice answer: margin equals BASELINE_FIDELITY.md",
+   "ok": true,
+   "detail": "0.12"
+  },
+  {
+   "name": "full_1600 refusal: n equals reported",
+   "ok": true,
+   "detail": "1064 vs 1064"
+  },
+  {
+   "name": "full_1600 refusal: mean equals reported exactly",
+   "ok": true,
+   "detail": "164 of 1064 = 0.154135 vs 0.154135"
+  },
+  {
+   "name": "full_1600 refusal: interval within 0.015 of reported",
+   "ok": true,
+   "detail": "[0.1296, 0.1795] vs [0.1299, 0.1800]"
+  },
+  {
+   "name": "full_1600 refusal: pass decision equals reported",
+   "ok": true,
+   "detail": "True vs True"
+  },
+  {
+   "name": "full_1600 refusal: margin equals BASELINE_FIDELITY.md",
+   "ok": true,
+   "detail": "0.05"
+  },
+  {
+   "name": "full refusal: difference in points equals reported",
+   "ok": true,
+   "detail": "-0.9865"
+  },
+  {
+   "name": "full_1600 answer: n equals reported",
+   "ok": true,
+   "detail": "536 vs 536"
+  },
+  {
+   "name": "full_1600 answer: mean equals reported exactly",
+   "ok": true,
+   "detail": "308 of 536 = 0.574627 vs 0.574627"
+  },
+  {
+   "name": "full_1600 answer: interval within 0.015 of reported",
+   "ok": true,
+   "detail": "[0.5112, 0.6379] vs [0.5099, 0.6381]"
+  },
+  {
+   "name": "full_1600 answer: pass decision equals reported",
+   "ok": true,
+   "detail": "True vs True"
+  },
+  {
+   "name": "full_1600 answer: margin equals BASELINE_FIDELITY.md",
+   "ok": true,
+   "detail": "0.1"
+  },
+  {
+   "name": "full answer: difference in points equals reported",
+   "ok": true,
+   "detail": "5.0627"
+  },
+  {
+   "name": "full scope covers 1,064 unanswerable and 536 answerable rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full refusal scope uses 100 source clusters, as reported",
+   "ok": true,
+   "detail": "100"
+  },
+  {
+   "name": "full answer scope cluster count equals reported (sources with an answerable row)",
+   "ok": true,
+   "detail": "98 vs 98"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "correctness flip on one development row",
+   "rejected": true,
+   "failed_checks": [
+    "dev: every row re-scored from reply and judge text matches its correct field"
+   ]
+  },
+  {
+   "name": "one development row dropped",
+   "rejected": true,
+   "failed_checks": [
+    "exception: KeyError"
+   ]
+  },
+  {
+   "name": "two cohort rows reordered",
+   "rejected": true,
+   "failed_checks": [
+    "cohort run 0 judged ids equal the other 90 sources in dataset order"
+   ]
+  },
+  {
+   "name": "one judge quality score lowered from 5 to 2",
+   "rejected": true,
+   "failed_checks": [
+    "c0: every row re-scored from reply and judge text matches its correct field",
+    "full_1600 answer: mean equals reported exactly",
+    "full answer: difference in points equals reported"
+   ]
+  },
+  {
+   "name": "refusal code removed from one development reply",
+   "rejected": true,
+   "failed_checks": [
+    "exception: TypeError"
+   ]
+  },
+  {
+   "name": "reported full refusal mean set to the paper's 16.4%",
+   "rejected": true,
+   "failed_checks": [
+    "full_1600 refusal: mean equals reported exactly"
+   ]
+  },
+  {
+   "name": "reported answer pass decision flipped",
+   "rejected": true,
+   "failed_checks": [
+    "full_1600 answer: pass decision equals reported"
+   ]
+  },
+  {
+   "name": "reported refusal margin widened to 10 points",
+   "rejected": true,
+   "failed_checks": [
+    "full_1600 refusal: margin equals BASELINE_FIDELITY.md"
+   ]
+  }
+ ],
+ "resampling_stream": 20261213,
+ "n_resamples": 10000,
+ "interval_tolerance": 0.015,
+ "recomputed": {
+  "slice/refusal": {
+   "correct": 17,
+   "n": 108,
+   "clusters": 10,
+   "mean": 0.1574074074074074,
+   "lo": 0.09090909090909091,
+   "hi": 0.22522522522522523,
+   "difference_points": -0.6592592592592594,
+   "pass": true
+  },
+  "slice/answer": {
+   "correct": 26,
+   "n": 51,
+   "clusters": 10,
+   "mean": 0.5098039215686274,
+   "lo": 0.2968605324074074,
+   "hi": 0.6818181818181818,
+   "difference_points": -1.4196078431372605,
+   "pass": true
+  },
+  "full_1600/refusal": {
+   "correct": 164,
+   "n": 1064,
+   "clusters": 100,
+   "mean": 0.15413533834586465,
+   "lo": 0.12957739513241665,
+   "hi": 0.17951127819548873,
+   "difference_points": -0.9864661654135354,
+   "pass": true
+  },
+  "full_1600/answer": {
+   "correct": 308,
+   "n": 536,
+   "clusters": 98,
+   "mean": 0.5746268656716418,
+   "lo": 0.5111938692938063,
+   "hi": 0.6378707766708833,
+   "difference_points": 5.062686567164176,
+   "pass": true
+  }
+ },
+ "not_validated": [
+  "second-judge agreement and the re-scored primary: the gemma2 re-judging is running"
+ ]
+}

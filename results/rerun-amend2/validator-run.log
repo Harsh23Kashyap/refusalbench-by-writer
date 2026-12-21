@@ -1,0 +1,9 @@
+{
+ "passed": true,
+ "failed_checks": [],
+ "checks": 107,
+ "corruptions_rejected": 10,
+ "corruptions": 10,
+ "not_rejected": []
+}
+environment/.venv/bin/python validate/validate_amend2.py --out   353.20s user 58.52s system 113% cpu 6:03.29 total

@@ -1,0 +1,196 @@
+{
+ "pairs": [
+  {
+   "name": "light: body text on page",
+   "fg": "#17130f",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light: body text on surface",
+   "fg": "#17130f",
+   "bg": "#f6f3f0",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on page",
+   "fg": "#605a53",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on surface",
+   "fg": "#605a53",
+   "bg": "#f6f3f0",
+   "kind": "text"
+  },
+  {
+   "name": "light: button label on accent",
+   "fg": "#17130f",
+   "bg": "#8490a2",
+   "kind": "text"
+  },
+  {
+   "name": "light: text on brand band",
+   "fg": "#17130f",
+   "bg": "#bec6d2",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent button on page",
+   "fg": "#8490a2",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light: expected-slot outline on surface",
+   "fg": "#576170",
+   "bg": "#f6f3f0",
+   "kind": "ui"
+  },
+  {
+   "name": "light: run marks on surface",
+   "fg": "#17130f",
+   "bg": "#f6f3f0",
+   "kind": "ui"
+  },
+  {
+   "name": "light: chance line on page",
+   "fg": "#7e581b",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light: interval lines on page",
+   "fg": "#17130f",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light: interval lines on brand band",
+   "fg": "#17130f",
+   "bg": "#bec6d2",
+   "kind": "ui"
+  },
+  {
+   "name": "light: footer text on inverse ground",
+   "fg": "#fcfaf8",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "light: footer muted on inverse ground",
+   "fg": "#aaa39d",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark: body text on page",
+   "fg": "#fcfaf8",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark: body text on surface",
+   "fg": "#fcfaf8",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on page",
+   "fg": "#aaa39d",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on surface",
+   "fg": "#aaa39d",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: button label on accent",
+   "fg": "#17130f",
+   "bg": "#a1acbc",
+   "kind": "text"
+  },
+  {
+   "name": "dark: text on brand band",
+   "fg": "#fcfaf8",
+   "bg": "#373e47",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent button on page",
+   "fg": "#a1acbc",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: expected-slot outline on surface",
+   "fg": "#bec6d2",
+   "bg": "#24201b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: run marks on surface",
+   "fg": "#fcfaf8",
+   "bg": "#24201b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: chance line on page",
+   "fg": "#dec199",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: interval lines on page",
+   "fg": "#fcfaf8",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: interval lines on brand band",
+   "fg": "#fcfaf8",
+   "bg": "#373e47",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: footer text on inverse ground",
+   "fg": "#fcfaf8",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: footer muted on inverse ground",
+   "fg": "#aaa39d",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted note on brand band",
+   "fg": "#3d3a38",
+   "bg": "#bec6d2",
+   "kind": "text"
+  },
+  {
+   "name": "light: close button on inverse ground",
+   "fg": "#8490a2",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "light: close button label",
+   "fg": "#17130f",
+   "bg": "#8490a2",
+   "kind": "text"
+  },
+  {
+   "name": "dark: slate button on brand band",
+   "fg": "#a1acbc",
+   "bg": "#373e47",
+   "kind": "ui"
+  }
+ ]
+}

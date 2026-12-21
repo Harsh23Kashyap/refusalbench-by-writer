@@ -1,0 +1,55 @@
+{
+ "repo": "allenai/OLMo-2-1124-7B-DPO",
+ "revision": "e34ea60adff2e575f4fe7569eaffd1b28509b6fd",
+ "source": "https://huggingface.co/allenai/OLMo-2-1124-7B-DPO/tree/e34ea60adff2e575f4fe7569eaffd1b28509b6fd",
+ "pickles": {
+  "pytorch_model-00001-of-00003.bin": "9be0c90c7f06cda8d55ac4ace196ab42e96653f0049767cee77535c16c61b251",
+  "pytorch_model-00002-of-00003.bin": "4987eac9cbea29614a1ff33cd9bd4cd8b5a0954d306b39fc2bee5fcd697863f5",
+  "pytorch_model-00003-of-00003.bin": "3b2e4be915324a96c9c264d917e73cc50be863cdb7ccc5692c913661aa69464b"
+ },
+ "safetensors": {
+  "model-00001-of-00003.safetensors": {
+   "sha256": "5f95dfad522b7142dc8f3e3837ce9a03a0b238ecc65fe7513515348b31d48776",
+   "tensors": 114,
+   "dtypes": [
+    "torch.bfloat16"
+   ]
+  },
+  "model-00002-of-00003.safetensors": {
+   "sha256": "5ab51bd3dd7714008b0807b11733ea42b59dfacecc923ea66690ef036f289203",
+   "tensors": 136,
+   "dtypes": [
+    "torch.bfloat16"
+   ]
+  },
+  "model-00003-of-00003.safetensors": {
+   "sha256": "2981b5fd09f1b5c97d8facc7e3c7713287a7f58e2795f536eb714acb10ee4b3a",
+   "tensors": 105,
+   "dtypes": [
+    "torch.bfloat16"
+   ]
+  }
+ },
+ "meta": {
+  "config.json": "5f55669a0bc6e1825836c3c978908dde7918f705995eda1a5ffc40dd7ef47289",
+  "generation_config.json": "73e7f06e4ea172c6edeb1a44cab4a603e76962a85ea7ef3245769ba46ca23a30",
+  "merges.txt": "b6fe424e334903f7fb84d3a106d9730455f4744b9fe3c21ee136d97a00e72502",
+  "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+  "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+  "tokenizer_config.json": "50c412c57d832057a3d5db42064c741f751e570f7c8788f037bfb0d2dd6e5f49",
+  "vocab.json": "9e14712c91b37c7aab74b1306baa46ac342d620637a4b44523cdc3aec7d24195"
+ },
+ "mlx_dir": "models/allenai-OLMo-2-1124-7B-DPO-e34ea60-mlx-q4",
+ "mlx_convert_cmd": "-m mlx_lm convert --hf-path ../../cache/models/allenai-OLMo-2-1124-7B-DPO-e34ea60-st --mlx-path ../../cache/models/allenai-OLMo-2-1124-7B-DPO-e34ea60-mlx-q4 -q --q-bits 4 --q-group-size 64",
+ "mlx_files": {
+  "config.json": "dd3c11f8661d784db88a70beebf63b4894d8c9e1fba31089766cb0fd92094fae",
+  "generation_config.json": "73e7f06e4ea172c6edeb1a44cab4a603e76962a85ea7ef3245769ba46ca23a30",
+  "model.safetensors": "dd1c988b19b35e23cacd00dfdaa089ddf65b1da9c5c5291c800d723cd58f5f1a",
+  "model.safetensors.index.json": "d7942a9ad99f9507b717a06fc1f1920489cd9a332f62604e559cfa251f04f9bd",
+  "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+  "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+  "tokenizer_config.json": "91c69c665697785ace4ec7dbd159e1839bc9bb5033ab05a56bb0547521dc9ab0",
+  "vocab.json": "9e14712c91b37c7aab74b1306baa46ac342d620637a4b44523cdc3aec7d24195"
+ },
+ "intermediate_safetensors_deleted": true
+}

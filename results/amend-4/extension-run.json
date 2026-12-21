@@ -1,0 +1,39 @@
+{
+ "ran": true,
+ "amendment": "AMENDMENT-4.md",
+ "command": "cd . && python3 scripts/amend4_driver.py",
+ "started": "2026-12-13T13:59:01+0530",
+ "steps": [
+  {
+   "step": "zero_compute",
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 0.161,
+   "receipt": "results/amend-4/receipts/zero_compute.json.gz"
+  },
+  {
+   "step": "decomposition",
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 0.799,
+   "receipt": "results/amend-4/receipts/decomposition.json.gz"
+  },
+  {
+   "step": "coverage",
+   "returncode": 1,
+   "timed_out": false,
+   "seconds": 335.221,
+   "receipt": "results/amend-4/receipts/coverage.json.gz"
+  }
+ ],
+ "outputs": [
+  "results/amend-4/zero-compute.json",
+  "results/amend-4/decomposition.json",
+  "results/amend-4/coverage-progress.jsonl",
+  "results/amend-4/launcher.jsonl"
+ ],
+ "receipts": 3,
+ "finished": "2026-12-13T14:04:37+0530",
+ "exit_code": 1,
+ "failure_kept": "see steps; every receipt is kept"
+}

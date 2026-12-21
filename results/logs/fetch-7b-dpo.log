@@ -1,0 +1,4 @@
+prt heavy: waiting (under 15 GB disk, under 20% free memory, PRT_HEAVY_GB not free, or over 60 GB swap)
+prt heavy: waiting (under 15 GB disk, under 20% free memory, PRT_HEAVY_GB not free, or over 60 GB swap)
+~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

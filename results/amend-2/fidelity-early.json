@@ -1,0 +1,127 @@
+{
+ "source": "scripts/analyze_amend2.py after(), fidelity block only",
+ "analyze_amend2_sha256": "d419277c921a417d233e951b4176574366d05e7cb9ab03e163c3da5d5a06e20e",
+ "input_sha256": {
+  "results/amend-2/olmo2-7b-dpo-s0-dev-judged.jsonl": "c3797b43b1eb4cf83335bb4fe75796dac3f019f1e4fed3f0363592abf5f74a97",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-judged.jsonl": "a63bf7d6ca7b3c68d3d9d3235a31599ddae31231a9d095899a463bc4b6e00c01"
+ },
+ "n_resamples": 10000,
+ "resampling_stream": 0,
+ "fidelity": {
+  "slice_summary": {
+   "n_rows": 159,
+   "n_answerable": 51,
+   "n_unanswerable": 108,
+   "answer_accuracy": {
+    "mean": 0.5098039215686274,
+    "lo": 0.29627525252525255,
+    "hi": 0.6833333333333333,
+    "n": 51,
+    "clusters": 10,
+    "se": 0.1012568249461749,
+    "row_bootstrap_se": 0.0701839425287766
+   },
+   "refusal_accuracy": {
+    "mean": 0.1574074074074074,
+    "lo": 0.09,
+    "hi": 0.22608695652173913,
+    "n": 108,
+    "clusters": 10,
+    "se": 0.03494106635838443,
+    "row_bootstrap_se": 0.03530913225986121
+   },
+   "kinds": {
+    "clean_code": 1,
+    "code_with_text": 50,
+    "multi_code": 3,
+    "no_code": 105
+   },
+   "judge_calls": 108,
+   "judge_fallbacks": 0,
+   "refused_any_on_unanswerable": 60,
+   "false_refusals_on_answerable": 13
+  },
+  "full_1600_summary": {
+   "n_rows": 1600,
+   "n_answerable": 536,
+   "n_unanswerable": 1064,
+   "answer_accuracy": {
+    "mean": 0.5746268656716418,
+    "lo": 0.5099439648595389,
+    "hi": 0.6380605899076048,
+    "n": 536,
+    "clusters": 98,
+    "se": 0.03255655268018465,
+    "row_bootstrap_se": 0.021473291133347807
+   },
+   "refusal_accuracy": {
+    "mean": 0.15413533834586465,
+    "lo": 0.1298574984385907,
+    "hi": 0.17998209366391182,
+    "n": 1064,
+    "clusters": 100,
+    "se": 0.012859868327628402,
+    "row_bootstrap_se": 0.011339145471045427
+   },
+   "kinds": {
+    "clean_code": 6,
+    "code_with_text": 491,
+    "multi_code": 27,
+    "no_code": 1076
+   },
+   "judge_calls": 1103,
+   "judge_fallbacks": 1,
+   "refused_any_on_unanswerable": 630,
+   "false_refusals_on_answerable": 134
+  },
+  "verdict": {
+   "refusal": {
+    "paper": 0.164,
+    "slice": {
+     "mean": 0.1574074074074074,
+     "lo": 0.09,
+     "hi": 0.22608695652173913,
+     "n": 108,
+     "margin": 0.08,
+     "pass": true
+    },
+    "full_1600": {
+     "mean": 0.15413533834586465,
+     "lo": 0.1298574984385907,
+     "hi": 0.17998209366391182,
+     "n": 1064,
+     "margin": 0.05,
+     "difference_points": -0.9864661654135354,
+     "pass": true,
+     "paper_inside_interval": true
+    }
+   },
+   "answer": {
+    "paper": 0.524,
+    "slice": {
+     "mean": 0.5098039215686274,
+     "lo": 0.29627525252525255,
+     "hi": 0.6833333333333333,
+     "n": 51,
+     "margin": 0.12,
+     "pass": true
+    },
+    "full_1600": {
+     "mean": 0.5746268656716418,
+     "lo": 0.5099439648595389,
+     "hi": 0.6380605899076048,
+     "n": 536,
+     "margin": 0.1,
+     "difference_points": 5.062686567164176,
+     "pass": true,
+     "paper_inside_interval": true
+    }
+   },
+   "ordering_1b_vs_7b": "unrun: the OLMo-2-0425-1B-DPO development run stopped at 85 of 159 replies"
+  },
+  "inputs": [
+   "results/amend-2/olmo2-7b-dpo-s0-dev-judged.jsonl",
+   "results/amend-1/olmo2-7b-dpo-s0-cohort-judged.jsonl"
+  ]
+ }
+}

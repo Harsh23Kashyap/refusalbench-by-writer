@@ -1,0 +1,315 @@
+/* Page CSS on top of the kit: the case window, the verdict rail, the interval charts and the case viewer. */
+:root { --mark: #576170; --chance: #7e581b; --band: color-mix(in oklab, #8490a2 22%, transparent); }
+@media (prefers-color-scheme: dark) { :root { --mark: #bec6d2; --chance: #dec199; --band: color-mix(in oklab, #a1acbc 26%, transparent); } }
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+html { scrollbar-color: var(--line-strong) transparent; }
+.rows__value, .cases__summary, .chart__plot, .wcol__verdict { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* The hero window: one saved case, four writers side by side */
+.win { background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: hidden; text-align: left; }
+.win__bar { display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-3) var(--s-5); border-bottom: 1px solid var(--line); font-size: var(--t-small); }
+.win__title { font-weight: 500; }
+.win__meta { color: var(--muted); }
+.win__status { margin: 0; padding: var(--s-4) var(--s-5) 0; font-size: var(--t-small); color: var(--muted); }
+.win__error { padding: var(--s-5); display: grid; gap: var(--s-4); justify-items: start; }
+.win__error p { margin: 0; }
+.win__body { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); padding: var(--s-5); }
+.win__body .wcol__q { font-size: var(--t-small); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.skel { height: 120px; border-radius: var(--r-md); background: var(--surface); }
+@media (max-width: 1023px) { .win__body { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* from 1024 to 1279 the centred wordmark leaves room for three nav links; the floor and writer links stay in the footer */
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__links > .nav__item:nth-child(n + 4) { display: none; } }
+@media (max-width: 639px) { .win__body { grid-template-columns: minmax(0, 1fr); } .win__body > :nth-child(n + 2) { display: none; } .win__meta { display: none; } }
+
+/* The eight-slot legend in the paper section: the answer sheet the model fills in */
+.rail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: hidden; }
+.rail__slot { display: grid; align-content: start; gap: var(--s-2); padding: var(--s-5) var(--s-4); min-height: 224px; border-left: 1px solid var(--line); }
+.rail__slot:first-child { border-left: 0; background: var(--surface); }
+.rail__code { font-family: var(--font-display); font-size: 24px; line-height: 1.15; }
+.rail__note { font-size: var(--t-small); color: var(--muted); }
+.paper__foot { margin-top: var(--s-7); max-width: 62ch; }
+@media (max-width: 1279px) { .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); } .rail__slot { min-height: 0; border-top: 1px solid var(--line); } .rail__slot:nth-child(-n + 4) { border-top: 0; } .rail__slot:nth-child(4n + 1) { border-left: 0; } }
+@media (max-width: 639px) { .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rail__slot { padding: var(--s-4); } .rail__slot:nth-child(-n + 4) { border-top: 1px solid var(--line); } .rail__slot:nth-child(-n + 2) { border-top: 0; } .rail__slot:nth-child(odd) { border-left: 0; } .rail__slot:nth-child(even) { border-left: 1px solid var(--line); } .rail__code { font-size: 20px; } }
+
+/* The verdict rail on one item: expected slot outlined, OLMo run 0 a dot, OLMo run 1 a ring, Llama run 0 a square, an
+   off-list code past the end */
+.vrail__svg { display: block; width: 100%; height: auto; }
+.vr-cell { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.vr-cell--want { stroke: var(--mark); stroke-width: 2; }
+.vr-off { fill: none; stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 2; }
+.vr-dot { fill: var(--ink); }
+.vr-ring { fill: var(--bg); stroke: var(--ink); stroke-width: 1.6; }
+.vr-sq { fill: var(--bg); stroke: var(--ink); stroke-width: 1.6; }
+.vrail__dot, .vrail__ring, .vrail__sq { width: 10px; height: 10px; border-radius: 50%; }
+.vrail__sq { border-radius: 1px; border: 2px solid var(--ink); }
+.vrail__dot { background: var(--ink); }
+.vrail__ring { border: 2px solid var(--ink); }
+
+/* One writer's column */
+.wcol { display: grid; align-content: start; gap: var(--s-3); min-width: 0; }
+.wcol__who { margin: 0; font: 500 var(--t-body)/1.3 var(--font-text); }
+.wcol__q { margin: 0; }
+.wcol__verdict { margin: 0; font-size: var(--t-small); color: var(--muted); }
+.wcol__facts { margin: 0; display: grid; gap: var(--s-1); font-size: var(--t-small); }
+.wcol__facts dt { color: var(--muted); }
+.wcol__facts dd { margin: 0 0 var(--s-2); }
+.wcol__toggle { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 500 var(--t-small)/1.3 var(--font-text); text-align: left; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); cursor: pointer; }
+.wcol__toggle:hover { text-decoration-color: currentColor; }
+.wcol__sub { margin: var(--s-3) 0 var(--s-1); font-size: var(--t-small); color: var(--muted); font-weight: 500; }
+.wcol__ctx, .wcol__reply { margin: 0; font-size: var(--t-small); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Charts */
+.chart { margin: 0; display: grid; gap: var(--s-4); align-content: start; }
+.chart__title { margin: 0; font-size: var(--t-small); color: var(--ink); max-width: 60ch; }
+.chart__plot svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart__plot { min-height: 220px; }
+.ch-grid { stroke: var(--line); stroke-width: 1; }
+.ch-zero { stroke: var(--line-strong); stroke-width: 1; }
+.ch-band { fill: var(--band); }
+.ch-chance { stroke: var(--chance); stroke-width: 2; stroke-dasharray: 4 4; }
+.ch-ci { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.ch-ci--span { stroke-dasharray: 2 5; }
+.ch-bar { fill: var(--p-accent); }
+.ch-pt { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+.ch-pt--hollow { fill: var(--bg); stroke: var(--ink); }
+.ch-label { fill: var(--ink); font: 400 14px var(--font-text); }
+.ch-tick, .ch-note { fill: var(--muted); font: 400 13px var(--font-text); }
+.ch-hit { fill: transparent; }
+.ch-row:hover .ch-hit, .ch-row:focus .ch-hit { fill: color-mix(in oklab, var(--ink) 6%, transparent); }
+.ch-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ch-row:focus-visible .ch-hit { stroke: var(--mark); stroke-width: 2; }
+.ground-brand .ch-band { fill: color-mix(in oklab, var(--bg) 55%, #fcfaf8); }
+.ground-brand .ch-pt { stroke: var(--bg); }
+/* the brand band in light takes the slate's 300 step, so running text on it reads at 7:1 (ink on the 500 step is 5.71:1) */
+.ground-brand { --muted: color-mix(in oklab, var(--ink) 78%, var(--bg)); }
+@media (prefers-color-scheme: light) { .ground-brand { --bg: #bec6d2; --surface: #d7dde5; } }
+.hero--centred .hero__lead { color: var(--ink); }
+.result__note { margin: var(--s-5) 0; max-width: 62ch; }
+
+/* The case viewer */
+.cases__controls { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); align-items: end; margin-bottom: var(--s-5); }
+.cases__controls > .field, .cases__controls > .cases__toggle { grid-column: span 6; }
+.cases__controls .field { display: grid; gap: var(--s-2); min-width: 0; }
+.cases__controls label { font-size: var(--t-small); font-weight: 500; }
+.cases__controls select { width: 100%; height: 48px; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); font-size: var(--t-body); }
+.field--check { display: flex !important; align-items: center; gap: var(--s-3) !important; }
+html[data-buttons] .cases__toggle .btn { padding-inline: 0; gap: var(--s-2); }
+.toggle__mark { width: 18px; height: 18px; flex: none; opacity: 0; }
+.cases__toggle .btn[aria-pressed="true"] { text-decoration-color: currentColor; }
+.cases__toggle .btn[aria-pressed="true"] .toggle__mark { opacity: 1; }
+.cases__steps { grid-column: span 6; display: flex; gap: var(--s-3); justify-content: flex-end; flex-wrap: wrap; }
+.cases__summary { margin: 0 0 var(--s-5); max-width: 75ch; }
+.cases__grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--s-5); }
+.cases__grid:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.cases__empty { padding: var(--s-6); border: 1px dashed var(--line-strong); border-radius: var(--r-lg); }
+.cases__out { display: grid; gap: var(--s-5); align-content: start; }
+.cases__foot { display: grid; gap: var(--s-4); align-content: start; }
+.cases__lede { margin: 0; max-width: 75ch; }
+.cases__lede code { hyphens: none; font: 400 var(--t-small)/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+.cases__play, .cases__status { font-size: var(--t-small); color: var(--muted); margin: 0; }
+.cases__redact { font-size: var(--t-small); color: var(--ink); margin: 0; }
+.cases__redact { max-width: 75ch; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (max-width: 1023px) { .cases__controls > .field, .cases__controls > .cases__toggle, .cases__steps { grid-column: 1 / -1; } .cases__steps { justify-content: flex-start; } .cases__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .cases__grid { grid-template-columns: minmax(0, 1fr); } .cases__steps .btn { flex: 1 1 100%; } }
+
+/* Checks and limits */
+.limits { margin-top: var(--s-7); }
+.limits h3 { margin: 0 0 var(--s-4); }
+.limits__list { margin: 0; padding: 0; list-style: none; }
+.limits__list li { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+@media (max-width: 1023px) { .limits__list li { grid-column: span 6; } }
+@media (max-width: 639px) { .limits__list li { grid-column: 1 / -1; } }
+.footer__legal p { margin: 0; }
+.credits summary { cursor: pointer; }
+.credits p { max-width: 75ch; font-size: var(--t-small); }
+.noscript { padding: var(--s-5); text-align: center; }
+
+/* The three method windows inside the pinned-chapters frame */
+.sw { width: 100%; max-width: 440px; background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: var(--s-5); display: grid; gap: var(--s-4); }
+.sw p { margin: 0; }
+.sw__head { font-weight: 500; }
+.sw__foot { font-size: var(--t-small); color: var(--ink); }
+.sw__q { font-size: var(--t-small); color: var(--ink); }
+.sw__key { font-size: var(--t-small); }
+.sw__list, .sw__slots, .sw__key { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.sw__list li { display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-2) var(--s-4); border-radius: var(--r-sm); background: var(--surface); font-size: var(--t-small); }
+.sw__tag { color: var(--muted); }
+.sw__slots { gap: 4px; }
+.sw__slot { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); min-height: 32px; padding: 0 var(--s-3); border-radius: 4px; background: var(--surface); font-size: var(--t-small); }
+.sw__slot.is-expected { box-shadow: inset 0 0 0 2px var(--mark); }
+.sw__foot .vrail__dot, .sw__foot .vrail__ring, .sw__foot .vrail__sq, .cases__key i { display: inline-block; vertical-align: -1px; }
+.cases__key { margin: 0 0 var(--s-1); font-size: var(--t-small); color: var(--ink); }
+.cases__key i { margin: 0 var(--s-2) 0 var(--s-4); }
+.cases__key i:first-child { margin-left: 0; }
+.sw__rule { width: 100%; height: auto; }
+.sw__key { gap: var(--s-1); }
+@media (max-width: 639px) { .sw { padding: var(--s-4); } }
+
+/* chart titles on the brand band carry full ink: the band's muted tone is under 4.5:1 at 14px */
+.ground-brand .chart__title { color: var(--ink); }
+
+/* focus on filled buttons: an ink ring outside the slate fill, which the slate ring of the kit would match */
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* the check records window and the export window */
+.checkwin, .exportwin { margin: 0; }
+.checkwin__body { padding: var(--s-5); display: grid; gap: var(--s-3); }
+.checkwin__file { margin: 0; font: 400 var(--t-small)/1.5 ui-monospace, Menlo, monospace; color: var(--muted); }
+.checkwin__rows .checkwin__file { color: var(--ink); overflow-wrap: anywhere; }
+.checkwin__rows { margin: 0; display: grid; }
+.checkwin__rows > div { display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-2) 0; border-top: 1px solid var(--line); font-size: var(--t-small); }
+.checkwin__rows dt { color: var(--muted); }
+.checkwin__rows dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.exportwin__pre { margin: 0; padding: var(--s-4) var(--s-5); font: 400 13px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.exportwin__pre:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+/* the brand band takes the link and its underline in ink: the slate action colour is the band itself */
+.ground-brand .link { color: var(--ink); }
+
+/* pinned-chapters, live: the h2 top-aligned at the section's top padding like every other section */
+html main [data-moment="pinned-chapters"][data-moment].is-live > .mo-pc__grid { align-content: start; padding-top: var(--padt); }
+.cases__toggle .btn { white-space: normal; height: auto; min-height: 44px; text-align: left; }
+.cases__foot .btn-row { align-items: center; }
+@media (max-width: 639px) {
+  .cases__foot .btn-row { flex-direction: column; align-items: stretch; }
+  .checkwin { margin-top: var(--s-6); }
+}
+
+/* a phone: each section exactly one or two screens. The method steps and the checks take two; the case viewer
+   shows the writers two to a row and leaves the file preview to the download itself. */
+@media (max-width: 639px) {
+  #method, #checks { --hm: 2; }
+  .result__note { margin: var(--s-4) 0 0; }
+  .chart { gap: var(--s-3); }
+  html main > #method[data-moment]:not(.is-live) { min-height: calc(2 * 100lvh); }
+  .cases__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-3); }
+  .cases__grid .wcol__q { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--t-small); }
+  .cases__steps { flex-wrap: nowrap; }
+  .cases__steps .btn { flex: 1 1 0; white-space: normal; height: auto; min-height: 44px; }
+  .exportwin { display: none; }
+}
+@media (max-width: 1279px) {
+  .exportwin { display: none; }
+  .cases__grid .wcol__q { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (max-width: 1023px) {
+  .cases__grid .wcol__q { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cases__controls > .field, .cases__controls > .cases__toggle, .cases__steps { grid-column: span 6; }
+  .cases__grid { gap: var(--s-4) var(--s-5); }
+  .cases__grid .wcol__q { -webkit-line-clamp: 2; }
+  .cases__controls { margin-bottom: var(--s-4); }
+  .cases__summary { margin-bottom: var(--s-4); }
+}
+@media (max-width: 639px) {
+  .cases__play { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+.rows__name small { display: block; margin-top: var(--s-1); font-size: var(--t-small); font-weight: 400; color: var(--muted); }
+.skip-link:not(:focus) { width: 0; height: 0; }
+.chart__plot.scroll-region:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* below 1024 (the moment at rest): the method's drawn windows take their own height instead of the frame's 4:3, which cut
+   their first and last rows */
+@media (max-width: 1023px) {
+  html main [data-moment="pinned-chapters"] .mo-pc__visual.mo-pc__visual--lit { aspect-ratio: auto; padding: var(--s-4); }
+}
+@media (max-width: 639px) {
+  /* the eight slots two to a row, so the unclipped windows still fit the section's two screens */
+  .sw__slots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .ch-label { font-size: 13px; }
+}
+
+/* a phone, gate round 1: every section at most two screens. The writer list two by two and the rule window without its
+   key (the step's text states the rule); the verdict counts under the setups chart and the check-record window repeat
+   what the rows and chart beside them already say, so a phone shows them once */
+@media (max-width: 639px) {
+  #repro { --hm: 2; }
+  html main [data-moment="pinned-chapters"] .mo-pc__visual.mo-pc__visual--lit { padding: var(--s-2); }
+  html main [data-moment="pinned-chapters"] .mo-pc__steps { gap: var(--s-2); }
+  .sw { padding: var(--s-3) var(--s-4); gap: var(--s-3); }
+  .sw__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sw__list li { flex-direction: column; gap: 0; padding: var(--s-2) var(--s-3); }
+  .sw__slot { min-height: 28px; }
+  .sw__key { display: none; }
+  .sw { gap: var(--s-2); }
+  .sw__slots { gap: 2px; }
+  .sw__slot { min-height: 24px; }
+  .sw__list + .sw__foot { display: none; }
+  #result .group + .group .rows { display: none; }
+}
+
+/* the brand band in dark: the slate's 900 step with paper ink, so the band stays a quiet ground instead of the one light
+   block on a dark page (paper on #373e47 reads 10.4:1; the slate button on it 4.7:1) */
+@media (prefers-color-scheme: dark) {
+  .ground-brand { --bg: #373e47; --surface: #464e5a; --ink: #fcfaf8; }
+  .ground-brand .ch-band { fill: color-mix(in oklab, #a1acbc 24%, transparent); }
+}
+/* a record name stays on one line beside its result at 640 and up; the result text wraps instead */
+@media (min-width: 640px) { .checkwin__rows dt.checkwin__file { flex: none; overflow-wrap: normal; } }
+
+/* a phone, gate round 1 of the second-judge build: the band's three scoring rows and their note repeat what the setups
+   chart shows (its "Second judge, pooled" and "Pattern only" rows), the judges section takes two screens, and the record
+   window keeps the three rerun records, since the rows beside it already give the three validations */
+@media (max-width: 639px) {
+  #result .rows, #result .result__note { display: none; }
+  #judges { --hm: 2; }
+}
+
+/* fix round 2: the released pair with one input and two gold labels */
+.dupwin { margin: 0; }
+.dupwin__body { padding: var(--s-5); display: grid; gap: var(--s-2); }
+.dupwin__body .wcol__sub:first-child { margin-top: 0; }
+.dup__q { margin: 0; }
+.dup__rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.dup__row { display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+.dup__note { margin: var(--s-3) 0 0; font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 639px) { .dup__rows { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } .dupwin__body { padding: var(--s-4); } }
+/* a phone: the pair keeps its labels and gold codes, and the first release row its name and value; the writer's change,
+   the verifier votes and that row's detail show from 640 up */
+@media (max-width: 639px) { .dup__row .wcol__facts > :nth-child(n + 3), #release .rows li:first-child small { display: none; } }
+/* a phone, fix round 2: each section exactly two screens. The floor's three diagnostic rows, the result's per-run
+   sentence (its run rows are in the setups chart) and the two recount records (the text above names them) show from 640 up */
+@media (max-width: 639px) {
+  #floor .group:first-child .rows, #result .wide-only { display: none; }
+  .sw__list li { padding: var(--s-1) var(--s-3); }
+}
+@media (max-width: 639px) { #floor .chart__plot { min-height: 184px; } }
+@media (max-width: 639px) { #floor .group + .group .rows li:nth-child(n + 3), .wide-only { display: none; } }
+/* a phone: each check record reads as its file name over its result, so long names never squeeze the result */
+@media (max-width: 639px) { .checkwin__rows > div { flex-direction: column; gap: var(--s-2); padding: var(--s-3) 0; } .checkwin__rows dd { text-align: left; } }
+
+/* fix round 2 resume: a model name in a heading breaks between words, never at its own hyphens */
+.nw { white-space: nowrap; }
+/* a phone, fix round 2 resume: the Llama section in two screens. Its two charts carry every row's value and interval,
+   so the rows show from 640 up */
+@media (max-width: 639px) {
+  #llama { --hm: 2; }
+  #llama .rows { display: none; }
+}
+@media (min-width: 1024px) { .cases__summary { margin-bottom: var(--s-4); } }
+/* a phone: the check window leaves out the fidelity rerun record (its validation stays); it shows from 640 up */
+@media (max-width: 639px) { .checkwin__rows > div:nth-child(4) { display: none; } }
+/* a phone: the case viewer in its two screens with the Llama marks. Each column's verdict line names OLMo's and Llama's
+   results in words, so the mark key shows from 640 up, and a query shows two lines (the open panel holds all of it) */
+@media (max-width: 639px) {
+  .cases__key { display: none; }
+  .cases__grid .wcol__q { -webkit-line-clamp: 2; }
+  .cases__summary { margin-bottom: var(--s-3); }
+}
+/* the hero's lead and the section headings break between words only */
+.hero__lead, h2, h3 { hyphens: manual; }
+
+/* fix round 3: the constant-code table, in the page's row style (ruled, no stripes, no highlighted row) */
+.ctable { width: 100%; border-collapse: collapse; font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+.ctable th, .ctable td { padding: var(--s-2) 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; }
+.ctable thead th { border-top: 0; color: var(--muted); font-weight: 500; vertical-align: bottom; }
+.ctable th[scope="row"], .ctable thead th:first-child { text-align: left; }
+.ctable td, .ctable thead th + th { padding-left: var(--s-4); }
+/* a phone, fix round 3: the decomposition within two screens. It keeps its two checkpoint rows, and its two charts carry
+   every other value; its second group's rows show from 640 up */
+@media (max-width: 639px) {
+  #decomp .group:first-child .rows li:nth-child(even), #decomp .group + .group .rows { display: none; }
+}

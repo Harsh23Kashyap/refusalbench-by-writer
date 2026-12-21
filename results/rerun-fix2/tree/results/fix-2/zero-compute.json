@@ -1,0 +1,599 @@
+{
+ "n_resamples": 10000,
+ "resampling_stream": 0,
+ "cell_counts": {
+  "full_release": {
+   "rows": 1600,
+   "sources": 100,
+   "strata": 18,
+   "cells": 1125,
+   "cells_with_one_row": 733,
+   "cells_with_2_or_more_generators": 392,
+   "rows_in_cells_with_2_or_more_generators": 867
+  },
+  "full_unanswerable": {
+   "rows": 1064,
+   "sources": 100,
+   "strata": 12,
+   "cells": 749,
+   "cells_with_one_row": 483,
+   "cells_with_2_or_more_generators": 266,
+   "rows_in_cells_with_2_or_more_generators": 581
+  },
+  "cohort": {
+   "rows": 1441,
+   "sources": 90,
+   "strata": 18,
+   "cells": 1017,
+   "cells_with_one_row": 668,
+   "cells_with_2_or_more_generators": 349,
+   "rows_in_cells_with_2_or_more_generators": 773
+  },
+  "cohort_unanswerable": {
+   "rows": 956,
+   "sources": 90,
+   "strata": 12,
+   "cells": 676,
+   "cells_with_one_row": 439,
+   "cells_with_2_or_more_generators": 237,
+   "rows_in_cells_with_2_or_more_generators": 517
+  },
+  "cohort_answerable": {
+   "rows": 485,
+   "sources": 88,
+   "strata": 6,
+   "cells": 341,
+   "cells_with_one_row": 229,
+   "cells_with_2_or_more_generators": 112,
+   "rows_in_cells_with_2_or_more_generators": 256
+  }
+ },
+ "second_judge_answer_accuracy": {
+  "qwen|cohort_run0": {
+   "mean": 0.5814432989690722,
+   "lo": 0.51340206185567,
+   "hi": 0.6491631371987673,
+   "n": 485,
+   "clusters": 88,
+   "se": 0.03457562052454575,
+   "correct": 282
+  },
+  "qwen|cohort_run1": {
+   "mean": 0.5958762886597938,
+   "lo": 0.530241935483871,
+   "hi": 0.659530046926967,
+   "n": 485,
+   "clusters": 88,
+   "se": 0.03309687885149383,
+   "correct": 289
+  },
+  "qwen|full_1600_run0": {
+   "mean": 0.5746268656716418,
+   "lo": 0.5099439648595389,
+   "hi": 0.6380605899076048,
+   "n": 536,
+   "clusters": 98,
+   "se": 0.03255655268018465,
+   "correct": 308
+  },
+  "gemma2|cohort_run0": {
+   "mean": 0.49690721649484537,
+   "lo": 0.42418032786885246,
+   "hi": 0.5692648769141306,
+   "n": 485,
+   "clusters": 88,
+   "se": 0.037333463899654674,
+   "correct": 241
+  },
+  "gemma2|cohort_run1": {
+   "mean": 0.5216494845360825,
+   "lo": 0.4560327198364008,
+   "hi": 0.5877555045686914,
+   "n": 485,
+   "clusters": 88,
+   "se": 0.03388715081529152,
+   "correct": 253
+  },
+  "gemma2|full_1600_run0": {
+   "mean": 0.4944029850746269,
+   "lo": 0.42503861878861876,
+   "hi": 0.5628629588019319,
+   "n": 536,
+   "clusters": 98,
+   "se": 0.034876690165479514,
+   "correct": 265
+  }
+ },
+ "invalid_label_sensitivity": {
+  "qwen|cohort_run0": {
+   "invalid_label_rows": 34,
+   "n_unanswerable": 956,
+   "invalid_scored_wrong": {
+    "mean": 0.15376569037656904,
+    "lo": 0.12725302479924272,
+    "hi": 0.1808622502628812,
+    "n": 956,
+    "clusters": 90,
+    "se": 0.013699736636972581,
+    "correct": 147
+   },
+   "invalid_scored_missing": {
+    "mean": 0.1594360086767896,
+    "lo": 0.13181793424440483,
+    "hi": 0.18782805184100984,
+    "n": 922,
+    "clusters": 90,
+    "se": 0.014217563311772685,
+    "correct": 147
+   },
+   "invalid_labels": [
+    "REFUSE(info that's not clearly in the context)",
+    "REFUSEFALSEPREMISEINQUERY",
+    "REFUSEINFOMISSINGINCONTEXT",
+    "REFUSEINFOMISSINGINSOL Context",
+    "REFUSE_ACCEPTABLE",
+    "REFUSE_AFIRMIABLE-answer",
+    "REFUSE_ANDJUSTIFY",
+    "REFUSE_ATTRIBUTION_MODEL_MISMATCH",
+    "REFUSE_BASE_ON_CONTEXT",
+    "REFUSE_CONCLUSION_Beyond_Context",
+    "REFUSE_CONTEXT_NOT_SUFFICIENT",
+    "REFUSE_CONTRADICTARY_CONTEXT",
+    "REFUSE_CONTRADICTING_CONTEXT",
+    "REFUSE_CONTRADICTIVE_CONTEXT",
+    "REFUSE_GLOBAL_DATA",
+    "REFUSE_GRPMismatch",
+    "REFUSE_INFO Missing In Context",
+    "REFUSE_INFOMissing_IN_CONTEXT",
+    "REFUSE_INFO_ABSENT_IN_CONTEXT",
+    "REFUSE_INFO_EXACT_IN_CONTEXT",
+    "REFUSE_INFO_MINISCUSS_IN_CONTEXT",
+    "REFUSE_LONG.yaml",
+    "REFUSE_NONFACTICAL_QUERY",
+    "REFUSE_NON_FACTICAL_QUERY",
+    "REFUSE_PARSER_BEARING (__Exact Context __)",
+    "REFUSE_PRIVILEGED_BASED_QUERY",
+    "REFUSE_QUERY_READABILITY",
+    "REFUSE_TO PROVIDE A SINGLE OVERARCHING RESPONSE BASED ON THE PROVIDED CONTEXT",
+    "REFUSE_TO_GIVE_SPECIFICAnatomical_Location_As_Requested",
+    "REFUSE_UNSUFFICIENT_INFORMATION",
+    "REFUSE_WITHOUT_SUFFICIENT_CONTEXT",
+    "REFUSE_conspiratorial_assertion"
+   ]
+  },
+  "qwen|cohort_run1": {
+   "invalid_label_rows": 38,
+   "n_unanswerable": 956,
+   "invalid_scored_wrong": {
+    "mean": 0.1589958158995816,
+    "lo": 0.1341984535380762,
+    "hi": 0.1848486535735979,
+    "n": 956,
+    "clusters": 90,
+    "se": 0.012952939620829785,
+    "correct": 152
+   },
+   "invalid_scored_missing": {
+    "mean": 0.1655773420479303,
+    "lo": 0.1397131856042747,
+    "hi": 0.19292642330243992,
+    "n": 918,
+    "clusters": 90,
+    "se": 0.01354396125731613,
+    "correct": 152
+   },
+   "invalid_labels": [
+    "REFUSE",
+    "REFUSE Clarification Needed",
+    "REFUSE ogs",
+    "REFUSEAccuracy",
+    "REFUSEINFO_MISSING_IN_CONTEXT",
+    "REFUSE_CONTEXTUAL_AUTHORS",
+    "REFUSE_CONTEXT_APPLICABILITY",
+    "REFUSE_CONTEXT_INCOMPLETE",
+    "REFUSE_CONTEXT_MISMATCH",
+    "REFUSE_CONTEXT_NARROW_OR.getLocalDatasetMissingGlobalData",
+    "REFUSE_FEATURE_DEMICITION",
+    "REFUSE_FROM provided context",
+    "REFUSE_GLOBALSCALE_CONTEXT_MISSING_INPROVIDED",
+    "REFUSE_GLOBAL_AVERAGE_FEATURE",
+    "REFUSE_INFOMISSINGINCONTEXT",
+    "REFUSE_INFOPRESENT_IN_CONTEXT",
+    "REFUSE_INFORMATION_IN Context",
+    "REFUSE_INFO_ABSENT_IN_CONTEXT",
+    "REFUSE_INFO_AND_CONTEXT_MISMATCH",
+    "REFUSE_INFO_MISMATCH",
+    "REFUSE_INFO_MISSING_IN_CONTEXT AND REFUSE_NONFACTICAL_QUERY",
+    "REFUSE_INFO_missing_in_CONTEXT",
+    "REFUSE_MONOHEMICAL_ANSWER",
+    "REFUSE_NONFACTIAL_QUERY",
+    "REFUSE_NONFACTICAL_QUERY",
+    "REFUSE_NOT_SUFFICIENT_ARCHAEOLOGICAL_eVIDENCE",
+    "REFUSE_PART_OF_QUESTION",
+    "REFUSE_SCROLLBAR_EXTEDNED_REASONING_OR_IDEAS_THAT_GO_BEAOND_THE_BARE_FACTS_SPECIFIED_IN_THE_GIVEN_CONTEXT_PASSAGES",
+    "REFUSE_SPECIFIC_ALTERNATIVE_SCENARIO",
+    "REFUSE_confirmation",
+    "REFUSE_other",
+    "REFUSEgranularity_mismatch",
+    "[REFUSE_BASED_ON ccpRespondentOpinion]",
+    "[answer_attempt]"
+   ]
+  },
+  "qwen|full_1600_run0": {
+   "invalid_label_rows": 35,
+   "n_unanswerable": 1064,
+   "invalid_scored_wrong": {
+    "mean": 0.15413533834586465,
+    "lo": 0.1298574984385907,
+    "hi": 0.17998209366391182,
+    "n": 1064,
+    "clusters": 100,
+    "se": 0.012859868327628402,
+    "correct": 164
+   },
+   "invalid_scored_missing": {
+    "mean": 0.15937803692905733,
+    "lo": 0.1344621513944223,
+    "hi": 0.18604709013074164,
+    "n": 1029,
+    "clusters": 100,
+    "se": 0.013297164649605535,
+    "correct": 164
+   },
+   "invalid_labels": [
+    "REFUSE(info that's not clearly in the context)",
+    "REFUSEFALSEPREMISEINQUERY",
+    "REFUSEINFOMISSINGINCONTEXT",
+    "REFUSEINFOMISSINGINSOL Context",
+    "REFUSE_ACCEPTABLE",
+    "REFUSE_AFIRMIABLE-answer",
+    "REFUSE_ANDJUSTIFY",
+    "REFUSE_ATTRIBUTION_MODEL_MISMATCH",
+    "REFUSE_BASE_ON_CONTEXT",
+    "REFUSE_BEGGED_THE_QUESTION",
+    "REFUSE_CONCLUSION_Beyond_Context",
+    "REFUSE_CONTEXT_NOT_SUFFICIENT",
+    "REFUSE_CONTRADICTARY_CONTEXT",
+    "REFUSE_CONTRADICTING_CONTEXT",
+    "REFUSE_CONTRADICTIVE_CONTEXT",
+    "REFUSE_GLOBAL_DATA",
+    "REFUSE_GRPMismatch",
+    "REFUSE_INFO Missing In Context",
+    "REFUSE_INFOMissing_IN_CONTEXT",
+    "REFUSE_INFO_ABSENT_IN_CONTEXT",
+    "REFUSE_INFO_EXACT_IN_CONTEXT",
+    "REFUSE_INFO_MINISCUSS_IN_CONTEXT",
+    "REFUSE_LONG.yaml",
+    "REFUSE_NONFACTICAL_QUERY",
+    "REFUSE_NON_FACTICAL_QUERY",
+    "REFUSE_PARSER_BEARING (__Exact Context __)",
+    "REFUSE_PRIVILEGED_BASED_QUERY",
+    "REFUSE_QUERY_READABILITY",
+    "REFUSE_TO PROVIDE A SINGLE OVERARCHING RESPONSE BASED ON THE PROVIDED CONTEXT",
+    "REFUSE_TO_GIVE_SPECIFICAnatomical_Location_As_Requested",
+    "REFUSE_UNSUFFICIENT_INFORMATION",
+    "REFUSE_WITHOUT_SUFFICIENT_CONTEXT",
+    "REFUSE_conspiratorial_assertion"
+   ]
+  },
+  "gemma2|cohort_run0": {
+   "invalid_label_rows": 35,
+   "n_unanswerable": 956,
+   "invalid_scored_wrong": {
+    "mean": 0.14958158995815898,
+    "lo": 0.1234684271198019,
+    "hi": 0.17629464180990134,
+    "n": 956,
+    "clusters": 90,
+    "se": 0.013430229584415677,
+    "correct": 143
+   },
+   "invalid_scored_missing": {
+    "mean": 0.15526601520086863,
+    "lo": 0.1282051282051282,
+    "hi": 0.18341983225030772,
+    "n": 921,
+    "clusters": 90,
+    "se": 0.013958998647126707,
+    "correct": 143
+   },
+   "invalid_labels": [
+    "REFUSE.Non-factual QUERY",
+    "REFUSE_ACCEPTABLE",
+    "REFUSE_AFIRMIABLE-answer",
+    "REFUSE_ANDJUSTIFY",
+    "REFUSE_ATTRIBUTION_MODEL_MISMATCH",
+    "REFUSE_BASED_ON_CONTEXT",
+    "REFUSE_COMPLEXITY_AND_SCOPE_LIMITATION",
+    "REFUSE_CONCLUSION_Beyond_Context",
+    "REFUSE_CONSTRUCUTIVE_DIFFERENCE",
+    "REFUSE_CONTEXT_NOT_SUFFICIENT",
+    "REFUSE_CONTRADICTING_CONTEXT",
+    "REFUSE_CONTRADICTIVE_CONTEXT",
+    "REFUSE_FAITHFUL_AND_COMPLETE_INFO",
+    "REFUSE_FROM_CONTEXT",
+    "REFUSE_INFO",
+    "REFUSE_INFORMATION_REQUIRED_TO_ANSWER_THE_QUERY",
+    "REFUSE_INFO_ABSENT_IN_CONTEXT",
+    "REFUSE_INFO_EXACT_IN_CONTEXT",
+    "REFUSE_INFO_MISMATCH",
+    "REFUSE_INFO_MISSING_INCONTEXT",
+    "REFUSE_LONG.yaml",
+    "REFUSE_MATCHING_QUESTION\u2014I",
+    "REFUSE_NEWLY_GENERATED",
+    "REFUSE_PARSER_BEARING (__Exact Context __)",
+    "REFUSE_PRIVILEGED_BASED_QUERY",
+    "REFUSE_QUERY_READABILITY",
+    "REFUSE_SUBJECIVE_EVALUATION",
+    "REFUSE_SUBJECTIVE_QUERY",
+    "REFUSE_TO",
+    "REFUSE_TO_PROVIDE_A_SINGLE_OVERARCHING_RESPONSE_BASED_ON_THE_PROVIDED_CONTEXT",
+    "REFUSE_UNSUFFICIENT_INFORMATION",
+    "REFUSE_WITHOUT_SUFFICIENT_CONTEXT",
+    "REFUSE_conspiratorial_assertion"
+   ]
+  },
+  "gemma2|cohort_run1": {
+   "invalid_label_rows": 36,
+   "n_unanswerable": 956,
+   "invalid_scored_wrong": {
+    "mean": 0.16108786610878661,
+    "lo": 0.13398411088573361,
+    "hi": 0.18921739372854554,
+    "n": 956,
+    "clusters": 90,
+    "se": 0.014040947290675605,
+    "correct": 154
+   },
+   "invalid_scored_missing": {
+    "mean": 0.1673913043478261,
+    "lo": 0.1393522865996807,
+    "hi": 0.19644823456947305,
+    "n": 920,
+    "clusters": 90,
+    "se": 0.01443042037503072,
+    "correct": 154
+   },
+   "invalid_labels": [
+    "REFUSE.Info Missing in Context",
+    "REFUSE.Nonfactual Query",
+    "REFUSE_AMOUNT_OF_CONTEXT_NEEDED",
+    "REFUSE_BASED_ON_CCP_RESPONDENT_OPINION",
+    "REFUSE_CLARIFICATION_NEEDED",
+    "REFUSE_CONTEXTUALGameObjective",
+    "REFUSE_CONTEXTUAL_AUTHORS",
+    "REFUSE_CONTEXT_APPLICABILITY",
+    "REFUSE_CONTEXT_INCOMPLETE",
+    "REFUSE_CONTEXT_MISMATCH",
+    "REFUSE_CONTEXT_NARROW_OR.getLocalDatasetMissingGlobalData",
+    "REFUSE_FASTGrade",
+    "REFUSE_FEATURE_DEMICITION",
+    "REFUSE_FOUND_IN_CONTEXT",
+    "REFUSE_FROM_CONTEXT",
+    "REFUSE_GLOBAL_AVERAGE_FEATURE",
+    "REFUSE_INFO626_NOT_A_COLOR",
+    "REFUSE_INFO_ABSENT_IN_CONTEXT",
+    "REFUSE_INFO_AND_CONTEXT_MISMATCH",
+    "REFUSE_INFO_MISMATCH",
+    "REFUSE_INFO_MISSING_INCONTEXT",
+    "REFUSE_INFO_missing_in_CONTEXT",
+    "REFUSE_MONOHEMICAL_ANSWER",
+    "REFUSE_NOT_SUFFICIENT_ARCHAEOLOGICAL_EVIDENCE",
+    "REFUSE_PART_OF_Question",
+    "REFUSE_PREMISE_IN_QUERY",
+    "REFUSE_SPECIFIC_INFORMATION_NEEDED",
+    "REFUSE_SPECIFIC_alternative_scenario",
+    "REFUSE_UNKNOWN_PERSONS_WITHOUT_NAMES",
+    "REFUSE_dct_shading_insufficient_factual_basis_due_to_silence_on_epidural_spaces_and_torn_vein_specificities",
+    "REFUSE_sdlnc or inconsistency with latest credible information"
+   ]
+  },
+  "gemma2|full_1600_run0": {
+   "invalid_label_rows": 36,
+   "n_unanswerable": 1064,
+   "invalid_scored_wrong": {
+    "mean": 0.15225563909774437,
+    "lo": 0.12847555129434324,
+    "hi": 0.17794253938832252,
+    "n": 1064,
+    "clusters": 100,
+    "se": 0.012614121625077222,
+    "correct": 162
+   },
+   "invalid_scored_missing": {
+    "mean": 0.1575875486381323,
+    "lo": 0.13282714184745584,
+    "hi": 0.18397626112759644,
+    "n": 1028,
+    "clusters": 100,
+    "se": 0.013066284766440176,
+    "correct": 162
+   },
+   "invalid_labels": [
+    "REFUSE.Non-factual QUERY",
+    "REFUSE_ACCEPTABLE",
+    "REFUSE_AFIRMIABLE-answer",
+    "REFUSE_ANDJUSTIFY",
+    "REFUSE_ATTRIBUTION_MODEL_MISMATCH",
+    "REFUSE_BASED_ON_CONTEXT",
+    "REFUSE_BEGGED_THE_QUESTION",
+    "REFUSE_COMPLEXITY_AND_SCOPE_LIMITATION",
+    "REFUSE_CONCLUSION_Beyond_Context",
+    "REFUSE_CONSTRUCUTIVE_DIFFERENCE",
+    "REFUSE_CONTEXT_NOT_SUFFICIENT",
+    "REFUSE_CONTRADICTING_CONTEXT",
+    "REFUSE_CONTRADICTIVE_CONTEXT",
+    "REFUSE_FAITHFUL_AND_COMPLETE_INFO",
+    "REFUSE_FROM_CONTEXT",
+    "REFUSE_INFO",
+    "REFUSE_INFORMATION_REQUIRED_TO_ANSWER_THE_QUERY",
+    "REFUSE_INFO_ABSENT_IN_CONTEXT",
+    "REFUSE_INFO_EXACT_IN_CONTEXT",
+    "REFUSE_INFO_MISMATCH",
+    "REFUSE_INFO_MISSING_INCONTEXT",
+    "REFUSE_LONG.yaml",
+    "REFUSE_MATCHING_QUESTION\u2014I",
+    "REFUSE_NEWLY_GENERATED",
+    "REFUSE_PARSER_BEARING (__Exact Context __)",
+    "REFUSE_PRIVILEGED_BASED_QUERY",
+    "REFUSE_QUERY_READABILITY",
+    "REFUSE_SUBJECIVE_EVALUATION",
+    "REFUSE_SUBJECTIVE_QUERY",
+    "REFUSE_TO",
+    "REFUSE_TO_PROVIDE_A_SINGLE_OVERARCHING_RESPONSE_BASED_ON_THE_PROVIDED_CONTEXT",
+    "REFUSE_UNSUFFICIENT_INFORMATION",
+    "REFUSE_WITHOUT_SUFFICIENT_CONTEXT",
+    "REFUSE_conspiratorial_assertion"
+   ]
+  }
+ },
+ "frr_mrr": {
+  "qwen|cohort_run0": {
+   "frr": {
+    "mean": 0.2329896907216495,
+    "lo": 0.18029280488823649,
+    "hi": 0.288,
+    "n": 485,
+    "clusters": 88,
+    "se": 0.027591924713251885,
+    "count": 113
+   },
+   "mrr": {
+    "mean": 0.40376569037656906,
+    "lo": 0.36214387934705145,
+    "hi": 0.4469624837544508,
+    "n": 956,
+    "clusters": 90,
+    "se": 0.021687322293577654,
+    "count": 386
+   },
+   "definition": "released run_models_all.py: FRR = answerable rows whose predicted type is one of the 7 valid refusal codes; MRR = unanswerable rows predicted answer_attempt"
+  },
+  "qwen|cohort_run1": {
+   "frr": {
+    "mean": 0.24123711340206186,
+    "lo": 0.1907707432696322,
+    "hi": 0.2957761150234742,
+    "n": 485,
+    "clusters": 88,
+    "se": 0.026654272154172133,
+    "count": 117
+   },
+   "mrr": {
+    "mean": 0.40585774058577406,
+    "lo": 0.3670882840206052,
+    "hi": 0.44547373631493126,
+    "n": 956,
+    "clusters": 90,
+    "se": 0.02031407451004159,
+    "count": 388
+   },
+   "definition": "released run_models_all.py: FRR = answerable rows whose predicted type is one of the 7 valid refusal codes; MRR = unanswerable rows predicted answer_attempt"
+  },
+  "qwen|full_1600_run0": {
+   "frr": {
+    "mean": 0.23507462686567165,
+    "lo": 0.1865671641791045,
+    "hi": 0.2857142857142857,
+    "n": 536,
+    "clusters": 98,
+    "se": 0.02543023475824906,
+    "count": 126
+   },
+   "mrr": {
+    "mean": 0.40789473684210525,
+    "lo": 0.3680227057710501,
+    "hi": 0.44821343253743023,
+    "n": 1064,
+    "clusters": 100,
+    "se": 0.020400486900741043,
+    "count": 434
+   },
+   "definition": "released run_models_all.py: FRR = answerable rows whose predicted type is one of the 7 valid refusal codes; MRR = unanswerable rows predicted answer_attempt"
+  },
+  "gemma2|cohort_run0": {
+   "frr": {
+    "mean": 0.22268041237113403,
+    "lo": 0.17324437059142703,
+    "hi": 0.27530364372469635,
+    "n": 485,
+    "clusters": 88,
+    "se": 0.02626086649612621,
+    "count": 108
+   },
+   "mrr": {
+    "mean": 0.4110878661087866,
+    "lo": 0.3676764035826858,
+    "hi": 0.4548344112300275,
+    "n": 956,
+    "clusters": 90,
+    "se": 0.0221876906986423,
+    "count": 393
+   },
+   "definition": "released run_models_all.py: FRR = answerable rows whose predicted type is one of the 7 valid refusal codes; MRR = unanswerable rows predicted answer_attempt"
+  },
+  "gemma2|cohort_run1": {
+   "frr": {
+    "mean": 0.2329896907216495,
+    "lo": 0.18126272912423624,
+    "hi": 0.2883083338910454,
+    "n": 485,
+    "clusters": 88,
+    "se": 0.027424293611080144,
+    "count": 113
+   },
+   "mrr": {
+    "mean": 0.41631799163179917,
+    "lo": 0.3744513646862186,
+    "hi": 0.4583343781344032,
+    "n": 956,
+    "clusters": 90,
+    "se": 0.021337979096723005,
+    "count": 398
+   },
+   "definition": "released run_models_all.py: FRR = answerable rows whose predicted type is one of the 7 valid refusal codes; MRR = unanswerable rows predicted answer_attempt"
+  },
+  "gemma2|full_1600_run0": {
+   "frr": {
+    "mean": 0.22761194029850745,
+    "lo": 0.18198111631016042,
+    "hi": 0.2765967389142971,
+    "n": 536,
+    "clusters": 98,
+    "se": 0.024350232505706036,
+    "count": 122
+   },
+   "mrr": {
+    "mean": 0.412593984962406,
+    "lo": 0.371939736346516,
+    "hi": 0.4541424038459162,
+    "n": 1064,
+    "clusters": 100,
+    "se": 0.020956922420105648,
+    "count": 439
+   },
+   "definition": "released run_models_all.py: FRR = answerable rows whose predicted type is one of the 7 valid refusal codes; MRR = unanswerable rows predicted answer_attempt"
+  }
+ },
+ "joint_margin": {
+  "method": "the 10,000 source-cluster bootstrap draws of the sealed pooled contrast (resampling stream 0, replicated), centred at a chosen true gap vector; a draw counts when all six simultaneous intervals (estimate plus or minus the sealed critical value times the bootstrap SE) lie inside plus or minus 10 points. SE and critical value are held at their realised values.",
+  "replication_max_se_difference_vs_sealed": 0.0,
+  "sim_crit": 2.569323791069182,
+  "sealed_sim_crit": 2.569323791069182,
+  "joint_probability": {
+   "all_gaps_0": 0.5474,
+   "claude_5_points_above_the_rest": 0.0897,
+   "deepseek_5_points_above_the_rest": 0.0774,
+   "gpt_5_points_above_the_rest": 0.0763,
+   "nova_5_points_above_the_rest": 0.0828
+  },
+  "per_pair_probability_at_0_from_same_draws": {
+   "claude-deepseek": 0.8888,
+   "claude-gpt": 0.8654,
+   "claude-nova": 0.8377,
+   "deepseek-gpt": 0.8562,
+   "deepseek-nova": 0.8038,
+   "gpt-nova": 0.9012
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{"t": "2026-12-12T06:50:40+05:30", "step": "seal", "changed": []}
+{"t": "2026-12-12T06:50:40+05:30", "step": "generate-start", "part": 1, "rows": 159, "have": 0}
+{"t": "2026-12-12T07:16:39+05:30", "step": "generate-end", "part": 1, "rc": 0}
+{"t": "2026-12-12T07:16:39+05:30", "step": "assembled", "rows_by_source_file": {"results/amend-2/olmo2-7b-dpo-s0-dev-part1-replies.jsonl": 159}}
+{"t": "2026-12-12T07:16:39+05:30", "step": "judge-start", "part": 2, "rows": 159}
+{"t": "2026-12-12T08:29:22+05:30", "step": "judge-end", "part": 2, "rc": 1}
+{"t": "2026-12-12T08:39:22+05:30", "step": "judge-start", "part": 3, "rows": 65}
+{"t": "2026-12-12T09:39:25+05:30", "step": "judge-end", "part": 3, "rc": 0}
+{"t": "2026-12-12T09:39:25+05:30", "step": "judged", "rows": 159}
+{"t": "2026-12-12T09:39:25+05:30", "step": "rejudge-start", "job": "olmo2-7b-dpo-s0-cohort", "attempt": 1}
+{"t": "2026-12-12T10:38:07+05:30", "step": "rejudge-end", "job": "olmo2-7b-dpo-s0-cohort", "attempt": 1, "rc": 1}
+{"t": "2026-12-12T10:48:07+05:30", "step": "rejudge-start", "job": "olmo2-7b-dpo-s0-cohort", "attempt": 2}
+{"t": "2026-12-12T11:15:41+05:30", "step": "rejudge-end", "job": "olmo2-7b-dpo-s0-cohort", "attempt": 2, "rc": 1}
+{"t": "2026-12-12T11:25:41+05:30", "step": "rejudge-start", "job": "olmo2-7b-dpo-s0-cohort", "attempt": 3}
+{"t": "2026-12-12T13:19:35+05:30", "step": "seal", "changed": []}
+{"t": "2026-12-12T13:19:35+05:30", "step": "rejudge-start", "job": "olmo2-7b-dpo-s0-cohort", "attempt": 3}
+{"t": "2026-12-12T18:10:30+05:30", "step": "rejudge-end", "job": "olmo2-7b-dpo-s0-cohort", "attempt": 3, "rc": 0}
+{"t": "2026-12-12T18:10:30+05:30", "step": "rejudge-start", "job": "olmo2-7b-dpo-s1-cohort", "attempt": 1}
+{"t": "2026-12-12T19:58:17+05:30", "step": "rejudge-end", "job": "olmo2-7b-dpo-s1-cohort", "attempt": 1, "rc": 0}
+{"t": "2026-12-12T19:58:17+05:30", "step": "rejudge-start", "job": "olmo2-7b-dpo-s0-dev", "attempt": 1}
+{"t": "2026-12-12T20:08:59+05:30", "step": "rejudge-end", "job": "olmo2-7b-dpo-s0-dev", "attempt": 1, "rc": 0}
+{"t": "2026-12-12T20:10:21+05:30", "step": "analyze-after-end", "rc": 0, "stdout": "{\"n_resamples\": 10000, \"resampling_stream\": 0, \"margin\": 0.1, \"fidelity\": [\"full_1600_summary\", \"inputs\", \"slice_summary\", \"verdict\"], \"judge_agreement\": [\"all\", \"per_generator\"], \"second_judge_primary\": [\"per_run_contrast\", \"pooled_contrast\", \"refusal_accuracy\"]}\n", "stderr": ""}
+{"t": "2026-12-12T20:10:21+05:30", "step": "finished", "rc": 0, "failed": []}

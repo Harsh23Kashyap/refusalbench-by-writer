@@ -1,0 +1,6 @@
+{"t": "2026-12-13T13:59:01+0530", "step": "zero_compute", "event": "start", "cmd": ["./environment/.venv/bin/python", "scripts/fix3_zero_compute.py"]}
+{"t": "2026-12-13T13:59:01+0530", "step": "zero_compute", "event": "end", "returncode": 0, "timed_out": false, "seconds": 0.161}
+{"t": "2026-12-13T13:59:01+0530", "step": "decomposition", "event": "start", "cmd": ["./environment/.venv/bin/python", "scripts/analyze_amend4.py"]}
+{"t": "2026-12-13T13:59:02+0530", "step": "decomposition", "event": "end", "returncode": 0, "timed_out": false, "seconds": 0.799}
+{"t": "2026-12-13T13:59:02+0530", "step": "coverage", "event": "start", "cmd": ["python3", "-m", "prt", "heavy", "--", "./environment/.venv/bin/python", "./scripts/coverage_amend4.py"]}
+{"t": "2026-12-13T14:04:37+0530", "step": "coverage", "event": "end", "returncode": 1, "timed_out": false, "seconds": 335.221}

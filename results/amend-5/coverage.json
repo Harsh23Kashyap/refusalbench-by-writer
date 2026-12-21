@@ -1,0 +1,81 @@
+{
+ "sims_per_scenario": 400,
+ "resamples_per_sim": 1000,
+ "simulation_stream": 20261214,
+ "workers": 6,
+ "outcome": "OLMo-2-7B-DPO pooled runs, first judge, 956 unanswerable cohort rows",
+ "margin": 0.1,
+ "seconds": 970.2,
+ "lstsq_fallbacks": 2,
+ "fits": 800800,
+ "scenarios": {
+  "null": {
+   "true_gaps": {
+    "claude-deepseek": -0.000386730501354721,
+    "claude-gpt": -0.0009658019835460108,
+    "claude-nova": 0.0003401902193367161,
+    "deepseek-gpt": -0.0005790714821912897,
+    "deepseek-nova": 0.0007269207206914371,
+    "gpt-nova": 0.0013059922028827269
+   },
+   "n": 400,
+   "simultaneous_coverage_all_six": 0.9325,
+   "simultaneous_coverage_mc_se": 0.0125442965127583,
+   "per_pair_simultaneous_coverage": {
+    "claude-deepseek": 0.9825,
+    "claude-gpt": 0.98,
+    "claude-nova": 0.995,
+    "deepseek-gpt": 0.99,
+    "deepseek-nova": 0.9825,
+    "gpt-nova": 0.9875
+   },
+   "per_pair_marginal_percentile_coverage": {
+    "claude-deepseek": 0.9225,
+    "claude-gpt": 0.935,
+    "claude-nova": 0.9525,
+    "deepseek-gpt": 0.9525,
+    "deepseek-nova": 0.9225,
+    "gpt-nova": 0.9375
+   },
+   "decision_shares": {
+    "generator dependence": 0.0675,
+    "inconclusive": 0.27,
+    "no dependence beyond margin": 0.6625
+   }
+  },
+  "observed": {
+   "true_gaps": {
+    "claude-deepseek": -0.0027688996572838233,
+    "claude-gpt": 0.020348618635427695,
+    "claude-nova": 0.0020820971399652015,
+    "deepseek-gpt": 0.02311751829271152,
+    "deepseek-nova": 0.004850996797249025,
+    "gpt-nova": -0.018266521495462495
+   },
+   "n": 400,
+   "simultaneous_coverage_all_six": 0.9275,
+   "simultaneous_coverage_mc_se": 0.012965699942540704,
+   "per_pair_simultaneous_coverage": {
+    "claude-deepseek": 0.99,
+    "claude-gpt": 0.985,
+    "claude-nova": 0.9825,
+    "deepseek-gpt": 0.98,
+    "deepseek-nova": 0.98,
+    "gpt-nova": 0.9875
+   },
+   "per_pair_marginal_percentile_coverage": {
+    "claude-deepseek": 0.955,
+    "claude-gpt": 0.9425,
+    "claude-nova": 0.9425,
+    "deepseek-gpt": 0.9325,
+    "deepseek-nova": 0.95,
+    "gpt-nova": 0.9375
+   },
+   "decision_shares": {
+    "generator dependence": 0.1525,
+    "inconclusive": 0.33,
+    "no dependence beyond margin": 0.5175
+   }
+  }
+ }
+}

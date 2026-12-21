@@ -1,0 +1,8 @@
+{
+ "n_checks": 149,
+ "failed": [],
+ "corruptions_rejected": 10,
+ "of": 10,
+ "passed": true
+}
+environment/.venv/bin/python validate/validate_fix2.py --out $T/v.json  75.66s user 20.79s system 130% cpu 1:13.83 total

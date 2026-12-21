@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/refusalbench-case-1.json"
+exit 0
+PASS export: case P-Contradiction MEDIUM, 4 writers, OLMo right in run 0 4, run 1 3, Llama right in run 0 0; matches data.json and all three judged files
+

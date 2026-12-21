@@ -1,0 +1,40 @@
+{
+ "constant_table": {
+  "all_1064": [
+   "REFUSE_CONTRADICTORY_CONTEXT",
+   0.17575187969924813
+  ],
+  "cohort_956": [
+   "REFUSE_INFO_MISSING_IN_CONTEXT",
+   0.17782426778242677
+  ]
+ },
+ "paper": {
+  "all_1064": {
+   "1B": {
+    "paper": 0.051,
+    "minus_best_constant_points": -12.475188,
+    "minus_uniform_points": -9.185714
+   },
+   "32B": {
+    "paper": 0.193,
+    "minus_best_constant_points": 1.724812,
+    "minus_uniform_points": 5.014286
+   }
+  },
+  "cohort_956": {
+   "1B": {
+    "paper": 0.051,
+    "minus_best_constant_points": -12.682427,
+    "minus_uniform_points": -9.185714
+   },
+   "32B": {
+    "paper": 0.193,
+    "minus_best_constant_points": 1.517573,
+    "minus_uniform_points": 5.014286
+   }
+  }
+ }
+}
+
+--- stderr ---

@@ -1,0 +1,11 @@
+{
+ "matched": true,
+ "observed": {
+  "leaf_fields_compared": 477,
+  "fields_differing": 0,
+  "exit_code": 0,
+  "seconds": 30.7,
+  "first_sha256": "6ff407fa39356c30dcae84a45684c0927908ea978f4f8d0b32997e0725a9a591",
+  "rerun_sha256": "6ff407fa39356c30dcae84a45684c0927908ea978f4f8d0b32997e0725a9a591"
+ }
+}

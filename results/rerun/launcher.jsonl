@@ -1,0 +1,15 @@
+{"t": "2026-12-11T10:02:31+05:30", "step": "driver-start", "pid": 99969}
+{"t": "2026-12-11T10:02:31+05:30", "step": "env-start"}
+{"t": "2026-12-11T10:15:59+05:30", "step": "env-end", "rc": -15}
+{"t": "2026-12-11T10:15:59+05:30", "step": "driver-stop", "reason": "env build failed"}
+{"t": "2026-12-11T10:16:10+05:30", "step": "driver-start", "pid": 11016}
+{"t": "2026-12-11T10:16:10+05:30", "step": "env-start"}
+{"t": "2026-12-11T10:16:22+05:30", "step": "env-end", "rc": 0}
+{"t": "2026-12-11T10:16:22+05:30", "step": "analysis-start"}
+{"t": "2026-12-11T10:17:52+05:30", "step": "analysis-end", "rc": 0}
+{"t": "2026-12-11T10:17:52+05:30", "step": "generate-start", "part": 1, "rows": 200}
+{"t": "2026-12-11T12:45:10+05:30", "step": "generate-end", "part": 1, "rc": 0}
+{"t": "2026-12-11T12:45:10+05:30", "step": "judge-start", "part": 1, "rows": 200}
+{"t": "2026-12-11T13:01:46+05:30", "step": "judge-end", "part": 1, "rc": 0}
+{"t": "2026-12-11T13:01:46+05:30", "step": "compare-end", "rc": 0, "stdout": "{\n \"matched\": true,\n \"analysis_fields_differing\": 0,\n \"identical_replies\": 200,\n \"n_replies\": 200,\n \"identical_prompt_tokens\": 200,\n \"subset_unanswerable_rows\": 136,\n \"subset_answerable_rows\": 64,\n \"subset_refusal_accuracy_first\": 0.1323529411764706,\n \"subset_refusal_accuracy_rerun\": 0.1323529411764706,\n \"subset_answer_accuracy_first\": 0.546875,\n \"subset_answer_accuracy_rerun\": 0.546875,\n \"rows_same_correctness\": 200\n}\n", "stderr": ""}
+{"t": "2026-12-11T13:01:46+05:30", "step": "driver-end", "rc": 0}

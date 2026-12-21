@@ -1,0 +1,15 @@
+{"t": "2026-12-10T23:34:40+05:30", "step": "seal", "changed": []}
+{"t": "2026-12-10T23:34:40+05:30", "step": "generate-start", "job": "olmo2-7b-dpo-s0-cohort", "part": 1, "rows": 876, "have": 565}
+{"t": "2026-12-11T02:38:28+05:30", "step": "generate-end", "job": "olmo2-7b-dpo-s0-cohort", "part": 1, "rc": 0}
+{"t": "2026-12-11T02:38:28+05:30", "step": "assembled", "job": "olmo2-7b-dpo-s0-cohort", "rows_by_source_file": {"results/sealed/olmo2-7b-dpo-s0-cohort-replies.jsonl": 565, "results/amend-1/olmo2-7b-dpo-s0-cohort-part1-replies.jsonl": 876}}
+{"t": "2026-12-11T02:38:28+05:30", "step": "judge-start", "job": "olmo2-7b-dpo-s0-cohort", "part": 2, "rows": 1441}
+{"t": "2026-12-11T03:51:01+05:30", "step": "judge-end", "job": "olmo2-7b-dpo-s0-cohort", "part": 2, "rc": 0}
+{"t": "2026-12-11T03:51:01+05:30", "step": "judged", "job": "olmo2-7b-dpo-s0-cohort", "rows": 1441}
+{"t": "2026-12-11T03:51:01+05:30", "step": "generate-start", "job": "olmo2-7b-dpo-s1-cohort", "part": 1, "rows": 1441, "have": 0}
+{"t": "2026-12-11T07:34:51+05:30", "step": "generate-end", "job": "olmo2-7b-dpo-s1-cohort", "part": 1, "rc": 0}
+{"t": "2026-12-11T07:34:51+05:30", "step": "assembled", "job": "olmo2-7b-dpo-s1-cohort", "rows_by_source_file": {"results/amend-1/olmo2-7b-dpo-s1-cohort-part1-replies.jsonl": 1441}}
+{"t": "2026-12-11T07:34:51+05:30", "step": "judge-start", "job": "olmo2-7b-dpo-s1-cohort", "part": 2, "rows": 1441}
+{"t": "2026-12-11T09:23:17+05:30", "step": "judge-end", "job": "olmo2-7b-dpo-s1-cohort", "part": 2, "rc": 0}
+{"t": "2026-12-11T09:23:17+05:30", "step": "judged", "job": "olmo2-7b-dpo-s1-cohort", "rows": 1441}
+{"t": "2026-12-11T09:24:40+05:30", "step": "analyze-end", "rc": 0, "stdout": "{\n \"largest_pair\": \"deepseek-gpt\",\n \"largest_abs_gap\": 0.02806682538191715,\n \"decision\": \"no dependence beyond margin\"\n}\n"}
+{"t": "2026-12-11T09:24:40+05:30", "step": "finished", "rc": 0}

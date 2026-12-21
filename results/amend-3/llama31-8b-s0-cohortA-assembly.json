@@ -1,0 +1,10 @@
+{
+ "rows": 485,
+ "rows_by_source_file": {
+  "results/amend-3/llama31-8b-s0-cohortA-part1-replies.jsonl": 485
+ },
+ "source_sha256": {
+  "results/amend-3/llama31-8b-s0-cohortA-part1-replies.jsonl": "7a5b8d09a0d06c488415047b6e959130eefc5082f1113007bc993075ca7f3f9e"
+ },
+ "replies_sha256": "7a5b8d09a0d06c488415047b6e959130eefc5082f1113007bc993075ca7f3f9e"
+}

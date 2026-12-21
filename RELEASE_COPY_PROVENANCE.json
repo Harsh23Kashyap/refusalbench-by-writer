@@ -1,0 +1,89 @@
+{
+  "files": {
+    "results/amend-2/extension-run.json": {
+      "original_sha256": "eca4e0dfc79000fd0fc7c3bd4fc397369c707fc7f1f183801395d113f3df91ec",
+      "release_sha256": "1e6e4a04cbb15f80416000d6b58e10b531a729acb66bdaeba2fad91ba704706c"
+    },
+    "results/amend-2/fidelity-validation.json": {
+      "original_sha256": "38d1ff40302cb10d67a3967e8675887ee7dd2f3dbec2a8d194928a7eaffcc78d",
+      "release_sha256": "7653669df3115c23c449813010e733fa14ac389a1d5dfe01c2ab7d315b214ace"
+    },
+    "results/amend-3/extension-run.json": {
+      "original_sha256": "e0085d1286a460e25015a71e8f4db8b2c36ce14adf61908c07f2754382ea4215",
+      "release_sha256": "9b886bf71a0b3007723af4f43ccb19f6e7e99c407eb16f5e2b86cd5dff164d90"
+    },
+    "results/amend-4/extension-run.json": {
+      "original_sha256": "352196e2c28a990c3c5e1af1e87c6cd4fa25226a8cb4c3e2b89f0059bd51fe47",
+      "release_sha256": "e7cc640e5690bf0871714179f54c4ab7193f5f127039369a962c038ea6096f19"
+    },
+    "results/amend-4/launcher.jsonl": {
+      "original_sha256": "bb0c7dfa80bd71805b8c45e96de3212ce2f45957970673da62904d6aa0c15945",
+      "release_sha256": "941ed237b29466c1c4eb7c8b946099eff132e41401215afe0b2768da6cf6f0ce"
+    },
+    "results/amend-5/extension-run.json": {
+      "original_sha256": "ea732d77b55ba70e053fc301203688faf52ef12fcab3c0ba92fd779e1c7c79fe",
+      "release_sha256": "b1aa03a1b454531f752bc5d5783d9bf94f4aa74f6f50a36ff7b7182165ee9752"
+    },
+    "results/amend-5/launcher.jsonl": {
+      "original_sha256": "3bc7f521c036b4bb144ee2805bd302afd4a9ed203026a8ce331defb5eea90fcc",
+      "release_sha256": "293e852bc477148f37e317f11d6463e3dc81d3fbd45e079064a133c4996af7bd"
+    },
+    "results/amendment-2-after-validation.json": {
+      "original_sha256": "d3efa3d9a37a47dc279465556d5c277804b3ccf9da27740b55b2b4fbbca24841",
+      "release_sha256": "6283d0150174eaea1786a22d7063af9b3452b2b2f91c0490ae549170ac3718c8"
+    },
+    "results/amendment-2-validation.json": {
+      "original_sha256": "f1f5f9070a4e2fcc9118dcdc8c4b3612135ebd27168b4f0bd9f89b3290c9f083",
+      "release_sha256": "1391cf4947553dabd38d492354ce3e2602476f78d71fb242ff7be9cfd01aa51d"
+    },
+    "results/amendment-3-validation.json": {
+      "original_sha256": "e679c2d76586a40bce2196d00771891026790fb2540bbdb7b8ae13de0ad635b6",
+      "release_sha256": "d8bfe2217c9fff64afc82a52b48d4a1b2c1a0a53cf1240b2db4cabfc9236d30b"
+    },
+    "results/amendment-4-validation.json": {
+      "original_sha256": "42209b9edd68d8c69884766898c1dad05902ccd975120b05073a87bae77571cc",
+      "release_sha256": "2b26b52fad162130da1ab3a8ca48b127a865413a9c66acefb9b5d6bac4a7b316"
+    },
+    "results/extension-run.json": {
+      "original_sha256": "efcddd79ca43742794f521255a61bcff9f3952b2eeb49e9e04f6b0c01c9604e8",
+      "release_sha256": "d34c3f0fcdf060d685cf34068e2cb601b85f070bceaa38e17cecb39a5628948c"
+    },
+    "results/extension-validation.json": {
+      "original_sha256": "76f4746907086ae2914a524391759e39699b08226ac5dc385d76943338836561",
+      "release_sha256": "b06efd8e3405f037ee007fad31995de05c6a8565c0233bea24b625b1e38cacc4"
+    },
+    "results/fix-2-validation.json": {
+      "original_sha256": "7d2ac7ee280cd661ea012ab65fcaa712d9ba1d65745e507dfe7f75f4c54ed944",
+      "release_sha256": "bfabd027abec9f235bcf81de65e4260a1a89934abfb420a63a1993059bb72aa7"
+    },
+    "results/logs/env-amend2-build.log": {
+      "original_sha256": "74c21a7d742081b1fec843adeccae76d9a8ac475613d1f33cad8c598eae0e294",
+      "release_sha256": "59bb317ab0d72f50c79f252c2208a4fd5935551b0237a3963846f6f61739c556"
+    },
+    "results/logs/fetch-7b-dpo.log": {
+      "original_sha256": "0ba5ea0c6e4bd04709a98f2b2611874b57fa7b5a46fd2f873b0bdd68a05cae4b",
+      "release_sha256": "cc32dc76ecb71772553737dc6452296cb8c91ebd42494cb26f53589e072ea38f"
+    },
+    "results/logs/validate-amend2-after-trial1-linalgerror.log": {
+      "original_sha256": "4d9093e086562500b207dbc06ddf86e54bb9b0faf091089200e91e1b518bd4a9",
+      "release_sha256": "279ea8c0557cb515d95af7da5273cddfec0c5ae08c86128e6200ed587bbc2e4a"
+    }
+  },
+  "notice": "Original validation hashes and scientific files are preserved. These pairs verify only path-redacted publication copies, not original execution seals. Private workstation receipts are not included.",
+  "numeric_boolean_structure_equal": [
+    "results/amend-2/extension-run.json",
+    "results/amend-2/fidelity-validation.json",
+    "results/amend-3/extension-run.json",
+    "results/amend-4/extension-run.json",
+    "results/amend-5/extension-run.json",
+    "results/amendment-2-after-validation.json",
+    "results/amendment-2-validation.json",
+    "results/amendment-3-validation.json",
+    "results/amendment-4-validation.json",
+    "results/extension-run.json",
+    "results/extension-validation.json",
+    "results/fix-2-validation.json"
+  ],
+  "schema": 1,
+  "scope": "publication-path-redaction"
+}

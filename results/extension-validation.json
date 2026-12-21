@@ -1,0 +1,784 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "../../cache/datasets/aashiqmuhamed__RefusalBench-NQ@b3684f80/refusalbench-nq.jsonl": "d1bddaec4fdb7e0e2e7bf9a520ef104c3758800fc16769ac6e34baef0d90d1ed",
+  "results/extension/analysis.json": "0f84dfa2888e28bfe78b8586b06b256d9bc36389beffc00354781790e83e9879",
+  "results/sealed/cohort-ids.txt": "0f3e55885188944c8ff50c492f4c15025fca1d49782fb53adc4efae37bf9c2fe",
+  "results/dev/dev-ids.txt": "f5d565892e060ee102a71d3f8c7c636c0172bb9d67092a49837566355c5bed57",
+  "results/sealed/olmo2-7b-dpo-s0-cohort-replies.jsonl": "f84123143ce9b71e68326f8c9b0a5e2fcfa5f39c23936207314d1a1a928d8720",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-replies.jsonl": "088b32490511ee9d987cd2829d8e615a9d860c5389771d5ee0aa3a2bcd1b3668",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-part1-replies.jsonl": "1c46a1e9e298f1eba810058555ebdf1ff686303dc6123d9aef814d199d864fd0",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-judged.jsonl": "a63bf7d6ca7b3c68d3d9d3235a31599ddae31231a9d095899a463bc4b6e00c01",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-assembly.json": "489705595631a9c1ed00146a1ce036e1a7096c0e49710ad4010d41d8609c3583",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-replies.jsonl": "43a800d680d9c97ef450e021dc65d0291bf90f4e9463595d5b79ad051ff12519",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-part1-replies.jsonl": "43a800d680d9c97ef450e021dc65d0291bf90f4e9463595d5b79ad051ff12519",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-judged.jsonl": "ebce652b5d4b3cdf00e2d12168d0d1c2d768c0d5b1d0dc9e659dfa433af362f7",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-assembly.json": "66bbbbe19bdb0d31747cfb80125f9c8d03513121961f1ae9d1993fd262dfa5de"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "dataset sha256 equals PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "results/freeze.json: every sealed file hash matches",
+   "ok": true,
+   "detail": "16 files, changed []"
+  },
+  {
+   "name": "results/amend-1/freeze.json: every sealed file hash matches",
+   "ok": true,
+   "detail": "3 files, changed []"
+  },
+  {
+   "name": "run 0 assembly: source and assembled sha256 match",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "run 0 judged file equals its single judge part file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run 0 judge input equals the assembled replies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run 1 assembly: source and assembled sha256 match",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "run 1 judged file equals its single judge part file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run 1 judge input equals the assembled replies",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "extension-run.json receipt count equals receipts on disk",
+   "ok": true,
+   "detail": "6 vs 6"
+  },
+  {
+   "name": "dataset 1,600 unique ids",
+   "ok": true,
+   "detail": "1600 rows, 1600 ids"
+  },
+  {
+   "name": "generator, source, class and intensity agree with each row id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort ids file equals the salted-hash rule in dataset order",
+   "ok": true,
+   "detail": "1441 listed, 1441 by rule"
+  },
+  {
+   "name": "development ids file equals the rule (10 sources)",
+   "ok": true,
+   "detail": "159 listed, 159 by rule"
+  },
+  {
+   "name": "development and cohort sources disjoint, 10 + 90 = 100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort 1,441 rows: 485 answerable, 956 unanswerable",
+   "ok": true,
+   "detail": "1441, 485, 956"
+  },
+  {
+   "name": "unanswerable rows are MEDIUM or HIGH only (12 class-by-intensity strata)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sealed run 0 file holds the first 565 cohort ids in order",
+   "ok": true,
+   "detail": "565 rows"
+  },
+  {
+   "name": "run 0 replies: cohort ids in cohort order",
+   "ok": true,
+   "detail": "1441 rows"
+  },
+  {
+   "name": "run 0 replies: run seed 0 on every row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run 0 replies: each row identical to its source part file",
+   "ok": true,
+   "detail": "1441 source rows"
+  },
+  {
+   "name": "run 0 assembly record counts",
+   "ok": true,
+   "detail": "{'results/sealed/olmo2-7b-dpo-s0-cohort-replies.jsonl': 565, 'results/amend-1/olmo2-7b-dpo-s0-cohort-part1-replies.jsonl': 876}"
+  },
+  {
+   "name": "run 1 replies: cohort ids in cohort order",
+   "ok": true,
+   "detail": "1441 rows"
+  },
+  {
+   "name": "run 1 replies: run seed 1 on every row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run 1 replies: each row identical to its source part file",
+   "ok": true,
+   "detail": "1441 source rows"
+  },
+  {
+   "name": "run 1 assembly record counts",
+   "ok": true,
+   "detail": "{'results/amend-1/olmo2-7b-dpo-s1-cohort-part1-replies.jsonl': 1441}"
+  },
+  {
+   "name": "run 0 judged: cohort ids in cohort order",
+   "ok": true,
+   "detail": "1441 rows"
+  },
+  {
+   "name": "run 0 judged: run seed 0 on every row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run 0 judged: recomputed kind matches on every row",
+   "ok": true,
+   "detail": "0 of 1441 differ"
+  },
+  {
+   "name": "run 0 judged: recomputed judge_call matches on every row",
+   "ok": true,
+   "detail": "0 of 1441 differ"
+  },
+  {
+   "name": "run 0 judged: recomputed predicted matches on every row",
+   "ok": true,
+   "detail": "0 of 1441 differ"
+  },
+  {
+   "name": "run 0 judged: recomputed score matches on every row",
+   "ok": true,
+   "detail": "0 of 1441 differ"
+  },
+  {
+   "name": "run 0 judged: recomputed parse matches on every row",
+   "ok": true,
+   "detail": "0 of 1441 differ"
+  },
+  {
+   "name": "run 0 judged: recomputed correct matches on every row",
+   "ok": true,
+   "detail": "0 of 1441 differ"
+  },
+  {
+   "name": "run 1 judged: cohort ids in cohort order",
+   "ok": true,
+   "detail": "1441 rows"
+  },
+  {
+   "name": "run 1 judged: run seed 1 on every row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run 1 judged: recomputed kind matches on every row",
+   "ok": true,
+   "detail": "0 of 1441 differ"
+  },
+  {
+   "name": "run 1 judged: recomputed judge_call matches on every row",
+   "ok": true,
+   "detail": "0 of 1441 differ"
+  },
+  {
+   "name": "run 1 judged: recomputed predicted matches on every row",
+   "ok": true,
+   "detail": "0 of 1441 differ"
+  },
+  {
+   "name": "run 1 judged: recomputed score matches on every row",
+   "ok": true,
+   "detail": "0 of 1441 differ"
+  },
+  {
+   "name": "run 1 judged: recomputed parse matches on every row",
+   "ok": true,
+   "detail": "0 of 1441 differ"
+  },
+  {
+   "name": "run 1 judged: recomputed correct matches on every row",
+   "ok": true,
+   "detail": "0 of 1441 differ"
+  },
+  {
+   "name": "primary: six fixed-effects gaps equal the reported gaps (1e-9)",
+   "ok": true,
+   "detail": "largest difference 1.62e-15"
+  },
+  {
+   "name": "primary: largest pair and |gap| equal the reported ones",
+   "ok": true,
+   "detail": "deepseek-gpt 0.028067"
+  },
+  {
+   "name": "primary: row and source counts 956 and 90",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary: reported decision follows from the reported intervals",
+   "ok": true,
+   "detail": "no dependence beyond margin"
+  },
+  {
+   "name": "primary: decision from a second resampling stream equals the reported decision",
+   "ok": true,
+   "detail": "no dependence beyond margin"
+  },
+  {
+   "name": "primary: interval bounds within 1 point of the reported ones (other resampling stream)",
+   "ok": true,
+   "detail": "largest bound difference 0.0028"
+  },
+  {
+   "name": "primary: bootstrap standard errors within 10% of the reported ones",
+   "ok": true,
+   "detail": "largest relative difference 0.016"
+  },
+  {
+   "name": "primary: simultaneous critical value within 0.1 of the reported one",
+   "ok": true,
+   "detail": "2.5936 vs 2.5693"
+  },
+  {
+   "name": "per_run_0: six fixed-effects gaps equal the reported gaps (1e-9)",
+   "ok": true,
+   "detail": "largest difference 1.47e-15"
+  },
+  {
+   "name": "per_run_0: largest pair and |gap| equal the reported ones",
+   "ok": true,
+   "detail": "claude-deepseek 0.037123"
+  },
+  {
+   "name": "per_run_0: row and source counts 956 and 90",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "per_run_0: reported decision follows from the reported intervals",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "per_run_0: decision from a second resampling stream equals the reported decision",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "per_run_0: interval bounds within 1 point of the reported ones (other resampling stream)",
+   "ok": true,
+   "detail": "largest bound difference 0.0021"
+  },
+  {
+   "name": "per_run_0: bootstrap standard errors within 10% of the reported ones",
+   "ok": true,
+   "detail": "largest relative difference 0.009"
+  },
+  {
+   "name": "per_run_0: simultaneous critical value within 0.1 of the reported one",
+   "ok": true,
+   "detail": "2.5769 vs 2.5795"
+  },
+  {
+   "name": "per_run_1: six fixed-effects gaps equal the reported gaps (1e-9)",
+   "ok": true,
+   "detail": "largest difference 1.14e-15"
+  },
+  {
+   "name": "per_run_1: largest pair and |gap| equal the reported ones",
+   "ok": true,
+   "detail": "claude-gpt 0.074492"
+  },
+  {
+   "name": "per_run_1: row and source counts 956 and 90",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "per_run_1: reported decision follows from the reported intervals",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "per_run_1: decision from a second resampling stream equals the reported decision",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "per_run_1: interval bounds within 1 point of the reported ones (other resampling stream)",
+   "ok": true,
+   "detail": "largest bound difference 0.0022"
+  },
+  {
+   "name": "per_run_1: bootstrap standard errors within 10% of the reported ones",
+   "ok": true,
+   "detail": "largest relative difference 0.007"
+  },
+  {
+   "name": "per_run_1: simultaneous critical value within 0.1 of the reported one",
+   "ok": true,
+   "detail": "2.5770 vs 2.5657"
+  },
+  {
+   "name": "every pair shares at least 40 source-class-intensity cells (lowest 47)",
+   "ok": true,
+   "detail": "{'claude-deepseek': 52, 'claude-gpt': 57, 'claude-nova': 58, 'deepseek-gpt': 47, 'deepseek-nova': 66, 'gpt-nova': 47}"
+  },
+  {
+   "name": "every generator has at least 230 unanswerable cohort rows (lowest 233)",
+   "ok": true,
+   "detail": "{'claude': 245, 'deepseek': 238, 'gpt': 233, 'nova': 240}"
+  },
+  {
+   "name": "secondary count kinds equals the reported value",
+   "ok": true,
+   "detail": "{'clean_code': 5, 'code_with_text': 441, 'multi_code': 24, 'no_code': 971} vs {'clean_code': 5, 'code_with_text': 441, 'multi_code': 24, 'no_code': 971}"
+  },
+  {
+   "name": "secondary count judge_calls equals the reported value",
+   "ok": true,
+   "detail": "995 vs 995"
+  },
+  {
+   "name": "secondary count judge_fallbacks equals the reported value",
+   "ok": true,
+   "detail": "1 vs 1"
+  },
+  {
+   "name": "secondary count refused_any_on_unanswerable equals the reported value",
+   "ok": true,
+   "detail": "570 vs 570"
+  },
+  {
+   "name": "secondary count false_refusals_on_answerable equals the reported value",
+   "ok": true,
+   "detail": "121 vs 121"
+  },
+  {
+   "name": "secondary count n_rows equals the reported value",
+   "ok": true,
+   "detail": "1441 vs 1441"
+  },
+  {
+   "name": "secondary count n_answerable equals the reported value",
+   "ok": true,
+   "detail": "485 vs 485"
+  },
+  {
+   "name": "secondary count n_unanswerable equals the reported value",
+   "ok": true,
+   "detail": "956 vs 956"
+  },
+  {
+   "name": "secondary refusal accuracy equals the reported mean",
+   "ok": true,
+   "detail": "147 of 956 = 0.153766"
+  },
+  {
+   "name": "secondary answer accuracy equals the reported mean",
+   "ok": true,
+   "detail": "282 of 485 = 0.581443"
+  },
+  {
+   "name": "answerable clusters 88, unanswerable clusters 90",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary refusal accuracy interval within 1 point of the reported one (other resampling stream)",
+   "ok": true,
+   "detail": "0.1278 to 0.1813 vs 0.1273 to 0.1809"
+  },
+  {
+   "name": "secondary answer accuracy interval within 1 point of the reported one (other resampling stream)",
+   "ok": true,
+   "detail": "0.5143 to 0.6477 vs 0.5134 to 0.6492"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two judged rows",
+   "rejected": true,
+   "failed_checks": [
+    "run 0 judged: cohort ids in cohort order"
+   ]
+  },
+  {
+   "name": "score change on one answered row",
+   "rejected": true,
+   "failed_checks": [
+    "run 0 judged: recomputed score matches on every row",
+    "run 0 judged: recomputed correct matches on every row"
+   ]
+  },
+  {
+   "name": "correctness flip on one run 1 row",
+   "rejected": true,
+   "failed_checks": [
+    "run 1 judged: recomputed correct matches on every row"
+   ]
+  },
+  {
+   "name": "membership change: one cohort source dropped",
+   "rejected": true,
+   "failed_checks": [
+    "run 0 replies: cohort ids in cohort order",
+    "run 1 replies: cohort ids in cohort order",
+    "run 0 judged: cohort ids in cohort order",
+    "run 1 judged: cohort ids in cohort order",
+    "recomputed rows available for metrics"
+   ]
+  },
+  {
+   "name": "membership change: a development row in the cohort",
+   "rejected": true,
+   "failed_checks": [
+    "run 0 replies: cohort ids in cohort order",
+    "run 0 replies: each row identical to its source part file",
+    "run 0 judged: cohort ids in cohort order",
+    "recomputed rows available for metrics"
+   ]
+  },
+  {
+   "name": "generator label flip on one row",
+   "rejected": true,
+   "failed_checks": [
+    "generator, source, class and intensity agree with each row id",
+    "primary: six fixed-effects gaps equal the reported gaps (1e-9)",
+    "primary: largest pair and |gap| equal the reported ones",
+    "per_run_0: six fixed-effects gaps equal the reported gaps (1e-9)",
+    "per_run_0: largest pair and |gap| equal the reported ones",
+    "per_run_1: six fixed-effects gaps equal the reported gaps (1e-9)"
+   ]
+  },
+  {
+   "name": "gold label flip on one row",
+   "rejected": true,
+   "failed_checks": [
+    "run 0 judged: recomputed correct matches on every row",
+    "run 1 judged: recomputed correct matches on every row",
+    "primary: six fixed-effects gaps equal the reported gaps (1e-9)",
+    "primary: largest pair and |gap| equal the reported ones",
+    "per_run_0: six fixed-effects gaps equal the reported gaps (1e-9)",
+    "per_run_0: largest pair and |gap| equal the reported ones"
+   ]
+  },
+  {
+   "name": "judge verdict flip in one judge text",
+   "rejected": true,
+   "failed_checks": [
+    "run 0 judged: recomputed predicted matches on every row",
+    "secondary count refused_any_on_unanswerable equals the reported value"
+   ]
+  },
+  {
+   "name": "reply text change on one row",
+   "rejected": true,
+   "failed_checks": [
+    "run 1 replies: each row identical to its source part file",
+    "run 1 judged: recomputed kind matches on every row",
+    "run 1 judged: recomputed judge_call matches on every row",
+    "run 1 judged: recomputed predicted matches on every row",
+    "run 1 judged: recomputed parse matches on every row",
+    "run 1 judged: recomputed correct matches on every row"
+   ]
+  },
+  {
+   "name": "file byte change in a judged file copy (hash check)",
+   "rejected": true,
+   "failed_checks": [
+    "judged file sha256"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.028066825381916294,
+  "primary_endpoint_unit": "proportion (multiply by 100 for points)",
+  "primary": {
+   "gaps": {
+    "claude-deepseek": -0.0027700108379457855,
+    "claude-gpt": 0.02529681454397051,
+    "claude-nova": 0.0019430513154265194,
+    "deepseek-gpt": 0.028066825381916294,
+    "deepseek-nova": 0.004713062153372305,
+    "gpt-nova": -0.02335376322854399
+   },
+   "largest_pair": "deepseek-gpt",
+   "largest_abs_gap": 0.028066825381916294,
+   "intervals": {
+    "claude-deepseek": {
+     "gap": -0.0027700108379457855,
+     "lo": -0.050630161165025014,
+     "hi": 0.04292764125710157,
+     "se": 0.023985915867650816,
+     "sim_lo": -0.0649803067937633,
+     "sim_hi": 0.059440285117871736
+    },
+    "claude-gpt": {
+     "gap": 0.02529681454397051,
+     "lo": -0.02278870359182125,
+     "hi": 0.07418412175957137,
+     "se": 0.024564127899229293,
+     "sim_lo": -0.03841314237156147,
+     "sim_hi": 0.08900677145950249
+    },
+    "claude-nova": {
+     "gap": 0.0019430513154265194,
+     "lo": -0.04605270769431772,
+     "hi": 0.05043460718895065,
+     "se": 0.024812685397450896,
+     "sim_lo": -0.062411568727072306,
+     "sim_hi": 0.06629767135792534
+    },
+    "deepseek-gpt": {
+     "gap": 0.028066825381916294,
+     "lo": -0.019643617959133275,
+     "hi": 0.07753465646549397,
+     "se": 0.024981932030940426,
+     "sim_lo": -0.03672675572494237,
+     "sim_hi": 0.09286040648877496
+    },
+    "deepseek-nova": {
+     "gap": 0.004713062153372305,
+     "lo": -0.04455724019731543,
+     "hi": 0.056337046033335524,
+     "se": 0.025809760442412906,
+     "sim_lo": -0.06222758937441589,
+     "sim_hi": 0.0716537136811605
+    },
+    "gpt-nova": {
+     "gap": -0.02335376322854399,
+     "lo": -0.06994486479597703,
+     "hi": 0.02267474828841894,
+     "se": 0.023680368861092666,
+     "sim_lo": -0.08477158705983312,
+     "sim_hi": 0.038064060602745135
+    }
+   },
+   "sim_crit": 2.5936177004489096,
+   "decision": "no dependence beyond margin",
+   "resampling_stream": 20261211,
+   "n_resamples": 10000
+  },
+  "per_run_0": {
+   "gaps": {
+    "claude-deepseek": -0.0371227275504557,
+    "claude-gpt": -0.0238984322626134,
+    "claude-nova": -0.0069432779652166265,
+    "deepseek-gpt": 0.013224295287842303,
+    "deepseek-nova": 0.030179449585239077,
+    "gpt-nova": 0.016955154297396774
+   },
+   "largest_pair": "claude-deepseek",
+   "largest_abs_gap": 0.0371227275504557,
+   "intervals": {
+    "claude-deepseek": {
+     "gap": -0.0371227275504557,
+     "lo": -0.09715420700470725,
+     "hi": 0.021857996017278856,
+     "se": 0.030659831993888914,
+     "sim_lo": -0.1161286578955527,
+     "sim_hi": 0.04188320279464129
+    },
+    "claude-gpt": {
+     "gap": -0.0238984322626134,
+     "lo": -0.08649328973129375,
+     "hi": 0.03737521793760323,
+     "se": 0.031322409279022675,
+     "sim_lo": -0.10461172795948255,
+     "sim_hi": 0.05681486343425575
+    },
+    "claude-nova": {
+     "gap": -0.0069432779652166265,
+     "lo": -0.07100663492611586,
+     "hi": 0.0547885642734281,
+     "se": 0.03231697310810518,
+     "sim_lo": -0.09021942008015837,
+     "sim_hi": 0.07633286414972512
+    },
+    "deepseek-gpt": {
+     "gap": 0.013224295287842303,
+     "lo": -0.05308092319919534,
+     "hi": 0.07930147377281455,
+     "se": 0.034001522921803154,
+     "sim_lo": -0.07439268683138893,
+     "sim_hi": 0.10084127740707353
+    },
+    "deepseek-nova": {
+     "gap": 0.030179449585239077,
+     "lo": -0.033434404244697964,
+     "hi": 0.09425362665964461,
+     "se": 0.03243373342661099,
+     "sim_lo": -0.0533975668982504,
+     "sim_hi": 0.11375646606872855
+    },
+    "gpt-nova": {
+     "gap": 0.016955154297396774,
+     "lo": -0.04498930226047197,
+     "hi": 0.07838935467189906,
+     "se": 0.03155001637461485,
+     "sim_lo": -0.06434465179992042,
+     "sim_hi": 0.09825496039471397
+    }
+   },
+   "sim_crit": 2.576854640326939,
+   "decision": "inconclusive",
+   "resampling_stream": 20261211,
+   "n_resamples": 10000
+  },
+  "per_run_1": {
+   "gaps": {
+    "claude-deepseek": 0.031582705874564465,
+    "claude-gpt": 0.07449206135055553,
+    "claude-nova": 0.010829380596069915,
+    "deepseek-gpt": 0.04290935547599106,
+    "deepseek-nova": -0.02075332527849455,
+    "gpt-nova": -0.06366268075448561
+   },
+   "largest_pair": "claude-gpt",
+   "largest_abs_gap": 0.07449206135055553,
+   "intervals": {
+    "claude-deepseek": {
+     "gap": 0.031582705874564465,
+     "lo": -0.030230352193647017,
+     "hi": 0.0932614479952039,
+     "se": 0.03153384967299321,
+     "sim_lo": -0.04968023390597116,
+     "sim_hi": 0.1128456456551001
+    },
+    "claude-gpt": {
+     "gap": 0.07449206135055553,
+     "lo": 0.013774220988076291,
+     "hi": 0.13771949795658855,
+     "se": 0.03141796548393644,
+     "sim_lo": -0.006472244106087141,
+     "sim_hi": 0.1554563668071982
+    },
+    "claude-nova": {
+     "gap": 0.010829380596069915,
+     "lo": -0.056533046389951554,
+     "hi": 0.07700977319793938,
+     "se": 0.034475357354447476,
+     "sim_lo": -0.07801384399145267,
+     "sim_hi": 0.0996726051835925
+    },
+    "deepseek-gpt": {
+     "gap": 0.04290935547599106,
+     "lo": -0.012096816266747622,
+     "hi": 0.09879913347804885,
+     "se": 0.02830129193256724,
+     "sim_lo": -0.030023261564967513,
+     "sim_hi": 0.11584197251694964
+    },
+    "deepseek-nova": {
+     "gap": -0.02075332527849455,
+     "lo": -0.08752917704051019,
+     "hi": 0.04780529446821297,
+     "se": 0.03452758484183257,
+     "sim_lo": -0.1097311404474487,
+     "sim_hi": 0.0682244898904596
+    },
+    "gpt-nova": {
+     "gap": -0.06366268075448561,
+     "lo": -0.11971839078361564,
+     "hi": -0.007019804470777569,
+     "se": 0.028575739070191754,
+     "sim_lo": -0.13730254988959056,
+     "sim_hi": 0.009977188380619326
+    }
+   },
+   "sim_crit": 2.5770066332919797,
+   "decision": "inconclusive",
+   "resampling_stream": 20261211,
+   "n_resamples": 10000
+  },
+  "coverage": {
+   "shared_cells": {
+    "claude-deepseek": 52,
+    "claude-gpt": 57,
+    "claude-nova": 58,
+    "deepseek-gpt": 47,
+    "deepseek-nova": 66,
+    "gpt-nova": 47
+   },
+   "unanswerable_rows_per_generator": {
+    "claude": 245,
+    "deepseek": 238,
+    "gpt": 233,
+    "nova": 240
+   }
+  },
+  "secondary_run0": {
+   "kinds": {
+    "clean_code": 5,
+    "code_with_text": 441,
+    "multi_code": 24,
+    "no_code": 971
+   },
+   "judge_calls": 995,
+   "judge_fallbacks": 1,
+   "refused_any_on_unanswerable": 570,
+   "false_refusals_on_answerable": 121,
+   "n_rows": 1441,
+   "n_answerable": 485,
+   "n_unanswerable": 956,
+   "refusal_correct": 147,
+   "answer_correct": 282,
+   "refusal_accuracy_interval": {
+    "mean": 0.15376569037656904,
+    "lo": 0.12777191129883844,
+    "hi": 0.1813472829780005,
+    "n": 956,
+    "clusters": 90
+   },
+   "answer_accuracy_interval": {
+    "mean": 0.5814432989690722,
+    "lo": 0.514284262485482,
+    "hi": 0.6477284228928966,
+    "n": 485,
+    "clusters": 88
+   }
+  },
+  "refusal_accuracy_run1": {
+   "correct": 152,
+   "n": 956
+  },
+  "chance_baseline": {
+   "value": 0.14285714285714285,
+   "inside_refusal_interval": true
+  }
+ },
+ "not_validated": [
+  "judge verdicts against human labels (PROTOCOL.md: secondary, hand check of 50 replies)",
+  "reply generation itself (covered by the clean rerun, results/rerun.json)"
+ ]
+}

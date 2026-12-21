@@ -1,0 +1,59 @@
+{
+ "n_unanswerable": 956,
+ "n_sources": 90,
+ "p_base": 0.164,
+ "n_sim": 40,
+ "n_boot": 400,
+ "settings": [
+  {
+   "source_sigma_logit": 0.0,
+   "strict_matched_sd_of_estimate": 0.0536748996031095,
+   "fe_sd_of_estimate": 0.03432747599464616,
+   "fe_mean_bootstrap_se": 0.03434061330922572,
+   "mde_80pct_simultaneous_strict": 0.18678865061882105,
+   "mde_80pct_simultaneous_fe": 0.11950533431610551
+  },
+  {
+   "source_sigma_logit": 0.5,
+   "strict_matched_sd_of_estimate": 0.0758989842664394,
+   "fe_sd_of_estimate": 0.035767907597709744,
+   "fe_mean_bootstrap_se": 0.034989447778029405,
+   "mde_80pct_simultaneous_strict": 0.2641284652472091,
+   "mde_80pct_simultaneous_fe": 0.12176327826754232
+  },
+  {
+   "source_sigma_logit": 1.0,
+   "strict_matched_sd_of_estimate": 0.06336541460097843,
+   "fe_sd_of_estimate": 0.031671450049382356,
+   "fe_mean_bootstrap_se": 0.03435537105181289,
+   "mde_80pct_simultaneous_strict": 0.22051164281140492,
+   "mde_80pct_simultaneous_fe": 0.11955669126030885
+  }
+ ],
+ "strict_matched_cells_per_pair": {
+  "claude-deepseek": 52,
+  "claude-gpt": 57,
+  "claude-nova": 58,
+  "deepseek-gpt": 47,
+  "deepseek-nova": 66,
+  "gpt-nova": 47
+ },
+ "ordering_1b_vs_7b_dpo": [
+  {
+   "source_sigma_logit": 0.0,
+   "mean_diff": 0.11566422594142259,
+   "share_intervals_above_zero": 1.0
+  },
+  {
+   "source_sigma_logit": 0.5,
+   "mean_diff": 0.1215481171548117,
+   "share_intervals_above_zero": 1.0
+  },
+  {
+   "source_sigma_logit": 1.0,
+   "mean_diff": 0.1286610878661088,
+   "share_intervals_above_zero": 1.0
+  }
+ ],
+ "crit_note": "2.64 is the 95% simultaneous critical value assumed for six correlated pairs; the sealed analysis computes its own from the bootstrap"
+}

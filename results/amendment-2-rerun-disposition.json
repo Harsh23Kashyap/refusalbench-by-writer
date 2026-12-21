@@ -1,0 +1,19 @@
+{
+ "record": "results/amendment-2-rerun.json",
+ "disposition": "non-match reported",
+ "affected_claims": [],
+ "affected_values": [
+  "results/amend-2/analysis-base.json#/baselines/permutation/run0/expected_under_permutation"
+ ],
+ "difference": {
+  "first": 0.0889197930708496,
+  "rerun": 0.08891979307084959,
+  "absolute": 1.4e-17
+ },
+ "fields_compared": 600,
+ "fields_differing": 1,
+ "cause": "scripts/analyze_amend2.py line 193 sums the closed-form expectation over a Python set of label strings; set iteration order follows the per-process string hash seed (the rerun set PYTHONHASHSEED=0, the first run did not), so the floating-point addition order and the last bit differ. The second implementation (results/amendment-2-validation.json) recomputes the same value within 1e-9.",
+ "rule": "PROTOCOL.md Rerun tolerance asks an analysis rerun to reproduce every number exactly, so this is reported as a non-match; the rerun is not retried.",
+ "affected_claims_note": "no claim in claims.json cites this value at the time of writing; the findings stage states the non-match beside the permutation baseline (8.9%) if it is reported, and never labels it fresh reproduced",
+ "other_599_fields": "identical, including every resampled interval, decision, count and the first-judge token summary"
+}

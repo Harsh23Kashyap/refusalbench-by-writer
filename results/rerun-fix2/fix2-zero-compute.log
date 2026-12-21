@@ -1,0 +1,59 @@
+{
+ "cell_counts": {
+  "full_release": {
+   "rows": 1600,
+   "sources": 100,
+   "strata": 18,
+   "cells": 1125,
+   "cells_with_one_row": 733,
+   "cells_with_2_or_more_generators": 392,
+   "rows_in_cells_with_2_or_more_generators": 867
+  },
+  "full_unanswerable": {
+   "rows": 1064,
+   "sources": 100,
+   "strata": 12,
+   "cells": 749,
+   "cells_with_one_row": 483,
+   "cells_with_2_or_more_generators": 266,
+   "rows_in_cells_with_2_or_more_generators": 581
+  },
+  "cohort": {
+   "rows": 1441,
+   "sources": 90,
+   "strata": 18,
+   "cells": 1017,
+   "cells_with_one_row": 668,
+   "cells_with_2_or_more_generators": 349,
+   "rows_in_cells_with_2_or_more_generators": 773
+  },
+  "cohort_unanswerable": {
+   "rows": 956,
+   "sources": 90,
+   "strata": 12,
+   "cells": 676,
+   "cells_with_one_row": 439,
+   "cells_with_2_or_more_generators": 237,
+   "rows_in_cells_with_2_or_more_generators": 517
+  },
+  "cohort_answerable": {
+   "rows": 485,
+   "sources": 88,
+   "strata": 6,
+   "cells": 341,
+   "cells_with_one_row": 229,
+   "cells_with_2_or_more_generators": 112,
+   "rows_in_cells_with_2_or_more_generators": 256
+  }
+ },
+ "joint": {
+  "all_gaps_0": 0.5474,
+  "claude_5_points_above_the_rest": 0.0897,
+  "deepseek_5_points_above_the_rest": 0.0774,
+  "gpt_5_points_above_the_rest": 0.0763,
+  "nova_5_points_above_the_rest": 0.0828
+ },
+ "se_match": 0.0
+}
+
+--- stderr ---

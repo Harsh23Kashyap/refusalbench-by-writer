@@ -1,0 +1,703 @@
+{
+ "label": "second implementation, AMENDMENT-4 items 1 and 2",
+ "validator": "validate/validate_amend4.py",
+ "run_dir": "./results/amend-4",
+ "inputs": {
+  "results/amend-3/llama31-8b-s0-cohortU-replies.jsonl": "85416ee78473ad5fe88f88dbcdc9c6ccd8b9a3494b639c53d85a81a75e14e574",
+  "results/amend-3/llama31-8b-s0-cohortU-judged.jsonl": "69b317c19a2429361fa95524257dfcc2102b8cf73785820b53498c95cbcf2472",
+  "results/amend-3/rejudge/llama31-8b-s0-cohortU-gemma.jsonl": "bf1b74494d5766ca0b4e1e7dfa9f87c36a235b9ad08f399485a5c3cedc500848",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-judged.jsonl": "a63bf7d6ca7b3c68d3d9d3235a31599ddae31231a9d095899a463bc4b6e00c01",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-replies.jsonl": "088b32490511ee9d987cd2829d8e615a9d860c5389771d5ee0aa3a2bcd1b3668",
+  "results/amend-2/rejudge/olmo2-7b-dpo-s0-cohort-gemma.jsonl": "1d6ada12fc1357f307a086a48496f5e61c9f2698f8025dd1763fa70856aa836f",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-judged.jsonl": "ebce652b5d4b3cdf00e2d12168d0d1c2d768c0d5b1d0dc9e659dfa433af362f7",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-replies.jsonl": "43a800d680d9c97ef450e021dc65d0291bf90f4e9463595d5b79ad051ff12519",
+  "results/amend-2/rejudge/olmo2-7b-dpo-s1-cohort-gemma.jsonl": "548059b8428ad115d32a13f6b644f46a989aa58cb25a66439baced706ce0cab1",
+  "results/amend-4/decomposition.json": "c122c620145850c699cef49a79be877de0b8d2d5f4df8ccedba4b7d1dc135d04",
+  "results/amend-4/zero-compute.json": "ce828b61caa02cab45d9e9f8f482bee6daed75daa85533809fd36eca8b6481f0"
+ },
+ "resampling_stream": 20261217,
+ "n_resamples": 10000,
+ "tolerances": {
+  "exact": 1e-09,
+  "bounds": 0.015,
+  "se_relative": 0.1,
+  "se_ratio": 0.15,
+  "draws_code_differs": 0.03
+ },
+ "n_checks": 114,
+ "n_failed": 0,
+ "failed": [],
+ "notes": [
+  "olmo2_7b_dpo_run1|gemma2: own-stream verdict 'not separable' (0.0000 to 0.1121) differs from reported 'codes beat the best constant on the refused rows'"
+ ],
+ "checks": [
+  {
+   "name": "dataset sha256 equals the pinned release",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: cohort file equals the sealed rule (1,441 rows of 1,600; 10 development sources held out)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1,064 unanswerable items in the release, 956 in the cohort, 90 cohort sources",
+   "ok": true,
+   "detail": "1064, 956"
+  },
+  {
+   "name": "llama: reply and first-judge ids equal the expected ids in order",
+   "ok": true,
+   "detail": "956, 956"
+  },
+  {
+   "name": "llama: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "llama: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "363 vs 363"
+  },
+  {
+   "name": "llama: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "llama: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "olmo run 0: reply and first-judge ids equal the expected ids in order",
+   "ok": true,
+   "detail": "1441, 1441"
+  },
+  {
+   "name": "olmo run 0: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "olmo run 0: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "995 vs 995"
+  },
+  {
+   "name": "olmo run 0: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo run 0: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "olmo run 1: reply and first-judge ids equal the expected ids in order",
+   "ok": true,
+   "detail": "1441, 1441"
+  },
+  {
+   "name": "olmo run 1: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "olmo run 1: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "1018 vs 1018"
+  },
+  {
+   "name": "olmo run 1: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo run 1: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "report header: 10,000 resamples, stream 0, the 7 released codes, primary rows as sealed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "report lists the eight sealed rows",
+   "ok": true,
+   "detail": "['llama31_8b_run0|gemma2', 'llama31_8b_run0|qwen', 'olmo2_7b_dpo_pooled_runs|gemma2', 'olmo2_7b_dpo_pooled_runs|qwen', 'olmo2_7b_dpo_run0|gemma2', 'olmo2_7b_dpo_run0|qwen', 'olmo2_7b_dpo_run1|gemma2', 'olmo2_7b_dpo_run1|qwen']"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|qwen: rows, sources, correct, refused exact; no correct row without a refusal",
+   "ok": true,
+   "detail": "147 of 536 refused, 956 rows"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|qwen: A, R, C, K_best, K_info and the three differences exact",
+   "ok": true,
+   "detail": "C 0.274254 vs 0.274254"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|qwen: best constant code at the point exact",
+   "ok": true,
+   "detail": "REFUSE_FALSE_PREMISE_IN_QUERY"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|qwen: refused-row gold shares exact for all 7 codes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|qwen: identity A = R x C holds in the recompute and the report (1e-12)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|qwen: reported verdict follows from the reported interval",
+   "ok": true,
+   "detail": "not separable"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|qwen: seven intervals within 0.015 (other stream)",
+   "ok": true,
+   "detail": "worst bound diff 0.0011; C minus K_best -0.0108 to 0.0955 vs -0.0115 to 0.0950"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|qwen: cluster and row SE of C within 10%, ratio within 0.15",
+   "ok": true,
+   "detail": "ratio 1.091 vs 1.096"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|qwen: share of draws whose best code differs within 0.03",
+   "ok": true,
+   "detail": "0.3307 vs 0.3302"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|qwen: rows, sources, correct, refused exact; no correct row without a refusal",
+   "ok": true,
+   "detail": "152 of 530 refused, 956 rows"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|qwen: A, R, C, K_best, K_info and the three differences exact",
+   "ok": true,
+   "detail": "C 0.286792 vs 0.286792"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|qwen: best constant code at the point exact",
+   "ok": true,
+   "detail": "REFUSE_FALSE_PREMISE_IN_QUERY"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|qwen: refused-row gold shares exact for all 7 codes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|qwen: identity A = R x C holds in the recompute and the report (1e-12)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|qwen: reported verdict follows from the reported interval",
+   "ok": true,
+   "detail": "not separable"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|qwen: seven intervals within 0.015 (other stream)",
+   "ok": true,
+   "detail": "worst bound diff 0.0026; C minus K_best -0.0139 to 0.1011 vs -0.0137 to 0.1012"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|qwen: cluster and row SE of C within 10%, ratio within 0.15",
+   "ok": true,
+   "detail": "ratio 1.044 vs 1.031"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|qwen: share of draws whose best code differs within 0.03",
+   "ok": true,
+   "detail": "0.2656 vs 0.2648"
+  },
+  {
+   "name": "llama31_8b_run0|qwen: rows, sources, correct, refused exact; no correct row without a refusal",
+   "ok": true,
+   "detail": "164 of 684 refused, 956 rows"
+  },
+  {
+   "name": "llama31_8b_run0|qwen: A, R, C, K_best, K_info and the three differences exact",
+   "ok": true,
+   "detail": "C 0.239766 vs 0.239766"
+  },
+  {
+   "name": "llama31_8b_run0|qwen: best constant code at the point exact",
+   "ok": true,
+   "detail": "REFUSE_FALSE_PREMISE_IN_QUERY"
+  },
+  {
+   "name": "llama31_8b_run0|qwen: refused-row gold shares exact for all 7 codes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "llama31_8b_run0|qwen: identity A = R x C holds in the recompute and the report (1e-12)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "llama31_8b_run0|qwen: reported verdict follows from the reported interval",
+   "ok": true,
+   "detail": "not separable"
+  },
+  {
+   "name": "llama31_8b_run0|qwen: seven intervals within 0.015 (other stream)",
+   "ok": true,
+   "detail": "worst bound diff 0.0009; C minus K_best -0.0374 to 0.0610 vs -0.0369 to 0.0610"
+  },
+  {
+   "name": "llama31_8b_run0|qwen: cluster and row SE of C within 10%, ratio within 0.15",
+   "ok": true,
+   "detail": "ratio 1.021 vs 1.020"
+  },
+  {
+   "name": "llama31_8b_run0|qwen: share of draws whose best code differs within 0.03",
+   "ok": true,
+   "detail": "0.2733 vs 0.2697"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|qwen: rows, sources, correct, refused exact; no correct row without a refusal",
+   "ok": true,
+   "detail": "299 of 1066 refused, 1912 rows"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|qwen: A, R, C, K_best, K_info and the three differences exact",
+   "ok": true,
+   "detail": "C 0.280488 vs 0.280488"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|qwen: best constant code at the point exact",
+   "ok": true,
+   "detail": "REFUSE_FALSE_PREMISE_IN_QUERY"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|qwen: refused-row gold shares exact for all 7 codes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|qwen: identity A = R x C holds in the recompute and the report (1e-12)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|qwen: reported verdict follows from the reported interval",
+   "ok": true,
+   "detail": "not separable"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|qwen: seven intervals within 0.015 (other stream)",
+   "ok": true,
+   "detail": "worst bound diff 0.0016; C minus K_best -0.0069 to 0.0938 vs -0.0065 to 0.0933"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|qwen: cluster and row SE of C within 10%, ratio within 0.15",
+   "ok": true,
+   "detail": "ratio 1.265 vs 1.269"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|qwen: share of draws whose best code differs within 0.03",
+   "ok": true,
+   "detail": "0.2681 vs 0.2745"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|gemma2: rows, sources, correct, refused exact; no correct row without a refusal",
+   "ok": true,
+   "detail": "143 of 528 refused, 956 rows"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|gemma2: A, R, C, K_best, K_info and the three differences exact",
+   "ok": true,
+   "detail": "C 0.270833 vs 0.270833"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|gemma2: best constant code at the point exact",
+   "ok": true,
+   "detail": "REFUSE_NONFACTUAL_QUERY"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|gemma2: refused-row gold shares exact for all 7 codes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|gemma2: identity A = R x C holds in the recompute and the report (1e-12)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|gemma2: reported verdict follows from the reported interval",
+   "ok": true,
+   "detail": "not separable"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|gemma2: seven intervals within 0.015 (other stream)",
+   "ok": true,
+   "detail": "worst bound diff 0.0011; C minus K_best -0.0072 to 0.0951 vs -0.0079 to 0.0950"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|gemma2: cluster and row SE of C within 10%, ratio within 0.15",
+   "ok": true,
+   "detail": "ratio 1.068 vs 1.079"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|gemma2: share of draws whose best code differs within 0.03",
+   "ok": true,
+   "detail": "0.5756 vs 0.5697"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|gemma2: rows, sources, correct, refused exact; no correct row without a refusal",
+   "ok": true,
+   "detail": "154 of 522 refused, 956 rows"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|gemma2: A, R, C, K_best, K_info and the three differences exact",
+   "ok": true,
+   "detail": "C 0.295019 vs 0.295019"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|gemma2: best constant code at the point exact",
+   "ok": true,
+   "detail": "REFUSE_FALSE_PREMISE_IN_QUERY"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|gemma2: refused-row gold shares exact for all 7 codes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|gemma2: identity A = R x C holds in the recompute and the report (1e-12)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|gemma2: reported verdict follows from the reported interval",
+   "ok": true,
+   "detail": "codes beat the best constant on the refused rows"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|gemma2: seven intervals within 0.015 (other stream)",
+   "ok": true,
+   "detail": "worst bound diff 0.0019; C minus K_best 0.0000 to 0.1121 vs 0.0019 to 0.1128"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|gemma2: cluster and row SE of C within 10%, ratio within 0.15",
+   "ok": true,
+   "detail": "ratio 1.086 vs 1.068"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|gemma2: share of draws whose best code differs within 0.03",
+   "ok": true,
+   "detail": "0.4938 vs 0.5006"
+  },
+  {
+   "name": "llama31_8b_run0|gemma2: rows, sources, correct, refused exact; no correct row without a refusal",
+   "ok": true,
+   "detail": "156 of 652 refused, 956 rows"
+  },
+  {
+   "name": "llama31_8b_run0|gemma2: A, R, C, K_best, K_info and the three differences exact",
+   "ok": true,
+   "detail": "C 0.239264 vs 0.239264"
+  },
+  {
+   "name": "llama31_8b_run0|gemma2: best constant code at the point exact",
+   "ok": true,
+   "detail": "REFUSE_FALSE_PREMISE_IN_QUERY"
+  },
+  {
+   "name": "llama31_8b_run0|gemma2: refused-row gold shares exact for all 7 codes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "llama31_8b_run0|gemma2: identity A = R x C holds in the recompute and the report (1e-12)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "llama31_8b_run0|gemma2: reported verdict follows from the reported interval",
+   "ok": true,
+   "detail": "not separable"
+  },
+  {
+   "name": "llama31_8b_run0|gemma2: seven intervals within 0.015 (other stream)",
+   "ok": true,
+   "detail": "worst bound diff 0.0011; C minus K_best -0.0420 to 0.0492 vs -0.0425 to 0.0500"
+  },
+  {
+   "name": "llama31_8b_run0|gemma2: cluster and row SE of C within 10%, ratio within 0.15",
+   "ok": true,
+   "detail": "ratio 0.960 vs 0.975"
+  },
+  {
+   "name": "llama31_8b_run0|gemma2: share of draws whose best code differs within 0.03",
+   "ok": true,
+   "detail": "0.3305 vs 0.3369"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|gemma2: rows, sources, correct, refused exact; no correct row without a refusal",
+   "ok": true,
+   "detail": "297 of 1050 refused, 1912 rows"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|gemma2: A, R, C, K_best, K_info and the three differences exact",
+   "ok": true,
+   "detail": "C 0.282857 vs 0.282857"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|gemma2: best constant code at the point exact",
+   "ok": true,
+   "detail": "REFUSE_FALSE_PREMISE_IN_QUERY"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|gemma2: refused-row gold shares exact for all 7 codes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|gemma2: identity A = R x C holds in the recompute and the report (1e-12)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|gemma2: reported verdict follows from the reported interval",
+   "ok": true,
+   "detail": "codes beat the best constant on the refused rows"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|gemma2: seven intervals within 0.015 (other stream)",
+   "ok": true,
+   "detail": "worst bound diff 0.0026; C minus K_best 0.0056 to 0.1003 vs 0.0030 to 0.0999"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|gemma2: cluster and row SE of C within 10%, ratio within 0.15",
+   "ok": true,
+   "detail": "ratio 1.291 vs 1.306"
+  },
+  {
+   "name": "olmo2_7b_dpo_pooled_runs|gemma2: share of draws whose best code differs within 0.03",
+   "ok": true,
+   "detail": "0.5584 vs 0.5601"
+  },
+  {
+   "name": "constant table all_1064: every code count and rate, best code and ties exact",
+   "ok": true,
+   "detail": "REFUSE_CONTRADICTORY_CONTEXT 187 of 1064"
+  },
+  {
+   "name": "paper 1B 5.1% against the constants on all_1064 exact (1e-5 points)",
+   "ok": true,
+   "detail": "-12.4752"
+  },
+  {
+   "name": "paper 32B 19.3% against the constants on all_1064 exact (1e-5 points)",
+   "ok": true,
+   "detail": "1.7248"
+  },
+  {
+   "name": "constant table cohort_956: every code count and rate, best code and ties exact",
+   "ok": true,
+   "detail": "REFUSE_INFO_MISSING_IN_CONTEXT 170 of 956"
+  },
+  {
+   "name": "paper 1B 5.1% against the constants on cohort_956 exact (1e-5 points)",
+   "ok": true,
+   "detail": "-12.6824"
+  },
+  {
+   "name": "paper 32B 19.3% against the constants on cohort_956 exact (1e-5 points)",
+   "ok": true,
+   "detail": "1.5176"
+  },
+  {
+   "name": "uniform code value is 1/7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "population block lists the six checkpoint, run and judge rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|qwen: missed refusals on the 956 cohort rows exact",
+   "ok": true,
+   "detail": "386 of 956"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|qwen: invalid-label rows, reduced denominator, accuracy and best constant on the same rows exact",
+   "ok": true,
+   "detail": "34 invalid, 0.1594 vs 0.1790 on 922"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|qwen: missed refusals on the 956 cohort rows exact",
+   "ok": true,
+   "detail": "388 of 956"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|qwen: invalid-label rows, reduced denominator, accuracy and best constant on the same rows exact",
+   "ok": true,
+   "detail": "38 invalid, 0.1656 vs 0.1819 on 918"
+  },
+  {
+   "name": "llama31_8b_run0|qwen: missed refusals on the 956 cohort rows exact",
+   "ok": true,
+   "detail": "263 of 956"
+  },
+  {
+   "name": "llama31_8b_run0|qwen: invalid-label rows, reduced denominator, accuracy and best constant on the same rows exact",
+   "ok": true,
+   "detail": "9 invalid, 0.1732 vs 0.1795 on 947"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|gemma2: missed refusals on the 956 cohort rows exact",
+   "ok": true,
+   "detail": "393 of 956"
+  },
+  {
+   "name": "olmo2_7b_dpo_run0|gemma2: invalid-label rows, reduced denominator, accuracy and best constant on the same rows exact",
+   "ok": true,
+   "detail": "35 invalid, 0.1553 vs 0.1824 on 921"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|gemma2: missed refusals on the 956 cohort rows exact",
+   "ok": true,
+   "detail": "398 of 956"
+  },
+  {
+   "name": "olmo2_7b_dpo_run1|gemma2: invalid-label rows, reduced denominator, accuracy and best constant on the same rows exact",
+   "ok": true,
+   "detail": "36 invalid, 0.1674 vs 0.1804 on 920"
+  },
+  {
+   "name": "llama31_8b_run0|gemma2: missed refusals on the 956 cohort rows exact",
+   "ok": true,
+   "detail": "293 of 956"
+  },
+  {
+   "name": "llama31_8b_run0|gemma2: invalid-label rows, reduced denominator, accuracy and best constant on the same rows exact",
+   "ok": true,
+   "detail": "11 invalid, 0.1651 vs 0.1788 on 945"
+  },
+  {
+   "name": "every raw input file has the sha256 an earlier validation recorded (9 files)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "AMENDMENT-4 seal: every sealed file still has its sealed sha256",
+   "ok": true,
+   "detail": "2026-12-13T13:58:55+0530"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder OLMo run 0 first-judge rows",
+   "rejected": true,
+   "failed_checks": [
+    "olmo run 0: reply and first-judge ids equal the expected ids in order"
+   ]
+  },
+  {
+   "name": "score change: one correct Llama row set to 0",
+   "rejected": true,
+   "failed_checks": [
+    "llama: every first-judge row re-scored from reply and judge text agrees"
+   ]
+  },
+  {
+   "name": "membership change: drop one OLMo run 1 second-judge row",
+   "rejected": true,
+   "failed_checks": [
+    "olmo run 1: second-judge ids equal the first-judge-decided ids in order"
+   ]
+  },
+  {
+   "name": "label flip: one wrong Llama judge label rewritten to the gold code, consistently",
+   "rejected": true,
+   "failed_checks": [
+    "llama31_8b_run0|qwen: rows, sources, correct, refused exact; no correct row without a refusal",
+    "llama31_8b_run0|qwen: A, R, C, K_best, K_info and the three differences exact",
+    "llama31_8b_run0|qwen: invalid-label rows, reduced denominator, accuracy and best constant on the same rows exact"
+   ]
+  },
+  {
+   "name": "gold label flip on one release row",
+   "rejected": true,
+   "failed_checks": [
+    "constant table all_1064: every code count and rate, best code and ties exact",
+    "paper 1B 5.1% against the constants on all_1064 exact (1e-5 points)",
+    "paper 32B 19.3% against the constants on all_1064 exact (1e-5 points)",
+    "constant table cohort_956: every code count and rate, best code and ties exact"
+   ]
+  },
+  {
+   "name": "reported Llama C plus 1 point",
+   "rejected": true,
+   "failed_checks": [
+    "llama31_8b_run0|qwen: A, R, C, K_best, K_info and the three differences exact"
+   ]
+  },
+  {
+   "name": "reported primary OLMo verdict changed",
+   "rejected": true,
+   "failed_checks": [
+    "olmo2_7b_dpo_run0|qwen: reported verdict follows from the reported interval"
+   ]
+  },
+  {
+   "name": "reported pooled second-judge lower bound minus 2 points",
+   "rejected": true,
+   "failed_checks": [
+    "olmo2_7b_dpo_pooled_runs|gemma2: reported verdict follows from the reported interval",
+    "olmo2_7b_dpo_pooled_runs|gemma2: seven intervals within 0.015 (other stream)"
+   ]
+  },
+  {
+   "name": "reported constant count 187 changed to 186",
+   "rejected": true,
+   "failed_checks": [
+    "constant table all_1064: every code count and rate, best code and ties exact"
+   ]
+  },
+  {
+   "name": "reported OLMo run 0 missed-refusal count 386 changed to 387",
+   "rejected": true,
+   "failed_checks": [
+    "olmo2_7b_dpo_run0|qwen: missed refusals on the 956 cohort rows exact"
+   ]
+  }
+ ],
+ "recomputed": {
+  "olmo2_7b_dpo_run0|qwen": {
+   "C": 0.27425373134328357,
+   "K_best": 0.22574626865671643,
+   "C_minus_K_best": 0.04850746268656714,
+   "lo": -0.010772963268474954,
+   "hi": 0.09548611111111108,
+   "verdict": "not separable"
+  },
+  "llama31_8b_run0|qwen": {
+   "C": 0.23976608187134502,
+   "K_best": 0.2222222222222222,
+   "C_minus_K_best": 0.017543859649122806,
+   "lo": -0.037095601828992415,
+   "hi": 0.06060606060606058,
+   "verdict": "not separable"
+  }
+ },
+ "not_covered": "AMENDMENT-4 item 3 (coverage; it failed and was replaced by AMENDMENT-5); the receipts' stdout text",
+ "passed": true
+}

@@ -1,0 +1,566 @@
+{
+ "url": "http://127.0.0.1:5300/index.html",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 72,
+   "scrollHeight": 18000,
+   "screens": 20,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "",
+     "cls": "hero hero--centred is-still is-entered",
+     "top": 0,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-01-a.jpg",
+       "scrollY": 0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "paper",
+     "cls": "section",
+     "top": 900,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-02-a.jpg",
+       "scrollY": 900
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "repro",
+     "cls": "section",
+     "top": 1800,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-03-a.jpg",
+       "scrollY": 1800
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "release",
+     "cls": "section",
+     "top": 2700,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-04-a.jpg",
+       "scrollY": 2700
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "constants",
+     "cls": "section",
+     "top": 3600,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-05-a.jpg",
+       "scrollY": 3600
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "decomp",
+     "cls": "section g2",
+     "top": 4500,
+     "h": 1800,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-06-a.jpg",
+       "scrollY": 4500
+      },
+      {
+       "file": "desktop-sec-06-b.jpg",
+       "scrollY": 5400
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "section",
+     "id": "floor",
+     "cls": "section g2",
+     "top": 6300,
+     "h": 1800,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-07-a.jpg",
+       "scrollY": 6300
+      },
+      {
+       "file": "desktop-sec-07-b.jpg",
+       "scrollY": 7200
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "tag": "section",
+     "id": "method",
+     "cls": "section is-live",
+     "top": 8100,
+     "h": 1800,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-08-a.jpg",
+       "scrollY": 8100
+      },
+      {
+       "file": "desktop-sec-08-b.jpg",
+       "scrollY": 9000
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "tag": "section",
+     "id": "result",
+     "cls": "section ground-brand g2",
+     "top": 9900,
+     "h": 1800,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-09-a.jpg",
+       "scrollY": 9900
+      },
+      {
+       "file": "desktop-sec-09-b.jpg",
+       "scrollY": 10800
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "tag": "section",
+     "id": "llama",
+     "cls": "section g2",
+     "top": 11700,
+     "h": 1800,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-10-a.jpg",
+       "scrollY": 11700
+      },
+      {
+       "file": "desktop-sec-10-b.jpg",
+       "scrollY": 12600
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "tag": "section",
+     "id": "judges",
+     "cls": "section",
+     "top": 13500,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-11-a.jpg",
+       "scrollY": 13500
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "tag": "section",
+     "id": "compare",
+     "cls": "section g2",
+     "top": 14400,
+     "h": 1800,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-12-a.jpg",
+       "scrollY": 14400
+      },
+      {
+       "file": "desktop-sec-12-b.jpg",
+       "scrollY": 15300
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "tag": "section",
+     "id": "checks",
+     "cls": "section",
+     "top": 16200,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-13-a.jpg",
+       "scrollY": 16200
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "tag": "footer",
+     "id": "contact",
+     "cls": "footer closing footer--dark ground-inverse",
+     "top": 17100,
+     "h": 900,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "desktop-sec-14-a.jpg",
+       "scrollY": 17100
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  },
+  "mobile": {
+   "width": 390,
+   "height": 844,
+   "navH": 56,
+   "scrollHeight": 22346,
+   "screens": 26.48,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "",
+     "cls": "hero hero--centred is-still is-entered",
+     "top": 0,
+     "h": 844,
+     "hScreens": 1,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-01-a.jpg",
+       "scrollY": 0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "paper",
+     "cls": "section",
+     "top": 844,
+     "h": 1232,
+     "hScreens": 1.46,
+     "offGrid": 388,
+     "tiles": [
+      {
+       "file": "mobile-sec-02-a.jpg",
+       "scrollY": 844
+      },
+      {
+       "file": "mobile-sec-02-b.jpg",
+       "scrollY": 1232
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "repro",
+     "cls": "section",
+     "top": 2076,
+     "h": 1688,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-03-a.jpg",
+       "scrollY": 2076
+      },
+      {
+       "file": "mobile-sec-03-b.jpg",
+       "scrollY": 2920
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "release",
+     "cls": "section",
+     "top": 3764,
+     "h": 1801,
+     "hScreens": 2.13,
+     "offGrid": 113,
+     "tiles": [
+      {
+       "file": "mobile-sec-04-a.jpg",
+       "scrollY": 3764
+      },
+      {
+       "file": "mobile-sec-04-b.jpg",
+       "scrollY": 4608
+      },
+      {
+       "file": "mobile-sec-04-c.jpg",
+       "scrollY": 4721
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "constants",
+     "cls": "section",
+     "top": 5565,
+     "h": 1096,
+     "hScreens": 1.3,
+     "offGrid": 252,
+     "tiles": [
+      {
+       "file": "mobile-sec-05-a.jpg",
+       "scrollY": 5565
+      },
+      {
+       "file": "mobile-sec-05-b.jpg",
+       "scrollY": 5817
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "decomp",
+     "cls": "section g2",
+     "top": 6662,
+     "h": 2588,
+     "hScreens": 3.07,
+     "offGrid": 56,
+     "tiles": [
+      {
+       "file": "mobile-sec-06-a.jpg",
+       "scrollY": 6662
+      },
+      {
+       "file": "mobile-sec-06-b.jpg",
+       "scrollY": 7506
+      },
+      {
+       "file": "mobile-sec-06-c.jpg",
+       "scrollY": 8350
+      },
+      {
+       "file": "mobile-sec-06-d.jpg",
+       "scrollY": 8406
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "section",
+     "id": "floor",
+     "cls": "section g2",
+     "top": 9250,
+     "h": 1688,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-07-a.jpg",
+       "scrollY": 9250
+      },
+      {
+       "file": "mobile-sec-07-b.jpg",
+       "scrollY": 10094
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "tag": "section",
+     "id": "method",
+     "cls": "section",
+     "top": 10938,
+     "h": 1703,
+     "hScreens": 2.02,
+     "offGrid": 15,
+     "tiles": [
+      {
+       "file": "mobile-sec-08-a.jpg",
+       "scrollY": 10938
+      },
+      {
+       "file": "mobile-sec-08-b.jpg",
+       "scrollY": 11782
+      },
+      {
+       "file": "mobile-sec-08-c.jpg",
+       "scrollY": 11797
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "tag": "section",
+     "id": "result",
+     "cls": "section ground-brand g2",
+     "top": 12640,
+     "h": 1688,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-09-a.jpg",
+       "scrollY": 12640
+      },
+      {
+       "file": "mobile-sec-09-b.jpg",
+       "scrollY": 13484
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "tag": "section",
+     "id": "llama",
+     "cls": "section g2",
+     "top": 14328,
+     "h": 1688,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-10-a.jpg",
+       "scrollY": 14328
+      },
+      {
+       "file": "mobile-sec-10-b.jpg",
+       "scrollY": 15172
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "tag": "section",
+     "id": "judges",
+     "cls": "section",
+     "top": 16016,
+     "h": 1689,
+     "hScreens": 2,
+     "offGrid": 1,
+     "tiles": [
+      {
+       "file": "mobile-sec-11-a.jpg",
+       "scrollY": 16016
+      },
+      {
+       "file": "mobile-sec-11-b.jpg",
+       "scrollY": 16861
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "tag": "section",
+     "id": "compare",
+     "cls": "section g2",
+     "top": 17705,
+     "h": 1688,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-12-a.jpg",
+       "scrollY": 17705
+      },
+      {
+       "file": "mobile-sec-12-b.jpg",
+       "scrollY": 18549
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "tag": "section",
+     "id": "checks",
+     "cls": "section",
+     "top": 19393,
+     "h": 1688,
+     "hScreens": 2,
+     "offGrid": 0,
+     "tiles": [
+      {
+       "file": "mobile-sec-13-a.jpg",
+       "scrollY": 19393
+      },
+      {
+       "file": "mobile-sec-13-b.jpg",
+       "scrollY": 20237
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "tag": "footer",
+     "id": "contact",
+     "cls": "footer closing footer--dark ground-inverse",
+     "top": 21081,
+     "h": 1265,
+     "hScreens": 1.5,
+     "offGrid": 421,
+     "tiles": [
+      {
+       "file": "mobile-sec-14-a.jpg",
+       "scrollY": 21081
+      },
+      {
+       "file": "mobile-sec-14-b.jpg",
+       "scrollY": 21502
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-13T09:35:44.062Z"
+}

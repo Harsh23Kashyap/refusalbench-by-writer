@@ -1,0 +1,41 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh venv rerun/env/.venv built by uv sync --frozen --no-cache from environment/uv.lock; PYTHONDONTWRITEBYTECODE=1, HF_HUB_OFFLINE=1, UV_NO_CACHE=1; same local model files and the shared judge server",
+ "commands": [
+  "python3 rerun/run_rerun.py (detached driver; steps and receipts in results/rerun/launcher.jsonl and results/rerun/receipts/)",
+  "rerun/env/.venv/bin/python rerun/analyze_rerun.py",
+  "rerun/env/.venv/bin/python -m rb.cli generate --seed 0 on results/rerun/olmo2-7b-dpo-s0-rerun200-ids.txt",
+  "rerun/env/.venv/bin/python -m rb.cli judge on results/rerun/olmo2-7b-dpo-s0-rerun200-replies.jsonl",
+  "python3 rerun/compare.py"
+ ],
+ "scope": "PROTOCOL.md Rerun tolerance: sampling run 0 generation and judging on the first 200 cohort ids, and the full sealed analysis (pooled contrast, per-run controls, secondary summary) on the sealed judged files. Sampling run 1 and rows 201 to 1,441 are not regenerated.",
+ "compared": [
+  "results/extension/analysis.json vs results/rerun/analysis.json: every field",
+  "results/rerun/olmo2-7b-dpo-s0-rerun200-replies.jsonl reply text vs the same ids in results/amend-1/olmo2-7b-dpo-s0-cohort-replies.jsonl",
+  "refusal accuracy on the 136 unanswerable subset rows, first vs rerun judged"
+ ],
+ "excluded_fields": [
+  "seconds (timing)",
+  "judge_text is compared only through correct"
+ ],
+ "tolerances": {
+  "analysis.json": "exact",
+  "identical_replies_min": 195,
+  "subset_refusal_accuracy_abs": 0.01
+ },
+ "observed": {
+  "analysis_fields_differing": 0,
+  "identical_replies": 200,
+  "n_replies": 200,
+  "identical_prompt_tokens": 200,
+  "subset_unanswerable_rows": 136,
+  "subset_answerable_rows": 64,
+  "subset_refusal_accuracy_first": 0.1323529411764706,
+  "subset_refusal_accuracy_rerun": 0.1323529411764706,
+  "subset_answer_accuracy_first": 0.546875,
+  "subset_answer_accuracy_rerun": 0.546875,
+  "rows_same_correctness": 200
+ },
+ "matched": true,
+ "differences": []
+}

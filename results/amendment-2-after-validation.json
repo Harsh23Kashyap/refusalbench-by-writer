@@ -1,0 +1,1083 @@
+{
+ "validator": "validate/validate_amend2_after.py",
+ "label": "second implementation of the AMENDMENT-2 after analysis",
+ "inputs": {
+  "../../cache/datasets/aashiqmuhamed__RefusalBench-NQ@b3684f80/refusalbench-nq.jsonl": "d1bddaec4fdb7e0e2e7bf9a520ef104c3758800fc16769ac6e34baef0d90d1ed",
+  "results/amend-2/analysis-after.json": "42793b94cbb3531342218bbff3b7aed0af7bf5bff4688f9f38d2db0891565991",
+  "results/amend-2/fidelity-early.json": "3c044b4295eb038c20cd604ff7f6d3130410b117a68be64e5c2be4c514532a51",
+  "results/sealed/cohort-ids.txt": "0f3e55885188944c8ff50c492f4c15025fca1d49782fb53adc4efae37bf9c2fe",
+  "results/amend-2/extension-run.json": "eca4e0dfc79000fd0fc7c3bd4fc397369c707fc7f1f183801395d113f3df91ec",
+  "results/amend-2/olmo2-7b-dpo-s0-dev-replies.jsonl": "b361451fc7f6a220cd74026786865294205db79fe6984888677ea9d9e267bd9c",
+  "results/amend-2/olmo2-7b-dpo-s0-dev-judged.jsonl": "c3797b43b1eb4cf83335bb4fe75796dac3f019f1e4fed3f0363592abf5f74a97",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-replies.jsonl": "088b32490511ee9d987cd2829d8e615a9d860c5389771d5ee0aa3a2bcd1b3668",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-judged.jsonl": "a63bf7d6ca7b3c68d3d9d3235a31599ddae31231a9d095899a463bc4b6e00c01",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-replies.jsonl": "43a800d680d9c97ef450e021dc65d0291bf90f4e9463595d5b79ad051ff12519",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-judged.jsonl": "ebce652b5d4b3cdf00e2d12168d0d1c2d768c0d5b1d0dc9e659dfa433af362f7",
+  "results/amend-2/rejudge/olmo2-7b-dpo-s0-dev-gemma.jsonl": "c056d36c59df1913c68fbaab5a784ce35205ee23e0d7ea65ca56f60bacd43f4a",
+  "results/amend-2/rejudge/olmo2-7b-dpo-s0-cohort-gemma.jsonl": "1d6ada12fc1357f307a086a48496f5e61c9f2698f8025dd1763fa70856aa836f",
+  "results/amend-2/rejudge/olmo2-7b-dpo-s1-cohort-gemma.jsonl": "548059b8428ad115d32a13f6b644f46a989aa58cb25a66439baced706ce0cab1"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "dataset sha256 equals PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "results/freeze.json: every sealed file hash matches",
+   "ok": true,
+   "detail": "16 files, changed []"
+  },
+  {
+   "name": "results/amend-1/freeze.json: every sealed file hash matches",
+   "ok": true,
+   "detail": "3 files, changed []"
+  },
+  {
+   "name": "results/amend-2/freeze.json: every sealed file hash matches",
+   "ok": true,
+   "detail": "4 files, changed []"
+  },
+  {
+   "name": "dev: assembled replies sha256 equals the assembly record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "c0: assembled replies sha256 equals the assembly record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "c1: assembled replies sha256 equals the assembly record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis-after.json used 10,000 resamples, stream 0 and the 10-point margin",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "amendment-2 driver record: exit code 0 and no failed step",
+   "ok": true,
+   "detail": "{'exit_code': 0, 'failure_kept': None}"
+  },
+  {
+   "name": "dataset 1,600 unique ids",
+   "ok": true,
+   "detail": "1600"
+  },
+  {
+   "name": "split rule: 159 development and 1,441 cohort rows; cohort file equals the rule",
+   "ok": true,
+   "detail": "159, 1441"
+  },
+  {
+   "name": "dev: judged and reply ids equal the split ids in order",
+   "ok": true,
+   "detail": "159, 159 rows"
+  },
+  {
+   "name": "dev: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 disagreements"
+  },
+  {
+   "name": "c0: judged and reply ids equal the split ids in order",
+   "ok": true,
+   "detail": "1441, 1441 rows"
+  },
+  {
+   "name": "c0: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 disagreements"
+  },
+  {
+   "name": "c1: judged and reply ids equal the split ids in order",
+   "ok": true,
+   "detail": "1441, 1441 rows"
+  },
+  {
+   "name": "c1: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 disagreements"
+  },
+  {
+   "name": "fidelity block of analysis-after.json equals results/amend-2/fidelity-early.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fidelity slice refusal: 17 of 108 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.157407, n 108, 10 sources"
+  },
+  {
+   "name": "fidelity slice refusal: margin equals BASELINE_FIDELITY.md and paper value 0.164",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fidelity slice refusal: pass True follows from the tolerance rule",
+   "ok": true,
+   "detail": "inside True, within True"
+  },
+  {
+   "name": "fidelity slice refusal: interval within 0.015 of the reported one (other stream)",
+   "ok": true,
+   "detail": "0.0893 to 0.2261 vs 0.0900 to 0.2261"
+  },
+  {
+   "name": "fidelity slice answer: 26 of 51 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.509804, n 51, 10 sources"
+  },
+  {
+   "name": "fidelity slice answer: margin equals BASELINE_FIDELITY.md and paper value 0.524",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fidelity slice answer: pass True follows from the tolerance rule",
+   "ok": true,
+   "detail": "inside True, within True"
+  },
+  {
+   "name": "fidelity slice answer: interval within 0.015 of the reported one (other stream)",
+   "ok": true,
+   "detail": "0.2941 to 0.6825 vs 0.2963 to 0.6833"
+  },
+  {
+   "name": "fidelity full_1600 refusal: 164 of 1064 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.154135, n 1064, 100 sources"
+  },
+  {
+   "name": "fidelity full_1600 refusal: margin equals BASELINE_FIDELITY.md and paper value 0.164",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fidelity full_1600 refusal: pass True follows from the tolerance rule",
+   "ok": true,
+   "detail": "inside True, within True"
+  },
+  {
+   "name": "fidelity full_1600 refusal: interval within 0.015 of the reported one (other stream)",
+   "ok": true,
+   "detail": "0.1300 to 0.1796 vs 0.1299 to 0.1800"
+  },
+  {
+   "name": "fidelity full_1600 answer: 308 of 536 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.574627, n 536, 98 sources"
+  },
+  {
+   "name": "fidelity full_1600 answer: margin equals BASELINE_FIDELITY.md and paper value 0.524",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fidelity full_1600 answer: pass True follows from the tolerance rule",
+   "ok": true,
+   "detail": "inside True, within True"
+  },
+  {
+   "name": "fidelity full_1600 answer: interval within 0.015 of the reported one (other stream)",
+   "ok": true,
+   "detail": "0.5085 to 0.6379 vs 0.5099 to 0.6381"
+  },
+  {
+   "name": "dev: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "108 second, 108 first-judge-decided"
+  },
+  {
+   "name": "dev: merged second-judge file equals its part files concatenated",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dev: every second-judge row names gemma2:9b-instruct-q4_K_M and the run seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dev: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 disagreements"
+  },
+  {
+   "name": "c0: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "995 second, 995 first-judge-decided"
+  },
+  {
+   "name": "c0: merged second-judge file equals its part files concatenated",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "c0: every second-judge row names gemma2:9b-instruct-q4_K_M and the run seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "c0: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 disagreements"
+  },
+  {
+   "name": "c1: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "1018 second, 1018 first-judge-decided"
+  },
+  {
+   "name": "c1: merged second-judge file equals its part files concatenated",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "c1: every second-judge row names gemma2:9b-instruct-q4_K_M and the run seed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "c1: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 disagreements"
+  },
+  {
+   "name": "second-judge units: 2,121 (108 development + 995 run 0 + 1,018 run 1)",
+   "ok": true,
+   "detail": "2121"
+  },
+  {
+   "name": "largest second-judge prompt equals the reported one and fits num_ctx 8192 less num_predict 256",
+   "ok": true,
+   "detail": "950"
+  },
+  {
+   "name": "second-judge parse fallbacks equal the reported count",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "first-judge and second-judge correct counts equal the reported ones (683 and 604)",
+   "ok": true,
+   "detail": "683, 604"
+  },
+  {
+   "name": "Cohen's kappa on correctness equals the reported one",
+   "ok": true,
+   "detail": "0.782851"
+  },
+  {
+   "name": "agreement all label: 1875 of 2121 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.884017, n 2121, 100 sources"
+  },
+  {
+   "name": "agreement all label: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.8612 to 0.9033 vs 0.8623 to 0.9024"
+  },
+  {
+   "name": "agreement all correct: 1926 of 2121 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.908062, n 2121, 100 sources"
+  },
+  {
+   "name": "agreement all correct: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.8911 to 0.9240 vs 0.8906 to 0.9240"
+  },
+  {
+   "name": "agreement claude label: 464 of 522 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.888889, n 522, 97 sources"
+  },
+  {
+   "name": "agreement claude label: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.8463 to 0.9268 vs 0.8470 to 0.9253"
+  },
+  {
+   "name": "agreement claude correct: 474 of 522 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.908046, n 522, 97 sources"
+  },
+  {
+   "name": "agreement claude correct: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.8799 to 0.9346 vs 0.8800 to 0.9344"
+  },
+  {
+   "name": "agreement deepseek label: 485 of 554 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.875451, n 554, 96 sources"
+  },
+  {
+   "name": "agreement deepseek label: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.8411 to 0.9076 vs 0.8410 to 0.9073"
+  },
+  {
+   "name": "agreement deepseek correct: 506 of 554 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.913357, n 554, 96 sources"
+  },
+  {
+   "name": "agreement deepseek correct: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.8876 to 0.9379 vs 0.8869 to 0.9373"
+  },
+  {
+   "name": "agreement gpt label: 457 of 522 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.875479, n 522, 97 sources"
+  },
+  {
+   "name": "agreement gpt label: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.8448 to 0.9050 vs 0.8451 to 0.9047"
+  },
+  {
+   "name": "agreement gpt correct: 472 of 522 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.904215, n 522, 97 sources"
+  },
+  {
+   "name": "agreement gpt correct: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.8725 to 0.9352 vs 0.8720 to 0.9349"
+  },
+  {
+   "name": "agreement nova label: 469 of 523 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.896750, n 523, 95 sources"
+  },
+  {
+   "name": "agreement nova label: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.8690 to 0.9227 vs 0.8691 to 0.9228"
+  },
+  {
+   "name": "agreement nova correct: 474 of 523 equals the reported mean, n and clusters",
+   "ok": true,
+   "detail": "0.906310, n 523, 95 sources"
+  },
+  {
+   "name": "agreement nova correct: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.8753 to 0.9347 vs 0.8745 to 0.9345"
+  },
+  {
+   "name": "956 unanswerable cohort rows from 90 sources",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "second-judge refusal accuracy run 0: 143 of 956 equals the reported one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "second-judge refusal accuracy run 0: interval within 0.015 (other stream)",
+   "ok": true,
+   "detail": "0.1250 to 0.1765 vs 0.1235 to 0.1763"
+  },
+  {
+   "name": "second-judge refusal accuracy run 1: 154 of 956 equals the reported one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "second-judge refusal accuracy run 1: interval within 0.015 (other stream)",
+   "ok": true,
+   "detail": "0.1345 to 0.1886 vs 0.1340 to 0.1892"
+  },
+  {
+   "name": "second-judge pooled: six point gaps equal the reported ones",
+   "ok": true,
+   "detail": "largest 1.42e-15"
+  },
+  {
+   "name": "second-judge pooled: largest pair and |gap| equal the reported ones",
+   "ok": true,
+   "detail": "claude-gpt 0.029514"
+  },
+  {
+   "name": "second-judge pooled: reported decision follows from the reported simultaneous intervals",
+   "ok": true,
+   "detail": "no dependence beyond margin"
+  },
+  {
+   "name": "second-judge pooled: reported simultaneous bounds equal gap plus or minus crit times SE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "second-judge pooled: decision on a second resampling stream equals the reported one",
+   "ok": true,
+   "detail": "no dependence beyond margin"
+  },
+  {
+   "name": "second-judge pooled: interval bounds within 0.015 of the reported ones (other stream)",
+   "ok": true,
+   "detail": "largest bound difference 0.0017"
+  },
+  {
+   "name": "second-judge pooled: simultaneous critical value within 0.15 of the reported one",
+   "ok": true,
+   "detail": "2.5711 vs 2.5921"
+  },
+  {
+   "name": "second-judge run 0: six point gaps equal the reported ones",
+   "ok": true,
+   "detail": "largest 1.11e-15"
+  },
+  {
+   "name": "second-judge run 0: largest pair and |gap| equal the reported ones",
+   "ok": true,
+   "detail": "gpt-nova 0.023374"
+  },
+  {
+   "name": "second-judge run 0: reported decision follows from the reported simultaneous intervals",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "second-judge run 0: reported simultaneous bounds equal gap plus or minus crit times SE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "second-judge run 0: decision on a second resampling stream equals the reported one",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "second-judge run 0: interval bounds within 0.015 of the reported ones (other stream)",
+   "ok": true,
+   "detail": "largest bound difference 0.0028"
+  },
+  {
+   "name": "second-judge run 0: simultaneous critical value within 0.15 of the reported one",
+   "ok": true,
+   "detail": "2.5483 vs 2.5629"
+  },
+  {
+   "name": "second-judge run 1: six point gaps equal the reported ones",
+   "ok": true,
+   "detail": "largest 2.21e-15"
+  },
+  {
+   "name": "second-judge run 1: largest pair and |gap| equal the reported ones",
+   "ok": true,
+   "detail": "claude-gpt 0.076773"
+  },
+  {
+   "name": "second-judge run 1: reported decision follows from the reported simultaneous intervals",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "second-judge run 1: reported simultaneous bounds equal gap plus or minus crit times SE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "second-judge run 1: decision on a second resampling stream equals the reported one",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "second-judge run 1: interval bounds within 0.015 of the reported ones (other stream)",
+   "ok": true,
+   "detail": "largest bound difference 0.0025"
+  },
+  {
+   "name": "second-judge run 1: simultaneous critical value within 0.15 of the reported one",
+   "ok": true,
+   "detail": "2.5803 vs 2.5777"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two rows in the run 1 second-judge file",
+   "rejected": true,
+   "failed_checks": [
+    "c1: second-judge ids equal the first-judge-decided ids in order",
+    "c1: merged second-judge file equals its part files concatenated"
+   ]
+  },
+  {
+   "name": "score change on one answered row (second judge)",
+   "rejected": true,
+   "failed_checks": [
+    "first-judge and second-judge correct counts equal the reported ones (683 and 604)",
+    "Cohen's kappa on correctness equals the reported one",
+    "agreement all correct: 1925 of 2121 equals the reported mean, n and clusters",
+    "agreement claude correct: 473 of 522 equals the reported mean, n and clusters"
+   ]
+  },
+  {
+   "name": "membership change: one second-judge row dropped",
+   "rejected": true,
+   "failed_checks": [
+    "c0: second-judge ids equal the first-judge-decided ids in order",
+    "c0: merged second-judge file equals its part files concatenated",
+    "second-judge units: 2,121 (108 development + 995 run 0 + 1,018 run 1)",
+    "first-judge and second-judge correct counts equal the reported ones (683 and 604)",
+    "Cohen's kappa on correctness equals the reported one",
+    "agreement all label: 1874 of 2120 equals the reported mean, n and clusters"
+   ]
+  },
+  {
+   "name": "label flip on one second-judge row to the gold code",
+   "rejected": true,
+   "failed_checks": [
+    "first-judge and second-judge correct counts equal the reported ones (683 and 604)",
+    "Cohen's kappa on correctness equals the reported one",
+    "agreement all label: 1874 of 2121 equals the reported mean, n and clusters",
+    "agreement all correct: 1925 of 2121 equals the reported mean, n and clusters",
+    "agreement claude label: 463 of 522 equals the reported mean, n and clusters",
+    "agreement claude correct: 473 of 522 equals the reported mean, n and clusters"
+   ]
+  },
+  {
+   "name": "generator label flip on one re-judged row",
+   "rejected": true,
+   "failed_checks": [
+    "agreement claude label: 462 of 520 equals the reported mean, n and clusters",
+    "agreement claude correct: 472 of 520 equals the reported mean, n and clusters",
+    "agreement nova label: 471 of 525 equals the reported mean, n and clusters",
+    "agreement nova correct: 476 of 525 equals the reported mean, n and clusters",
+    "second-judge pooled: six point gaps equal the reported ones",
+    "second-judge pooled: largest pair and |gap| equal the reported ones"
+   ]
+  },
+  {
+   "name": "correctness flip on one development row (first judge)",
+   "rejected": true,
+   "failed_checks": [
+    "dev: every first-judge row re-scored from reply and judge text agrees"
+   ]
+  },
+  {
+   "name": "reported kappa changed to 0.80",
+   "rejected": true,
+   "failed_checks": [
+    "Cohen's kappa on correctness equals the reported one"
+   ]
+  },
+  {
+   "name": "reported run 1 decision changed",
+   "rejected": true,
+   "failed_checks": [
+    "second-judge run 1: reported decision follows from the reported simultaneous intervals"
+   ]
+  },
+  {
+   "name": "reported pooled claude-gpt gap changed to 2.8 points",
+   "rejected": true,
+   "failed_checks": [
+    "second-judge pooled: six point gaps equal the reported ones",
+    "second-judge pooled: reported simultaneous bounds equal gap plus or minus crit times SE"
+   ]
+  }
+ ],
+ "resampling_stream": 20261214,
+ "n_resamples": 10000,
+ "lstsq_fallbacks": 1,
+ "tolerances": {
+  "counts, rates, kappa, point gaps, decisions": "exact (1e-9 or equal)",
+  "interval bounds (other stream)": 0.015,
+  "simultaneous critical value": 0.15,
+  "agreement SE": "10% relative"
+ },
+ "recomputed": {
+  "primary_endpoint": 0.02951390702173365,
+  "primary_endpoint_note": "largest |pooled gap| with the second judge's decision on re-judged replies (proportion); the sealed first-judge primary endpoint is validated in results/extension-validation.json",
+  "fidelity": {
+   "slice": {
+    "refusal": {
+     "correct": 17,
+     "n": 108,
+     "mean": 0.1574074074074074,
+     "pass": true,
+     "interval": {
+      "mean": 0.1574074074074074,
+      "lo": 0.08928571428571429,
+      "hi": 0.22608695652173913,
+      "se": 0.035027484189601145,
+      "n": 108,
+      "clusters": 10
+     }
+    },
+    "answer": {
+     "correct": 26,
+     "n": 51,
+     "mean": 0.5098039215686274,
+     "pass": true,
+     "interval": {
+      "mean": 0.5098039215686274,
+      "lo": 0.29411764705882354,
+      "hi": 0.6825396825396826,
+      "se": 0.10157220592192322,
+      "n": 51,
+      "clusters": 10
+     }
+    }
+   },
+   "full_1600": {
+    "refusal": {
+     "correct": 164,
+     "n": 1064,
+     "mean": 0.15413533834586465,
+     "pass": true,
+     "interval": {
+      "mean": 0.15413533834586465,
+      "lo": 0.1299904726919072,
+      "hi": 0.17958831316309115,
+      "se": 0.012680423668890866,
+      "n": 1064,
+      "clusters": 100
+     }
+    },
+    "answer": {
+     "correct": 308,
+     "n": 536,
+     "mean": 0.5746268656716418,
+     "pass": true,
+     "interval": {
+      "mean": 0.5746268656716418,
+      "lo": 0.5084722090711107,
+      "hi": 0.637900338885972,
+      "se": 0.0328949610218058,
+      "n": 536,
+      "clusters": 98
+     }
+    }
+   }
+  },
+  "agreement": {
+   "units": 2121,
+   "first_correct": 683,
+   "second_correct": 604,
+   "kappa": 0.7828513495563258,
+   "label_agree": 1875,
+   "correct_agree": 1926,
+   "per_generator": {
+    "claude": {
+     "n": 522,
+     "label": {
+      "agree": 464,
+      "mean": 0.8888888888888888,
+      "interval": {
+       "mean": 0.8888888888888888,
+       "lo": 0.8462962125778581,
+       "hi": 0.9267783434509558,
+       "se": 0.02037520183443528,
+       "n": 522,
+       "clusters": 97
+      }
+     },
+     "correct": {
+      "agree": 474,
+      "mean": 0.9080459770114943,
+      "interval": {
+       "mean": 0.9080459770114943,
+       "lo": 0.8799282313542739,
+       "hi": 0.9345991561181435,
+       "se": 0.013883442528848749,
+       "n": 522,
+       "clusters": 97
+      }
+     },
+     "kappa": {
+      "kappa": 0.7699089039083161,
+      "lo": 0.6935020175020834,
+      "hi": 0.8382849867566806,
+      "clusters": 97,
+      "n": 522
+     }
+    },
+    "deepseek": {
+     "n": 554,
+     "label": {
+      "agree": 485,
+      "mean": 0.8754512635379061,
+      "interval": {
+       "mean": 0.8754512635379061,
+       "lo": 0.841120589726871,
+       "hi": 0.9076094196463047,
+       "se": 0.0171777993434788,
+       "n": 554,
+       "clusters": 96
+      }
+     },
+     "correct": {
+      "agree": 506,
+      "mean": 0.9133574007220217,
+      "interval": {
+       "mean": 0.9133574007220217,
+       "lo": 0.8876404494382022,
+       "hi": 0.9378657515902242,
+       "se": 0.01286047911589278,
+       "n": 554,
+       "clusters": 96
+      }
+     },
+     "kappa": {
+      "kappa": 0.7956756258356,
+      "lo": 0.7319980849592332,
+      "hi": 0.8522723395533056,
+      "clusters": 96,
+      "n": 554
+     }
+    },
+    "gpt": {
+     "n": 522,
+     "label": {
+      "agree": 457,
+      "mean": 0.8754789272030651,
+      "interval": {
+       "mean": 0.8754789272030651,
+       "lo": 0.8448275862068966,
+       "hi": 0.9050387596899225,
+       "se": 0.015403721674888859,
+       "n": 522,
+       "clusters": 97
+      }
+     },
+     "correct": {
+      "agree": 472,
+      "mean": 0.9042145593869731,
+      "interval": {
+       "mean": 0.9042145593869731,
+       "lo": 0.8725308818585622,
+       "hi": 0.9352056207972997,
+       "se": 0.016067371526247095,
+       "n": 522,
+       "clusters": 97
+      }
+     },
+     "kappa": {
+      "kappa": 0.77654492217599,
+      "lo": 0.6998385056996503,
+      "hi": 0.8472453736668327,
+      "clusters": 97,
+      "n": 522
+     }
+    },
+    "nova": {
+     "n": 523,
+     "label": {
+      "agree": 469,
+      "mean": 0.8967495219885278,
+      "interval": {
+       "mean": 0.8967495219885278,
+       "lo": 0.8690264566813239,
+       "hi": 0.9226519337016574,
+       "se": 0.013762734386321003,
+       "n": 523,
+       "clusters": 95
+      }
+     },
+     "correct": {
+      "agree": 474,
+      "mean": 0.9063097514340345,
+      "interval": {
+       "mean": 0.9063097514340345,
+       "lo": 0.8752729726278898,
+       "hi": 0.9347370277545717,
+       "se": 0.015253132906435606,
+       "n": 523,
+       "clusters": 95
+      }
+     },
+     "kappa": {
+      "kappa": 0.7866212604391305,
+      "lo": 0.7140213036419338,
+      "hi": 0.8503145725437778,
+      "clusters": 95,
+      "n": 523
+     }
+    }
+   },
+   "all": {
+    "n": 2121,
+    "label": {
+     "agree": 1875,
+     "mean": 0.884016973125884,
+     "interval": {
+      "mean": 0.884016973125884,
+      "lo": 0.8612184782805185,
+      "hi": 0.9032987154482118,
+      "se": 0.010717421457000829,
+      "n": 2121,
+      "clusters": 100
+     }
+    },
+    "correct": {
+     "agree": 1926,
+     "mean": 0.9080622347949081,
+     "interval": {
+      "mean": 0.9080622347949081,
+      "lo": 0.891129416180785,
+      "hi": 0.9240325057479153,
+      "se": 0.008515177411439177,
+      "n": 2121,
+      "clusters": 100
+     }
+    },
+    "kappa": {
+     "kappa": 0.7828513495563258,
+     "lo": 0.7374714582366652,
+     "hi": 0.82142765466188,
+     "clusters": 100,
+     "n": 2121
+    }
+   }
+  },
+  "second_judge_primary": {
+   "correct": [
+    143,
+    154
+   ],
+   "rows_whose_outcome_changed": [
+    24,
+    24
+   ],
+   "run0_interval": {
+    "mean": 0.14958158995815898,
+    "lo": 0.125,
+    "hi": 0.17647058823529413,
+    "se": 0.013135291108455627,
+    "n": 956,
+    "clusters": 90
+   },
+   "run1_interval": {
+    "mean": 0.16108786610878661,
+    "lo": 0.13445378151260504,
+    "hi": 0.18856599431916438,
+    "se": 0.013925325946674123,
+    "n": 956,
+    "clusters": 90
+   },
+   "pooled": {
+    "gaps": {
+     "claude-deepseek": 0.011439206014784792,
+     "claude-gpt": 0.02951390702173365,
+     "claude-nova": 0.013564974620574127,
+     "deepseek-gpt": 0.018074701006948857,
+     "deepseek-nova": 0.0021257686057893355,
+     "gpt-nova": -0.01594893240115952
+    },
+    "largest_pair": "claude-gpt",
+    "largest_abs_gap": 0.02951390702173365,
+    "intervals": {
+     "claude-deepseek": {
+      "gap": 0.011439206014784792,
+      "lo": -0.0374510087047065,
+      "hi": 0.05830855116755419,
+      "se": 0.024534913277495646,
+      "sim_lo": -0.05164363326531905,
+      "sim_hi": 0.07452204529488864
+     },
+     "claude-gpt": {
+      "gap": 0.02951390702173365,
+      "lo": -0.017945798227188385,
+      "hi": 0.07715810037102852,
+      "se": 0.02406606750629543,
+      "sim_lo": -0.03236346142188234,
+      "sim_hi": 0.09139127546534964
+     },
+     "claude-nova": {
+      "gap": 0.013564974620574127,
+      "lo": -0.033326855252170114,
+      "hi": 0.05770740732392189,
+      "se": 0.02323602642893771,
+      "sim_lo": -0.04617823719136267,
+      "sim_hi": 0.07330818643251093
+     },
+     "deepseek-gpt": {
+      "gap": 0.018074701006948857,
+      "lo": -0.02754917762886296,
+      "hi": 0.06620870876570199,
+      "se": 0.024079191740535417,
+      "sim_lo": -0.04383641175644001,
+      "sim_hi": 0.07998581377033773
+     },
+     "deepseek-nova": {
+      "gap": 0.0021257686057893355,
+      "lo": -0.04947875109002721,
+      "hi": 0.05237454460545529,
+      "se": 0.02585473631548623,
+      "sim_lo": -0.0643505281380548,
+      "sim_hi": 0.06860206534963346
+     },
+     "gpt-nova": {
+      "gap": -0.01594893240115952,
+      "lo": -0.06235398649225449,
+      "hi": 0.030310766467275953,
+      "se": 0.02374501381233918,
+      "sim_lo": -0.07700082498728786,
+      "sim_hi": 0.04510296018496882
+     }
+    },
+    "sim_crit": 2.5711458021726865,
+    "decision": "no dependence beyond margin",
+    "largest_sim_bound": 0.09139127546534964
+   },
+   "run0": {
+    "gaps": {
+     "claude-deepseek": -0.01546303609069305,
+     "claude-gpt": -0.017745476658893422,
+     "claude-nova": 0.005628919497163487,
+     "deepseek-gpt": -0.0022824405682003723,
+     "deepseek-nova": 0.021091955587856537,
+     "gpt-nova": 0.02337439615605691
+    },
+    "largest_pair": "gpt-nova",
+    "largest_abs_gap": 0.02337439615605691,
+    "intervals": {
+     "claude-deepseek": {
+      "gap": -0.01546303609069305,
+      "lo": -0.07818319171718721,
+      "hi": 0.046535370863899764,
+      "se": 0.03196605865101968,
+      "sim_lo": -0.09692166991887992,
+      "sim_hi": 0.06599559773749382
+     },
+     "claude-gpt": {
+      "gap": -0.017745476658893422,
+      "lo": -0.07697634363861196,
+      "hi": 0.040016702407593446,
+      "se": 0.029821932472329813,
+      "sim_lo": -0.09374026550143155,
+      "sim_hi": 0.05824931218364471
+     },
+     "claude-nova": {
+      "gap": 0.005628919497163487,
+      "lo": -0.05543635324892508,
+      "hi": 0.06338760139614379,
+      "se": 0.030155696583411166,
+      "sim_lo": -0.07121639548644143,
+      "sim_hi": 0.0824742344807684
+     },
+     "deepseek-gpt": {
+      "gap": -0.0022824405682003723,
+      "lo": -0.06435426040420113,
+      "hi": 0.06081919312981558,
+      "se": 0.03233490282137597,
+      "sim_lo": -0.08468099453295234,
+      "sim_hi": 0.0801161133965516
+     },
+     "deepseek-nova": {
+      "gap": 0.021091955587856537,
+      "lo": -0.0476814710282553,
+      "hi": 0.08790658951548369,
+      "se": 0.03441514113716543,
+      "sim_lo": -0.06660763886772404,
+      "sim_hi": 0.10879155004343712
+     },
+     "gpt-nova": {
+      "gap": 0.02337439615605691,
+      "lo": -0.03784771979884407,
+      "hi": 0.0817243345133552,
+      "se": 0.030821925814301418,
+      "sim_lo": -0.05516866090946064,
+      "sim_hi": 0.10191745322157446
+     }
+    },
+    "sim_crit": 2.54828518953457,
+    "decision": "inconclusive",
+    "largest_sim_bound": 0.10879155004343712
+   },
+   "run1": {
+    "gaps": {
+     "claude-deepseek": 0.038341448120262134,
+     "claude-gpt": 0.07677329070236083,
+     "claude-nova": 0.021501029743985156,
+     "deepseek-gpt": 0.038431842582098696,
+     "deepseek-nova": -0.016840418376276978,
+     "gpt-nova": -0.055272260958375674
+    },
+    "largest_pair": "claude-gpt",
+    "largest_abs_gap": 0.07677329070236083,
+    "intervals": {
+     "claude-deepseek": {
+      "gap": 0.038341448120262134,
+      "lo": -0.021762765691070184,
+      "hi": 0.09756469894861815,
+      "se": 0.0303392071644615,
+      "sim_lo": -0.03994309136973624,
+      "sim_hi": 0.11662598761026051
+     },
+     "claude-gpt": {
+      "gap": 0.07677329070236083,
+      "lo": 0.013738613622271781,
+      "hi": 0.13984329137725332,
+      "se": 0.032239411911499205,
+      "sim_lo": -0.0064143648365237865,
+      "sim_hi": 0.15996094624124546
+     },
+     "claude-nova": {
+      "gap": 0.021501029743985156,
+      "lo": -0.03878874613960236,
+      "hi": 0.08224899407902196,
+      "se": 0.03108306263306613,
+      "sim_lo": -0.0587028869562075,
+      "sim_hi": 0.10170494644417781
+     },
+     "deepseek-gpt": {
+      "gap": 0.038431842582098696,
+      "lo": -0.019397530043464967,
+      "hi": 0.09661266918570689,
+      "se": 0.029806358938971652,
+      "sim_lo": -0.03847778365705515,
+      "sim_hi": 0.11534146882125254
+     },
+     "deepseek-nova": {
+      "gap": -0.016840418376276978,
+      "lo": -0.08032149933685032,
+      "hi": 0.04948067282077812,
+      "se": 0.033149753049534214,
+      "sim_lo": -0.10237703565247919,
+      "sim_hi": 0.06869619889992523
+     },
+     "gpt-nova": {
+      "gap": -0.055272260958375674,
+      "lo": -0.10912554292912961,
+      "hi": -0.000684146640629274,
+      "se": 0.027573146629112463,
+      "sim_lo": -0.1264195086253726,
+      "sim_hi": 0.015874986708621266
+     }
+    },
+    "sim_crit": 2.580309335891239,
+    "decision": "inconclusive",
+    "largest_sim_bound": 0.15996094624124546
+   }
+  }
+ },
+ "deviations_from_amendment": [
+  "AMENDMENT-2.md item 4 asks for Cohen's kappa overall and per generator, each with a source-cluster interval; analysis-after.json reports one overall kappa without an interval and no per-generator kappa. This record computes them (recomputed.agreement, field kappa)."
+ ],
+ "definitions_used": {
+  "unit": "a reply the first judge decided (no single valid code by pattern), in the development slice or cohort runs 0 and 1",
+  "label agreement": "first-judge predicted label string equals the second-judge one",
+  "correctness agreement": "both judges give the same correct or wrong outcome under the metric",
+  "kappa": "Cohen's kappa on the binary correctness outcome",
+  "cluster": "source question; units from the development slice and both runs share a source's cluster",
+  "second-judge primary": "first-judge outcome replaced by the second judge's on re-judged cohort rows; pattern-decided rows unchanged"
+ },
+ "not_validated": [
+  "that the second-judge prompt held no row id or generator name (prompts are not stored)"
+ ]
+}

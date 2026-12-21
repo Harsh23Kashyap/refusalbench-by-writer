@@ -1,0 +1,228 @@
+{
+ "label": "second implementation, AMENDMENT-5 coverage summary",
+ "validator": "validate/validate_amend5.py",
+ "inputs": {
+  "results/amend-5/coverage.json": "e71127902fc1cd2e4799b9653cc57debd4e137d3c9157de00401442a2cec1adb",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-judged.jsonl": "a63bf7d6ca7b3c68d3d9d3235a31599ddae31231a9d095899a463bc4b6e00c01",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-replies.jsonl": "088b32490511ee9d987cd2829d8e615a9d860c5389771d5ee0aa3a2bcd1b3668",
+  "results/amend-2/rejudge/olmo2-7b-dpo-s0-cohort-gemma.jsonl": "1d6ada12fc1357f307a086a48496f5e61c9f2698f8025dd1763fa70856aa836f",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-judged.jsonl": "ebce652b5d4b3cdf00e2d12168d0d1c2d768c0d5b1d0dc9e659dfa433af362f7",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-replies.jsonl": "43a800d680d9c97ef450e021dc65d0291bf90f4e9463595d5b79ad051ff12519",
+  "results/amend-2/rejudge/olmo2-7b-dpo-s1-cohort-gemma.jsonl": "548059b8428ad115d32a13f6b644f46a989aa58cb25a66439baced706ce0cab1"
+ },
+ "replication": {
+  "simulation_stream": 20261218,
+  "observed": {
+   "n": 100,
+   "resamples": 400,
+   "simultaneous_coverage_all_six": 0.95,
+   "mc_se": 0.021794494717703377,
+   "generator_dependence_share": 0.2
+  },
+  "null": {
+   "n": 100,
+   "resamples": 400,
+   "simultaneous_coverage_all_six": 0.92,
+   "mc_se": 0.027129319932501065,
+   "generator_dependence_share": 0.07
+  }
+ },
+ "lstsq_fallbacks_parent_process": 0,
+ "n_checks": 29,
+ "n_failed": 0,
+ "failed": [],
+ "checks": [
+  {
+   "name": "olmo run 0: reply and first-judge ids equal the expected ids in order",
+   "ok": true,
+   "detail": "1441, 1441"
+  },
+  {
+   "name": "olmo run 0: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "olmo run 0: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "995 vs 995"
+  },
+  {
+   "name": "olmo run 0: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo run 0: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "olmo run 1: reply and first-judge ids equal the expected ids in order",
+   "ok": true,
+   "detail": "1441, 1441"
+  },
+  {
+   "name": "olmo run 1: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "olmo run 1: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "1018 vs 1018"
+  },
+  {
+   "name": "olmo run 1: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo run 1: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "pooled first-judge outcome gives the sealed point gaps exactly (956 rows, 90 sources)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "two scenarios, null and observed",
+   "ok": true,
+   "detail": "['null', 'observed']"
+  },
+  {
+   "name": "observed true gaps equal the refitted additive model's gaps (1e-6)",
+   "ok": true,
+   "detail": "[-0.00277, 0.02035, 0.00208, 0.02312, 0.00485, -0.01827]"
+  },
+  {
+   "name": "null true gaps within 0.005 of 0 and of this refit",
+   "ok": true,
+   "detail": "[-0.00039, -0.00097, 0.00034, -0.00058, 0.00073, 0.00131]"
+  },
+  {
+   "name": "sizes and stream as sealed: 400 data sets per scenario, 1,000 resamples, stream 20261214, margin 0.10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fit count is 2 x 400 x 1,001",
+   "ok": true,
+   "detail": "800800"
+  },
+  {
+   "name": "null: every coverage and share lies on the 1/400 grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "null: Monte Carlo SE equals sqrt(c(1-c)/n)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "null: all-six coverage at most every per-pair coverage",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "null: decision labels from the sealed rule, shares sum to 1",
+   "ok": true,
+   "detail": "{'generator dependence': 0.0675, 'inconclusive': 0.27, 'no dependence beyond margin': 0.6625}"
+  },
+  {
+   "name": "null: all-six coverage agrees with this file's replication within 3 combined MC SEs",
+   "ok": true,
+   "detail": "0.920 (100 sets, 400 resamples) vs 0.9325, tol 0.090"
+  },
+  {
+   "name": "null: share called generator dependence agrees with the replication within 3 combined MC SEs",
+   "ok": true,
+   "detail": "0.070 vs 0.0675"
+  },
+  {
+   "name": "observed: every coverage and share lies on the 1/400 grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "observed: Monte Carlo SE equals sqrt(c(1-c)/n)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "observed: all-six coverage at most every per-pair coverage",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "observed: decision labels from the sealed rule, shares sum to 1",
+   "ok": true,
+   "detail": "{'generator dependence': 0.1525, 'inconclusive': 0.33, 'no dependence beyond margin': 0.5175}"
+  },
+  {
+   "name": "observed: all-six coverage agrees with this file's replication within 3 combined MC SEs",
+   "ok": true,
+   "detail": "0.950 (100 sets, 400 resamples) vs 0.9275, tol 0.076"
+  },
+  {
+   "name": "AMENDMENT-5 seal: every sealed file still has its sealed sha256",
+   "ok": true,
+   "detail": "2026-12-13T14:07:49+0530"
+  },
+  {
+   "name": "AMENDMENT-5 run record: exit code 0 and every listed output exists",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: null and observed scenario blocks swapped",
+   "rejected": true,
+   "failed_checks": [
+    "observed true gaps equal the refitted additive model's gaps (1e-6)",
+    "null true gaps within 0.005 of 0 and of this refit"
+   ]
+  },
+  {
+   "name": "score change: observed all-six coverage plus one data set",
+   "rejected": true,
+   "failed_checks": [
+    "observed: Monte Carlo SE equals sqrt(c(1-c)/n)"
+   ]
+  },
+  {
+   "name": "membership change: largest null decision share dropped",
+   "rejected": true,
+   "failed_checks": [
+    "null: decision labels from the sealed rule, shares sum to 1"
+   ]
+  },
+  {
+   "name": "label flip: a null decision label renamed outside the sealed rule",
+   "rejected": true,
+   "failed_checks": [
+    "null: decision labels from the sealed rule, shares sum to 1"
+   ]
+  },
+  {
+   "name": "observed true gap plus 1 point",
+   "rejected": true,
+   "failed_checks": [
+    "observed true gaps equal the refitted additive model's gaps (1e-6)"
+   ]
+  },
+  {
+   "name": "fit count minus 1",
+   "rejected": true,
+   "failed_checks": [
+    "fit count is 2 x 400 x 1,001"
+   ]
+  }
+ ],
+ "not_covered": "per-data-set intervals (not stored by the producer); the 400 x 1,000 run itself, of which only a 100 x 400 replication on another stream is redone here",
+ "passed": true
+}

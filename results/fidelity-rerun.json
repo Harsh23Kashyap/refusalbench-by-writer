@@ -1,0 +1,13 @@
+{
+ "label": "clean rerun of the AMENDMENT-2 fidelity verdict",
+ "tree": "results/rerun-fidelity/tree",
+ "python": "rerun/env/.venv/bin/python",
+ "files_copied": 29,
+ "returncode": 0,
+ "seconds": 0.33,
+ "compared_fields": 83,
+ "differing_fields": [],
+ "matched": true,
+ "first_sha256": "3c044b4295eb038c20cd604ff7f6d3130410b117a68be64e5c2be4c514532a51",
+ "rerun_sha256": "3c044b4295eb038c20cd604ff7f6d3130410b117a68be64e5c2be4c514532a51"
+}

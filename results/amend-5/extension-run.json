@@ -1,0 +1,23 @@
+{
+ "ran": true,
+ "amendment": "AMENDMENT-5.md",
+ "command": "cd . && python3 scripts/amend5_driver.py",
+ "started": "2026-12-13T14:07:50+0530",
+ "steps": [
+  {
+   "step": "coverage",
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 972.558,
+   "receipt": "results/amend-5/receipts/coverage.json.gz"
+  }
+ ],
+ "outputs": [
+  "results/amend-5/coverage.json",
+  "results/amend-5/coverage-progress.jsonl",
+  "results/amend-5/launcher.jsonl"
+ ],
+ "receipts": 1,
+ "finished": "2026-12-13T14:24:02+0530",
+ "exit_code": 0
+}

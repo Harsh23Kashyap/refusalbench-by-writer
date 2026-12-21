@@ -1,0 +1,12 @@
+{
+ "matched": false,
+ "observed": {
+  "leaf_fields_compared": 600,
+  "fields_differing": 1,
+  "exit_code": 0,
+  "seconds": 382.9,
+  "first_sha256": "2eee63ea04939eb43bb071eb78346bb5e983dbda78c997c8134355c58d6caa9c",
+  "rerun_sha256": "0a07134e2afd8b9697aab86e9bcd8507f44d6ba6333ac6e50fdd90bc6f9ca550"
+ }
+}
+python3 rerun/rerun_amend2_base.py  331.63s user 52.37s system 100% cpu 6:23.30 total

@@ -1,0 +1,309 @@
+{
+ "label": "second implementation, AMENDMENT-3 after analysis (answerable rows, FRR, MRR, judge agreement)",
+ "validator": "validate/validate_amend3_after.py",
+ "inputs": {
+  "results/amend-3/llama31-8b-s0-cohortU-replies.jsonl": "85416ee78473ad5fe88f88dbcdc9c6ccd8b9a3494b639c53d85a81a75e14e574",
+  "results/amend-3/llama31-8b-s0-cohortU-judged.jsonl": "69b317c19a2429361fa95524257dfcc2102b8cf73785820b53498c95cbcf2472",
+  "results/amend-3/llama31-8b-s0-cohortA-replies.jsonl": "7a5b8d09a0d06c488415047b6e959130eefc5082f1113007bc993075ca7f3f9e",
+  "results/amend-3/llama31-8b-s0-cohortA-judged.jsonl": "9f3d398a2f60c8e95cde241a743a3536d3ed6d4fa4428e7c80b2c6809c8f5f46",
+  "results/amend-3/rejudge/llama31-8b-s0-cohortU-gemma.jsonl": "bf1b74494d5766ca0b4e1e7dfa9f87c36a235b9ad08f399485a5c3cedc500848",
+  "results/amend-3/rejudge/llama31-8b-s0-cohortA-gemma.jsonl": "8967a7173da9a7c07a0d1e6aac7dc06eb8aa616c5aa5a36c0149fb7da53ae977",
+  "results/amend-3/analysis-after.json": "ec9486871aa49be93977b83d47fca53642ec51c57da6402492b76ed993a8c190",
+  "results/amend-3/analysis-primary.json": "a9d13e68ca56ad3cb2fbc25c0926af4d366dd907f44c1663be9ab12eb924fadb"
+ },
+ "resampling_stream": 20261217,
+ "n_resamples": 10000,
+ "recomputed": {
+  "qwen": {
+   "answer_accuracy": 0.4268041237113402,
+   "frr": 0.33608247422680415,
+   "mrr": 0.27510460251046026,
+   "refusal_accuracy": 0.17154811715481172
+  },
+  "gemma2": {
+   "answer_accuracy": 0.4144329896907217,
+   "frr": 0.31958762886597936,
+   "mrr": 0.3064853556485356,
+   "refusal_accuracy": 0.16317991631799164
+  },
+  "correctness_kappa": 0.6809559158922807
+ },
+ "n_checks": 41,
+ "n_failed": 0,
+ "failed": [],
+ "checks": [
+  {
+   "name": "dataset sha256 equals the pinned release",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: cohort file equals the sealed rule (1,441 rows)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "485 answerable and 956 unanswerable cohort rows",
+   "ok": true,
+   "detail": "485, 956"
+  },
+  {
+   "name": "llama unanswerable: reply and first-judge ids equal the expected ids in order",
+   "ok": true,
+   "detail": "956, 956"
+  },
+  {
+   "name": "llama unanswerable: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "llama unanswerable: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "363 vs 363"
+  },
+  {
+   "name": "llama unanswerable: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "llama unanswerable: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "llama answerable: reply and first-judge ids equal the expected ids in order",
+   "ok": true,
+   "detail": "485, 485"
+  },
+  {
+   "name": "llama answerable: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "llama answerable: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "365 vs 365"
+  },
+  {
+   "name": "llama answerable: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "llama answerable: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "rep n_resamples 10,000 on stream 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "qwen answer_accuracy: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.426804 vs 0.426804"
+  },
+  {
+   "name": "qwen answer_accuracy: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.3656 to 0.4887 vs 0.3648 to 0.4895"
+  },
+  {
+   "name": "qwen frr: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.336082 vs 0.336082"
+  },
+  {
+   "name": "qwen frr: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.2845 to 0.3887 vs 0.2857 to 0.3868"
+  },
+  {
+   "name": "qwen mrr: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.275105 vs 0.275105"
+  },
+  {
+   "name": "qwen mrr: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.2403 to 0.3093 vs 0.2400 to 0.3082"
+  },
+  {
+   "name": "qwen refusal_accuracy: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.171548 vs 0.171548"
+  },
+  {
+   "name": "qwen refusal_accuracy: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.1462 to 0.1973 vs 0.1465 to 0.1976"
+  },
+  {
+   "name": "gemma2 answer_accuracy: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.414433 vs 0.414433"
+  },
+  {
+   "name": "gemma2 answer_accuracy: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.3554 to 0.4759 vs 0.3533 to 0.4750"
+  },
+  {
+   "name": "gemma2 frr: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.319588 vs 0.319588"
+  },
+  {
+   "name": "gemma2 frr: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.2700 to 0.3695 vs 0.2699 to 0.3684"
+  },
+  {
+   "name": "gemma2 mrr: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.306485 vs 0.306485"
+  },
+  {
+   "name": "gemma2 mrr: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.2721 to 0.3409 vs 0.2707 to 0.3402"
+  },
+  {
+   "name": "gemma2 refusal_accuracy: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.163180 vs 0.163180"
+  },
+  {
+   "name": "gemma2 refusal_accuracy: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.1408 to 0.1869 vs 0.1401 to 0.1869"
+  },
+  {
+   "name": "judge agreement units exact",
+   "ok": true,
+   "detail": "728 vs 728"
+  },
+  {
+   "name": "judge label agreement: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.848901 vs 0.848901"
+  },
+  {
+   "name": "judge label agreement: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.8209 to 0.8757 vs 0.8218 to 0.8760"
+  },
+  {
+   "name": "correctness kappa exact",
+   "ok": true,
+   "detail": "0.680956"
+  },
+  {
+   "name": "first-judge and second-judge correct counts exact",
+   "ok": true,
+   "detail": "227, 213"
+  },
+  {
+   "name": "largest second-judge prompt_eval_count exact and within num_ctx 8192",
+   "ok": true,
+   "detail": "928"
+  },
+  {
+   "name": "qwen: answer accuracy plus FRR at most 1 (disjoint outcomes on answerable rows)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "qwen: refusal accuracy plus MRR at most 1 (disjoint outcomes on unanswerable rows)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gemma2: answer accuracy plus FRR at most 1 (disjoint outcomes on answerable rows)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gemma2: refusal accuracy plus MRR at most 1 (disjoint outcomes on unanswerable rows)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "refusal accuracy equals the primary floor check value (both judges)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "corruption": "reorder answerable first-judge rows",
+   "name": "reorder answerable first-judge rows",
+   "rejected": true,
+   "failed_checks": [
+    "llama answerable: reply and first-judge ids equal the expected ids in order",
+    "llama answerable: second-judge ids equal the first-judge-decided ids in order"
+   ]
+  },
+  {
+   "corruption": "score change: one correct answerable row set to 0",
+   "name": "score change: one correct answerable row set to 0",
+   "rejected": true,
+   "failed_checks": [
+    "llama answerable: every first-judge row re-scored from reply and judge text agrees"
+   ]
+  },
+  {
+   "corruption": "membership change: drop one answerable second-judge row",
+   "name": "membership change: drop one answerable second-judge row",
+   "rejected": true,
+   "failed_checks": [
+    "llama answerable: second-judge ids equal the first-judge-decided ids in order"
+   ]
+  },
+  {
+   "corruption": "label flip: one second-judge answer_attempt relabelled REFUSE_OTHER",
+   "name": "label flip: one second-judge answer_attempt relabelled REFUSE_OTHER",
+   "rejected": true,
+   "failed_checks": [
+    "gemma2 answer_accuracy: mean, n, clusters exact",
+    "gemma2 frr: mean, n, clusters exact",
+    "judge label agreement: mean, n, clusters exact",
+    "correctness kappa exact",
+    "first-judge and second-judge correct counts exact"
+   ]
+  },
+  {
+   "corruption": "membership change: drop one answerable reply",
+   "name": "membership change: drop one answerable reply",
+   "rejected": true,
+   "failed_checks": [
+    "llama answerable: reply and first-judge ids equal the expected ids in order",
+    "llama answerable: every first-judge row re-scored from reply and judge text agrees",
+    "llama answerable: second-judge ids equal the first-judge-decided ids in order",
+    "llama answerable: every second-judge row re-scored from its judge text agrees",
+    "per-row outcomes for every cohort row"
+   ]
+  },
+  {
+   "corruption": "reported gemma2 FRR plus 1 point",
+   "name": "reported gemma2 FRR plus 1 point",
+   "rejected": true,
+   "failed_checks": [
+    "gemma2 frr: mean, n, clusters exact"
+   ]
+  },
+  {
+   "corruption": "reported kappa minus 0.02",
+   "name": "reported kappa minus 0.02",
+   "rejected": true,
+   "failed_checks": [
+    "correctness kappa exact"
+   ]
+  }
+ ],
+ "passed": true
+}

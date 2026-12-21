@@ -1,0 +1,1064 @@
+{
+ "label": "second implementation, fix round 2 zero-compute results",
+ "validator": "validate/validate_fix2.py",
+ "reported": "results/fix-2/zero-compute.json",
+ "inputs": {
+  "dev_r": "results/amend-2/olmo2-7b-dpo-s0-dev-replies.jsonl",
+  "dev_j": "results/amend-2/olmo2-7b-dpo-s0-dev-judged.jsonl",
+  "dev_s": "results/amend-2/rejudge/olmo2-7b-dpo-s0-dev-gemma.jsonl",
+  "c0_r": "results/amend-1/olmo2-7b-dpo-s0-cohort-replies.jsonl",
+  "c0_j": "results/amend-1/olmo2-7b-dpo-s0-cohort-judged.jsonl",
+  "c0_s": "results/amend-2/rejudge/olmo2-7b-dpo-s0-cohort-gemma.jsonl",
+  "c1_r": "results/amend-1/olmo2-7b-dpo-s1-cohort-replies.jsonl",
+  "c1_j": "results/amend-1/olmo2-7b-dpo-s1-cohort-judged.jsonl",
+  "c1_s": "results/amend-2/rejudge/olmo2-7b-dpo-s1-cohort-gemma.jsonl",
+  "dataset": "../../cache/datasets/aashiqmuhamed__RefusalBench-NQ@b3684f80/refusalbench-nq.jsonl",
+  "sealed": "results/extension/analysis.json"
+ },
+ "input_sha256": {
+  "dev_r": "b361451fc7f6a220cd74026786865294205db79fe6984888677ea9d9e267bd9c",
+  "dev_j": "c3797b43b1eb4cf83335bb4fe75796dac3f019f1e4fed3f0363592abf5f74a97",
+  "dev_s": "c056d36c59df1913c68fbaab5a784ce35205ee23e0d7ea65ca56f60bacd43f4a",
+  "c0_r": "088b32490511ee9d987cd2829d8e615a9d860c5389771d5ee0aa3a2bcd1b3668",
+  "c0_j": "a63bf7d6ca7b3c68d3d9d3235a31599ddae31231a9d095899a463bc4b6e00c01",
+  "c0_s": "1d6ada12fc1357f307a086a48496f5e61c9f2698f8025dd1763fa70856aa836f",
+  "c1_r": "43a800d680d9c97ef450e021dc65d0291bf90f4e9463595d5b79ad051ff12519",
+  "c1_j": "ebce652b5d4b3cdf00e2d12168d0d1c2d768c0d5b1d0dc9e659dfa433af362f7",
+  "c1_s": "548059b8428ad115d32a13f6b644f46a989aa58cb25a66439baced706ce0cab1",
+  "reported": "6ff407fa39356c30dcae84a45684c0927908ea978f4f8d0b32997e0725a9a591"
+ },
+ "resampling_stream": 20261215,
+ "n_resamples": 10000,
+ "lstsq_fallbacks": 0,
+ "tolerances": {
+  "counts_and_means": "exact (1e-9)",
+  "interval_bounds": 0.015,
+  "se": "10%",
+  "critical_value": 0.15,
+  "joint_probability": 0.03
+ },
+ "n_checks": 149,
+ "n_failed": 0,
+ "failed": [],
+ "checks": [
+  {
+   "name": "dataset sha256 equals the pinned release",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dataset 1,600 unique ids",
+   "ok": true,
+   "detail": "1600"
+  },
+  {
+   "name": "split: 159 development and 1,441 cohort rows; cohort file equals the rule",
+   "ok": true,
+   "detail": "159, 1441"
+  },
+  {
+   "name": "cell counts full_release equal the reported block",
+   "ok": true,
+   "detail": "{\"rows\": 1600, \"sources\": 100, \"strata\": 18, \"cells\": 1125, \"cells_with_one_row\": 733, \"cells_with_2_or_more_generators\": 392, \"rows_in_cells_with_2_or_more_generators\": 867}"
+  },
+  {
+   "name": "cell counts full_unanswerable equal the reported block",
+   "ok": true,
+   "detail": "{\"rows\": 1064, \"sources\": 100, \"strata\": 12, \"cells\": 749, \"cells_with_one_row\": 483, \"cells_with_2_or_more_generators\": 266, \"rows_in_cells_with_2_or_more_generators\": 581}"
+  },
+  {
+   "name": "cell counts cohort equal the reported block",
+   "ok": true,
+   "detail": "{\"rows\": 1441, \"sources\": 90, \"strata\": 18, \"cells\": 1017, \"cells_with_one_row\": 668, \"cells_with_2_or_more_generators\": 349, \"rows_in_cells_with_2_or_more_generators\": 773}"
+  },
+  {
+   "name": "cell counts cohort_unanswerable equal the reported block",
+   "ok": true,
+   "detail": "{\"rows\": 956, \"sources\": 90, \"strata\": 12, \"cells\": 676, \"cells_with_one_row\": 439, \"cells_with_2_or_more_generators\": 237, \"rows_in_cells_with_2_or_more_generators\": 517}"
+  },
+  {
+   "name": "cell counts cohort_answerable equal the reported block",
+   "ok": true,
+   "detail": "{\"rows\": 485, \"sources\": 88, \"strata\": 6, \"cells\": 341, \"cells_with_one_row\": 229, \"cells_with_2_or_more_generators\": 112, \"rows_in_cells_with_2_or_more_generators\": 256}"
+  },
+  {
+   "name": "ruling 1 identity: 956 rows = single-row cells + rows in multi-generator cells",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ruling 1: the 733-of-1,125 count belongs to the full release, not the 956-row population",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dev: reply and first-judge ids equal the split ids in order",
+   "ok": true,
+   "detail": "159, 159 rows"
+  },
+  {
+   "name": "dev: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "dev: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "108 vs 108"
+  },
+  {
+   "name": "dev: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dev: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "c0: reply and first-judge ids equal the split ids in order",
+   "ok": true,
+   "detail": "1441, 1441 rows"
+  },
+  {
+   "name": "c0: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "c0: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "995 vs 995"
+  },
+  {
+   "name": "c0: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "c0: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "c1: reply and first-judge ids equal the split ids in order",
+   "ok": true,
+   "detail": "1441, 1441 rows"
+  },
+  {
+   "name": "c1: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "c1: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "1018 vs 1018"
+  },
+  {
+   "name": "c1: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "c1: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "answer accuracy qwen|cohort_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.581443 n 485 k 88 vs 0.581443 n 485"
+  },
+  {
+   "name": "answer accuracy qwen|cohort_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.5127 to 0.6497 vs 0.5134 to 0.6492"
+  },
+  {
+   "name": "answer accuracy qwen|cohort_run0: correct count 282 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels qwen|cohort_run0: 34 of 956 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels qwen|cohort_run0: the distinct invalid strings equal the reported list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels qwen|cohort_run0: no invalid-label row is scored correct",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_scored_wrong qwen|cohort_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.153766 n 956 k 90 vs 0.153766 n 956"
+  },
+  {
+   "name": "invalid_scored_wrong qwen|cohort_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1277 to 0.1812 vs 0.1273 to 0.1809"
+  },
+  {
+   "name": "invalid_scored_wrong qwen|cohort_run0: correct count exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_scored_missing qwen|cohort_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.159436 n 922 k 90 vs 0.159436 n 922"
+  },
+  {
+   "name": "invalid_scored_missing qwen|cohort_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1332 to 0.1875 vs 0.1318 to 0.1878"
+  },
+  {
+   "name": "invalid_scored_missing qwen|cohort_run0: correct count exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "frr qwen|cohort_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.232990 n 485 k 88 vs 0.232990 n 485"
+  },
+  {
+   "name": "frr qwen|cohort_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1812 to 0.2890 vs 0.1803 to 0.2880"
+  },
+  {
+   "name": "frr qwen|cohort_run0: count 113 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mrr qwen|cohort_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.403766 n 956 k 90 vs 0.403766 n 956"
+  },
+  {
+   "name": "mrr qwen|cohort_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.3618 to 0.4457 vs 0.3621 to 0.4470"
+  },
+  {
+   "name": "mrr qwen|cohort_run0: count 386 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "answer accuracy qwen|cohort_run1: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.595876 n 485 k 88 vs 0.595876 n 485"
+  },
+  {
+   "name": "answer accuracy qwen|cohort_run1: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.5294 to 0.6602 vs 0.5302 to 0.6595"
+  },
+  {
+   "name": "answer accuracy qwen|cohort_run1: correct count 289 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels qwen|cohort_run1: 38 of 956 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels qwen|cohort_run1: the distinct invalid strings equal the reported list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels qwen|cohort_run1: no invalid-label row is scored correct",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_scored_wrong qwen|cohort_run1: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.158996 n 956 k 90 vs 0.158996 n 956"
+  },
+  {
+   "name": "invalid_scored_wrong qwen|cohort_run1: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1339 to 0.1845 vs 0.1342 to 0.1848"
+  },
+  {
+   "name": "invalid_scored_wrong qwen|cohort_run1: correct count exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_scored_missing qwen|cohort_run1: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.165577 n 918 k 90 vs 0.165577 n 918"
+  },
+  {
+   "name": "invalid_scored_missing qwen|cohort_run1: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1391 to 0.1923 vs 0.1397 to 0.1929"
+  },
+  {
+   "name": "invalid_scored_missing qwen|cohort_run1: correct count exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "frr qwen|cohort_run1: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.241237 n 485 k 88 vs 0.241237 n 485"
+  },
+  {
+   "name": "frr qwen|cohort_run1: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1887 to 0.2952 vs 0.1908 to 0.2958"
+  },
+  {
+   "name": "frr qwen|cohort_run1: count 117 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mrr qwen|cohort_run1: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.405858 n 956 k 90 vs 0.405858 n 956"
+  },
+  {
+   "name": "mrr qwen|cohort_run1: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.3675 to 0.4449 vs 0.3671 to 0.4455"
+  },
+  {
+   "name": "mrr qwen|cohort_run1: count 388 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "answer accuracy qwen|full_1600_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.574627 n 536 k 98 vs 0.574627 n 536"
+  },
+  {
+   "name": "answer accuracy qwen|full_1600_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.5100 to 0.6396 vs 0.5099 to 0.6381"
+  },
+  {
+   "name": "answer accuracy qwen|full_1600_run0: correct count 308 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels qwen|full_1600_run0: 35 of 1064 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels qwen|full_1600_run0: the distinct invalid strings equal the reported list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels qwen|full_1600_run0: no invalid-label row is scored correct",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_scored_wrong qwen|full_1600_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.154135 n 1064 k 100 vs 0.154135 n 1064"
+  },
+  {
+   "name": "invalid_scored_wrong qwen|full_1600_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1304 to 0.1803 vs 0.1299 to 0.1800"
+  },
+  {
+   "name": "invalid_scored_wrong qwen|full_1600_run0: correct count exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_scored_missing qwen|full_1600_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.159378 n 1029 k 100 vs 0.159378 n 1029"
+  },
+  {
+   "name": "invalid_scored_missing qwen|full_1600_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1344 to 0.1856 vs 0.1345 to 0.1860"
+  },
+  {
+   "name": "invalid_scored_missing qwen|full_1600_run0: correct count exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "frr qwen|full_1600_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.235075 n 536 k 98 vs 0.235075 n 536"
+  },
+  {
+   "name": "frr qwen|full_1600_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1865 to 0.2871 vs 0.1866 to 0.2857"
+  },
+  {
+   "name": "frr qwen|full_1600_run0: count 126 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mrr qwen|full_1600_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.407895 n 1064 k 100 vs 0.407895 n 1064"
+  },
+  {
+   "name": "mrr qwen|full_1600_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.3688 to 0.4481 vs 0.3680 to 0.4482"
+  },
+  {
+   "name": "mrr qwen|full_1600_run0: count 434 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "answer accuracy gemma2|cohort_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.496907 n 485 k 88 vs 0.496907 n 485"
+  },
+  {
+   "name": "answer accuracy gemma2|cohort_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.4238 to 0.5692 vs 0.4242 to 0.5693"
+  },
+  {
+   "name": "answer accuracy gemma2|cohort_run0: correct count 241 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels gemma2|cohort_run0: 35 of 956 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels gemma2|cohort_run0: the distinct invalid strings equal the reported list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels gemma2|cohort_run0: no invalid-label row is scored correct",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_scored_wrong gemma2|cohort_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.149582 n 956 k 90 vs 0.149582 n 956"
+  },
+  {
+   "name": "invalid_scored_wrong gemma2|cohort_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1236 to 0.1767 vs 0.1235 to 0.1763"
+  },
+  {
+   "name": "invalid_scored_wrong gemma2|cohort_run0: correct count exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_scored_missing gemma2|cohort_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.155266 n 921 k 90 vs 0.155266 n 921"
+  },
+  {
+   "name": "invalid_scored_missing gemma2|cohort_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1290 to 0.1831 vs 0.1282 to 0.1834"
+  },
+  {
+   "name": "invalid_scored_missing gemma2|cohort_run0: correct count exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "frr gemma2|cohort_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.222680 n 485 k 88 vs 0.222680 n 485"
+  },
+  {
+   "name": "frr gemma2|cohort_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1717 to 0.2765 vs 0.1732 to 0.2753"
+  },
+  {
+   "name": "frr gemma2|cohort_run0: count 108 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mrr gemma2|cohort_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.411088 n 956 k 90 vs 0.411088 n 956"
+  },
+  {
+   "name": "mrr gemma2|cohort_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.3683 to 0.4533 vs 0.3677 to 0.4548"
+  },
+  {
+   "name": "mrr gemma2|cohort_run0: count 393 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "answer accuracy gemma2|cohort_run1: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.521649 n 485 k 88 vs 0.521649 n 485"
+  },
+  {
+   "name": "answer accuracy gemma2|cohort_run1: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.4547 to 0.5876 vs 0.4560 to 0.5878"
+  },
+  {
+   "name": "answer accuracy gemma2|cohort_run1: correct count 253 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels gemma2|cohort_run1: 36 of 956 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels gemma2|cohort_run1: the distinct invalid strings equal the reported list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels gemma2|cohort_run1: no invalid-label row is scored correct",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_scored_wrong gemma2|cohort_run1: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.161088 n 956 k 90 vs 0.161088 n 956"
+  },
+  {
+   "name": "invalid_scored_wrong gemma2|cohort_run1: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1350 to 0.1888 vs 0.1340 to 0.1892"
+  },
+  {
+   "name": "invalid_scored_wrong gemma2|cohort_run1: correct count exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_scored_missing gemma2|cohort_run1: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.167391 n 920 k 90 vs 0.167391 n 920"
+  },
+  {
+   "name": "invalid_scored_missing gemma2|cohort_run1: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1402 to 0.1948 vs 0.1394 to 0.1964"
+  },
+  {
+   "name": "invalid_scored_missing gemma2|cohort_run1: correct count exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "frr gemma2|cohort_run1: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.232990 n 485 k 88 vs 0.232990 n 485"
+  },
+  {
+   "name": "frr gemma2|cohort_run1: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1790 to 0.2871 vs 0.1813 to 0.2883"
+  },
+  {
+   "name": "frr gemma2|cohort_run1: count 113 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mrr gemma2|cohort_run1: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.416318 n 956 k 90 vs 0.416318 n 956"
+  },
+  {
+   "name": "mrr gemma2|cohort_run1: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.3749 to 0.4566 vs 0.3745 to 0.4583"
+  },
+  {
+   "name": "mrr gemma2|cohort_run1: count 398 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "answer accuracy gemma2|full_1600_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.494403 n 536 k 98 vs 0.494403 n 536"
+  },
+  {
+   "name": "answer accuracy gemma2|full_1600_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.4261 to 0.5622 vs 0.4250 to 0.5629"
+  },
+  {
+   "name": "answer accuracy gemma2|full_1600_run0: correct count 265 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels gemma2|full_1600_run0: 36 of 1064 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels gemma2|full_1600_run0: the distinct invalid strings equal the reported list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid labels gemma2|full_1600_run0: no invalid-label row is scored correct",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_scored_wrong gemma2|full_1600_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.152256 n 1064 k 100 vs 0.152256 n 1064"
+  },
+  {
+   "name": "invalid_scored_wrong gemma2|full_1600_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1288 to 0.1776 vs 0.1285 to 0.1779"
+  },
+  {
+   "name": "invalid_scored_wrong gemma2|full_1600_run0: correct count exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invalid_scored_missing gemma2|full_1600_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.157588 n 1028 k 100 vs 0.157588 n 1028"
+  },
+  {
+   "name": "invalid_scored_missing gemma2|full_1600_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1330 to 0.1836 vs 0.1328 to 0.1840"
+  },
+  {
+   "name": "invalid_scored_missing gemma2|full_1600_run0: correct count exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "frr gemma2|full_1600_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.227612 n 536 k 98 vs 0.227612 n 536"
+  },
+  {
+   "name": "frr gemma2|full_1600_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.1818 to 0.2780 vs 0.1820 to 0.2766"
+  },
+  {
+   "name": "frr gemma2|full_1600_run0: count 122 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mrr gemma2|full_1600_run0: mean, n and clusters exact",
+   "ok": true,
+   "detail": "0.412594 n 1064 k 100 vs 0.412594 n 1064"
+  },
+  {
+   "name": "mrr gemma2|full_1600_run0: interval within 0.015 and SE within 10% (other stream)",
+   "ok": true,
+   "detail": "0.3728 to 0.4526 vs 0.3719 to 0.4541"
+  },
+  {
+   "name": "mrr gemma2|full_1600_run0: count 439 exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pooled contrast point gaps equal the sealed analysis exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reported critical value equals the sealed one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "own-stream SEs within 10% of the sealed SEs",
+   "ok": true,
+   "detail": "max rel diff 0.0182"
+  },
+  {
+   "name": "own-stream critical value within 0.15 of the sealed one",
+   "ok": true,
+   "detail": "2.5682 vs 2.5693"
+  },
+  {
+   "name": "joint probability all_gaps_0 within 0.03 of the reported value",
+   "ok": true,
+   "detail": "0.5523 vs 0.5474"
+  },
+  {
+   "name": "joint probability claude_5_points_above_the_rest within 0.03 of the reported value",
+   "ok": true,
+   "detail": "0.0842 vs 0.0897"
+  },
+  {
+   "name": "joint probability deepseek_5_points_above_the_rest within 0.03 of the reported value",
+   "ok": true,
+   "detail": "0.0821 vs 0.0774"
+  },
+  {
+   "name": "joint probability gpt_5_points_above_the_rest within 0.03 of the reported value",
+   "ok": true,
+   "detail": "0.0807 vs 0.0763"
+  },
+  {
+   "name": "joint probability nova_5_points_above_the_rest within 0.03 of the reported value",
+   "ok": true,
+   "detail": "0.0816 vs 0.0828"
+  },
+  {
+   "name": "per-pair probability claude-deepseek within 0.03",
+   "ok": true,
+   "detail": "0.8914 vs 0.8888"
+  },
+  {
+   "name": "per-pair probability claude-gpt within 0.03",
+   "ok": true,
+   "detail": "0.8601 vs 0.8654"
+  },
+  {
+   "name": "per-pair probability claude-nova within 0.03",
+   "ok": true,
+   "detail": "0.8463 vs 0.8377"
+  },
+  {
+   "name": "per-pair probability deepseek-gpt within 0.03",
+   "ok": true,
+   "detail": "0.8563 vs 0.8562"
+  },
+  {
+   "name": "per-pair probability deepseek-nova within 0.03",
+   "ok": true,
+   "detail": "0.8148 vs 0.8038"
+  },
+  {
+   "name": "per-pair probability gpt-nova within 0.03",
+   "ok": true,
+   "detail": "0.9038 vs 0.9012"
+  },
+  {
+   "name": "joint probability at 0 is at most the smallest per-pair probability (a joint event is a subset)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "recomputed": {
+  "cell_counts": {
+   "full_release": {
+    "rows": 1600,
+    "sources": 100,
+    "strata": 18,
+    "cells": 1125,
+    "cells_with_one_row": 733,
+    "cells_with_2_or_more_generators": 392,
+    "rows_in_cells_with_2_or_more_generators": 867
+   },
+   "full_unanswerable": {
+    "rows": 1064,
+    "sources": 100,
+    "strata": 12,
+    "cells": 749,
+    "cells_with_one_row": 483,
+    "cells_with_2_or_more_generators": 266,
+    "rows_in_cells_with_2_or_more_generators": 581
+   },
+   "cohort": {
+    "rows": 1441,
+    "sources": 90,
+    "strata": 18,
+    "cells": 1017,
+    "cells_with_one_row": 668,
+    "cells_with_2_or_more_generators": 349,
+    "rows_in_cells_with_2_or_more_generators": 773
+   },
+   "cohort_unanswerable": {
+    "rows": 956,
+    "sources": 90,
+    "strata": 12,
+    "cells": 676,
+    "cells_with_one_row": 439,
+    "cells_with_2_or_more_generators": 237,
+    "rows_in_cells_with_2_or_more_generators": 517
+   },
+   "cohort_answerable": {
+    "rows": 485,
+    "sources": 88,
+    "strata": 6,
+    "cells": 341,
+    "cells_with_one_row": 229,
+    "cells_with_2_or_more_generators": 112,
+    "rows_in_cells_with_2_or_more_generators": 256
+   }
+  },
+  "second_judge_answer_accuracy": {
+   "qwen|cohort_run0": {
+    "mean": 0.5814432989690722,
+    "lo": 0.5126702568657932,
+    "hi": 0.6497089326642654,
+    "se": 0.034602950126988496,
+    "n": 485,
+    "clusters": 88,
+    "correct": 282
+   },
+   "qwen|cohort_run1": {
+    "mean": 0.5958762886597938,
+    "lo": 0.5294117647058824,
+    "hi": 0.6601742075129172,
+    "se": 0.033521176456665774,
+    "n": 485,
+    "clusters": 88,
+    "correct": 289
+   },
+   "qwen|full_1600_run0": {
+    "mean": 0.5746268656716418,
+    "lo": 0.5099818511796733,
+    "hi": 0.6396247225305216,
+    "se": 0.03283343983363152,
+    "n": 536,
+    "clusters": 98,
+    "correct": 308
+   },
+   "gemma2|cohort_run0": {
+    "mean": 0.49690721649484537,
+    "lo": 0.4237969623797906,
+    "hi": 0.5692026289682539,
+    "se": 0.037110103485437446,
+    "n": 485,
+    "clusters": 88,
+    "correct": 241
+   },
+   "gemma2|cohort_run1": {
+    "mean": 0.5216494845360825,
+    "lo": 0.45472379732943113,
+    "hi": 0.5875500931191593,
+    "se": 0.033777194090260955,
+    "n": 485,
+    "clusters": 88,
+    "correct": 253
+   },
+   "gemma2|full_1600_run0": {
+    "mean": 0.4944029850746269,
+    "lo": 0.42610364683301344,
+    "hi": 0.562152133580705,
+    "se": 0.03487300888343204,
+    "n": 536,
+    "clusters": 98,
+    "correct": 265
+   }
+  },
+  "invalid_label_sensitivity": {
+   "qwen|cohort_run0": {
+    "invalid_label_rows": 34,
+    "n": 956
+   },
+   "qwen|cohort_run1": {
+    "invalid_label_rows": 38,
+    "n": 956
+   },
+   "qwen|full_1600_run0": {
+    "invalid_label_rows": 35,
+    "n": 1064
+   },
+   "gemma2|cohort_run0": {
+    "invalid_label_rows": 35,
+    "n": 956
+   },
+   "gemma2|cohort_run1": {
+    "invalid_label_rows": 36,
+    "n": 956
+   },
+   "gemma2|full_1600_run0": {
+    "invalid_label_rows": 36,
+    "n": 1064
+   }
+  },
+  "frr_mrr": {
+   "qwen|cohort_run0": {
+    "frr_count": 113,
+    "mrr_count": 386
+   },
+   "qwen|cohort_run1": {
+    "frr_count": 117,
+    "mrr_count": 388
+   },
+   "qwen|full_1600_run0": {
+    "frr_count": 126,
+    "mrr_count": 434
+   },
+   "gemma2|cohort_run0": {
+    "frr_count": 108,
+    "mrr_count": 393
+   },
+   "gemma2|cohort_run1": {
+    "frr_count": 113,
+    "mrr_count": 398
+   },
+   "gemma2|full_1600_run0": {
+    "frr_count": 122,
+    "mrr_count": 439
+   }
+  },
+  "joint_margin": {
+   "joint_probability": {
+    "all_gaps_0": 0.5523,
+    "claude_5_points_above_the_rest": 0.0842,
+    "deepseek_5_points_above_the_rest": 0.0821,
+    "gpt_5_points_above_the_rest": 0.0807,
+    "nova_5_points_above_the_rest": 0.0816
+   },
+   "per_pair": {
+    "claude-deepseek": 0.8914,
+    "claude-gpt": 0.8601,
+    "claude-nova": 0.8463,
+    "deepseek-gpt": 0.8563,
+    "deepseek-nova": 0.8148,
+    "gpt-nova": 0.9038
+   },
+   "own_crit": 2.568158516426185,
+   "own_se": {
+    "claude-deepseek": 0.023795344809559874,
+    "claude-gpt": 0.024754357702296927,
+    "claude-nova": 0.02475798137514993,
+    "deepseek-gpt": 0.024855638022765806,
+    "deepseek-nova": 0.02554883997568851,
+    "gpt-nova": 0.02350514506547558
+   }
+  }
+ },
+ "corruption_tests": [
+  {
+   "corruption": "reorder first-judge rows (cohort run 0)",
+   "rejected": true,
+   "failed_checks": [
+    "c0: reply and first-judge ids equal the split ids in order"
+   ]
+  },
+  {
+   "corruption": "score change in a second-judge row (5 to 2)",
+   "rejected": true,
+   "failed_checks": [
+    "c0: every second-judge row re-scored from its judge text agrees",
+    "answer accuracy gemma2|cohort_run0: mean, n and clusters exact",
+    "answer accuracy gemma2|cohort_run0: correct count 240 exact",
+    "answer accuracy gemma2|full_1600_run0: mean, n and clusters exact",
+    "answer accuracy gemma2|full_1600_run0: correct count 264 exact"
+   ]
+  },
+  {
+   "corruption": "membership change: drop one second-judge row (run 1)",
+   "rejected": true,
+   "failed_checks": [
+    "c1: second-judge ids equal the first-judge-decided ids in order"
+   ]
+  },
+  {
+   "corruption": "label flip in a second-judge row (answer_attempt to a refusal code)",
+   "rejected": true,
+   "failed_checks": [
+    "mrr gemma2|cohort_run0: mean, n and clusters exact",
+    "mrr gemma2|cohort_run0: count 392 exact",
+    "mrr gemma2|full_1600_run0: mean, n and clusters exact",
+    "mrr gemma2|full_1600_run0: count 438 exact"
+   ]
+  },
+  {
+   "corruption": "generator label swap on one cohort row",
+   "rejected": true,
+   "failed_checks": [
+    "pooled contrast point gaps equal the sealed analysis exactly"
+   ]
+  },
+  {
+   "corruption": "dropped source in the dataset",
+   "rejected": true,
+   "failed_checks": [
+    "dataset 1,600 unique ids",
+    "split: 159 development and 1,441 cohort rows; cohort file equals the rule",
+    "cell counts full_release equal the reported block",
+    "cell counts full_unanswerable equal the reported block",
+    "cell counts cohort equal the reported block",
+    "cell counts cohort_unanswerable equal the reported block"
+   ]
+  },
+  {
+   "corruption": "reported cohort single-row cell count set to 733",
+   "rejected": true,
+   "failed_checks": [
+    "cell counts cohort_unanswerable equal the reported block"
+   ]
+  },
+  {
+   "corruption": "reported FRR count plus 1",
+   "rejected": true,
+   "failed_checks": [
+    "frr qwen|full_1600_run0: count 126 exact"
+   ]
+  },
+  {
+   "corruption": "reported joint probability at 0 set to 0.80",
+   "rejected": true,
+   "failed_checks": [
+    "joint probability all_gaps_0 within 0.03 of the reported value"
+   ]
+  },
+  {
+   "corruption": "second-judge label replaced by an invalid code",
+   "rejected": true,
+   "failed_checks": [
+    "c0: every second-judge row re-scored from its judge text agrees",
+    "invalid labels gemma2|cohort_run0: 36 of 956 exact",
+    "invalid labels gemma2|cohort_run0: the distinct invalid strings equal the reported list",
+    "invalid_scored_wrong gemma2|cohort_run0: mean, n and clusters exact",
+    "invalid_scored_wrong gemma2|cohort_run0: correct count exact",
+    "invalid_scored_missing gemma2|cohort_run0: mean, n and clusters exact"
+   ]
+  }
+ ],
+ "not_covered": "the AMENDMENT-3 Llama analysis (no Llama reply existed when this ran); the judges' verdicts against human labels",
+ "passed": true
+}

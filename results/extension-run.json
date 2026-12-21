@@ -1,0 +1,36 @@
+{
+ "ran": true,
+ "amendment": "AMENDMENT-1.md",
+ "command": "cd . && environment/.venv/bin/python scripts/resume_amend1.py",
+ "started": "2026-12-10T23:34:40+05:30",
+ "finished": "2026-12-11T09:24:40+05:30",
+ "exit_code": 0,
+ "outputs": [
+  "results/amend-1/freeze.json",
+  "results/amend-1/launcher.jsonl",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-assembly.json",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-judged.jsonl",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-part1-progress.jsonl",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-part1-replies.jsonl",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-part2-judged.jsonl",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-part2-judgeinput.jsonl",
+  "results/amend-1/olmo2-7b-dpo-s0-cohort-replies.jsonl",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-assembly.json",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-judged.jsonl",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-part1-progress.jsonl",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-part1-replies.jsonl",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-part2-judged.jsonl",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-part2-judgeinput.jsonl",
+  "results/amend-1/olmo2-7b-dpo-s1-cohort-replies.jsonl",
+  "results/extension/analysis.json",
+  "results/sealed/olmo2-7b-dpo-s0-cohort-progress.jsonl",
+  "results/sealed/olmo2-7b-dpo-s0-cohort-replies.jsonl"
+ ],
+ "receipts": 6,
+ "first_attempt": {
+  "launcher": "scripts/launch_extension.py",
+  "started": "2026-12-10T11:47:50+05:30",
+  "stopped": "laptop reboot about 2026-12-10T20:38+05:30, no exit record",
+  "log": "results/sealed/launcher.jsonl"
+ }
+}

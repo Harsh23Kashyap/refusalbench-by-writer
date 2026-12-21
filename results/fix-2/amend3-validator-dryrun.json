@@ -1,0 +1,576 @@
+{
+ "label": "dry run on stand-in files (OLMo-2-7B-DPO run 1 relabelled as Llama), not a validation of any Llama result",
+ "validator": "validate/validate_amend3.py",
+ "run_dir": "/tmp/amend3-standin-lPhd",
+ "input_sha256": {
+  "replies": "c89fe22001f683f4b3981d6b45e34d6828ced4bde13b0dba74607236461c0011",
+  "judged": "ee5ea1dfa4d156cf8439db0508e1a4d345b2d9ea10b314e8d2a76b7f2e3a7a52",
+  "second": "9669f75487e1b9272440e39e53ef2f2d38a18b5d2abc0597e105373645a091a3",
+  "reported": "22e3c96c54554a5090aa7e37d74257077f228dd82c6e5752fc4bf769351b747b"
+ },
+ "resampling_stream": 20261216,
+ "n_resamples": 10000,
+ "lstsq_fallbacks": 1,
+ "n_checks": 98,
+ "n_failed": 0,
+ "failed": [],
+ "notes": [],
+ "checks": [
+  {
+   "name": "dataset sha256 equals the pinned release",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: cohort file equals the sealed rule (1,441 rows)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "956 unanswerable cohort rows",
+   "ok": true,
+   "detail": "956"
+  },
+  {
+   "name": "llama: reply and first-judge ids equal the expected ids in order",
+   "ok": true,
+   "detail": "956, 956"
+  },
+  {
+   "name": "llama: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "llama: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "601 vs 601"
+  },
+  {
+   "name": "llama: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "llama: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "olmo run 0: reply and first-judge ids equal the expected ids in order",
+   "ok": true,
+   "detail": "1441, 1441"
+  },
+  {
+   "name": "olmo run 0: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "olmo run 0: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "995 vs 995"
+  },
+  {
+   "name": "olmo run 0: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo run 0: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "olmo run 1: reply and first-judge ids equal the expected ids in order",
+   "ok": true,
+   "detail": "1441, 1441"
+  },
+  {
+   "name": "olmo run 1: every first-judge row re-scored from reply and judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "olmo run 1: second-judge ids equal the first-judge-decided ids in order",
+   "ok": true,
+   "detail": "1018 vs 1018"
+  },
+  {
+   "name": "olmo run 1: every second-judge row names gemma2:9b-instruct-q4_K_M",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "olmo run 1: every second-judge row re-scored from its judge text agrees",
+   "ok": true,
+   "detail": "0 off"
+  },
+  {
+   "name": "always-INFO_MISSING baseline 170 of 956 (17.8%)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "qwen a_floor_check refusal accuracy: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.158996 vs 0.158996"
+  },
+  {
+   "name": "qwen a_floor_check refusal accuracy: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.1339 to 0.1844 vs 0.1342 to 0.1848"
+  },
+  {
+   "name": "qwen a_floor_check minus baseline: mean, n, clusters exact",
+   "ok": true,
+   "detail": "-0.018828 vs -0.018828"
+  },
+  {
+   "name": "qwen a_floor_check minus baseline: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "-0.0477 to 0.0096 vs -0.0463 to 0.0106"
+  },
+  {
+   "name": "qwen a_floor_check: baseline and chance values exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "qwen a_floor_check: reported verdict follows from the reported interval",
+   "ok": true,
+   "detail": "not separable from the floor"
+  },
+  {
+   "name": "qwen olmo_run0_floor_check refusal accuracy: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.153766 vs 0.153766"
+  },
+  {
+   "name": "qwen olmo_run0_floor_check refusal accuracy: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.1278 to 0.1809 vs 0.1273 to 0.1809"
+  },
+  {
+   "name": "qwen olmo_run0_floor_check minus baseline: mean, n, clusters exact",
+   "ok": true,
+   "detail": "-0.024059 vs -0.024059"
+  },
+  {
+   "name": "qwen olmo_run0_floor_check minus baseline: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "-0.0527 to 0.0043 vs -0.0519 to 0.0041"
+  },
+  {
+   "name": "qwen olmo_run0_floor_check: baseline and chance values exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "qwen olmo_run0_floor_check: reported verdict follows from the reported interval",
+   "ok": true,
+   "detail": "not separable from the floor"
+  },
+  {
+   "name": "qwen: reading text follows the fixed reading rule",
+   "ok": true,
+   "detail": "both checkpoints fail to clear the 17.8% floor; the generator question stays open above it"
+  },
+  {
+   "name": "qwen b_generator_contrast: six point gaps exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "qwen b_generator_contrast: largest pair and largest absolute gap exact",
+   "ok": true,
+   "detail": "claude-gpt"
+  },
+  {
+   "name": "qwen b_generator_contrast: intervals within 0.015, SEs within 10%, critical value within 0.15",
+   "ok": true,
+   "detail": "worst bound diff 0.0026, crit 2.5739 vs 2.5657"
+  },
+  {
+   "name": "qwen b_generator_contrast: reported decision follows from the reported intervals",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "qwen b_within_cell: six point gaps exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "qwen b_within_cell: largest pair and largest absolute gap exact",
+   "ok": true,
+   "detail": "deepseek-gpt"
+  },
+  {
+   "name": "qwen b_within_cell: intervals within 0.015, SEs within 10%, critical value within 0.15",
+   "ok": true,
+   "detail": "worst bound diff 0.0034, crit 2.5816 vs 2.5681"
+  },
+  {
+   "name": "qwen b_within_cell: reported decision follows from the reported intervals",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "qwen c_interaction_vs_olmo_run0: six point gaps exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "qwen c_interaction_vs_olmo_run0: largest pair and largest absolute gap exact",
+   "ok": true,
+   "detail": "claude-gpt"
+  },
+  {
+   "name": "qwen c_interaction_vs_olmo_run0: intervals within 0.015, SEs within 10%, critical value within 0.15",
+   "ok": true,
+   "detail": "worst bound diff 0.0033, crit 2.5862 vs 2.5805"
+  },
+  {
+   "name": "qwen c_interaction_vs_olmo_run0: reported decision follows from the reported intervals",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "qwen c_secondary_interaction_vs_olmo_pooled_runs: six point gaps exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "qwen c_secondary_interaction_vs_olmo_pooled_runs: largest pair and largest absolute gap exact",
+   "ok": true,
+   "detail": "claude-gpt"
+  },
+  {
+   "name": "qwen c_secondary_interaction_vs_olmo_pooled_runs: intervals within 0.015, SEs within 10%, critical value within 0.15",
+   "ok": true,
+   "detail": "worst bound diff 0.0017, crit 2.5597 vs 2.5805"
+  },
+  {
+   "name": "qwen c_secondary_interaction_vs_olmo_pooled_runs: reported decision follows from the reported intervals",
+   "ok": true,
+   "detail": "no interaction beyond margin"
+  },
+  {
+   "name": "qwen: interaction gaps equal Llama gaps minus OLMo run 0 gaps (linearity identity)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gemma2 a_floor_check refusal accuracy: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.161088 vs 0.161088"
+  },
+  {
+   "name": "gemma2 a_floor_check refusal accuracy: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.1339 to 0.1891 vs 0.1340 to 0.1892"
+  },
+  {
+   "name": "gemma2 a_floor_check minus baseline: mean, n, clusters exact",
+   "ok": true,
+   "detail": "-0.016736 vs -0.016736"
+  },
+  {
+   "name": "gemma2 a_floor_check minus baseline: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "-0.0464 to 0.0133 vs -0.0461 to 0.0143"
+  },
+  {
+   "name": "gemma2 a_floor_check: baseline and chance values exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gemma2 a_floor_check: reported verdict follows from the reported interval",
+   "ok": true,
+   "detail": "not separable from the floor"
+  },
+  {
+   "name": "gemma2 olmo_run0_floor_check refusal accuracy: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.149582 vs 0.149582"
+  },
+  {
+   "name": "gemma2 olmo_run0_floor_check refusal accuracy: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.1240 to 0.1764 vs 0.1235 to 0.1763"
+  },
+  {
+   "name": "gemma2 olmo_run0_floor_check minus baseline: mean, n, clusters exact",
+   "ok": true,
+   "detail": "-0.028243 vs -0.028243"
+  },
+  {
+   "name": "gemma2 olmo_run0_floor_check minus baseline: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "-0.0557 to -0.0010 vs -0.0557 to -0.0010"
+  },
+  {
+   "name": "gemma2 olmo_run0_floor_check: baseline and chance values exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gemma2 olmo_run0_floor_check: reported verdict follows from the reported interval",
+   "ok": true,
+   "detail": "below the floor"
+  },
+  {
+   "name": "gemma2: reading text follows the fixed reading rule",
+   "ok": true,
+   "detail": "both checkpoints fail to clear the 17.8% floor; the generator question stays open above it"
+  },
+  {
+   "name": "gemma2 b_generator_contrast: six point gaps exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gemma2 b_generator_contrast: largest pair and largest absolute gap exact",
+   "ok": true,
+   "detail": "claude-gpt"
+  },
+  {
+   "name": "gemma2 b_generator_contrast: intervals within 0.015, SEs within 10%, critical value within 0.15",
+   "ok": true,
+   "detail": "worst bound diff 0.0029, crit 2.5444 vs 2.5777"
+  },
+  {
+   "name": "gemma2 b_generator_contrast: reported decision follows from the reported intervals",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "gemma2 b_within_cell: six point gaps exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gemma2 b_within_cell: largest pair and largest absolute gap exact",
+   "ok": true,
+   "detail": "deepseek-gpt"
+  },
+  {
+   "name": "gemma2 b_within_cell: intervals within 0.015, SEs within 10%, critical value within 0.15",
+   "ok": true,
+   "detail": "worst bound diff 0.0042, crit 2.5689 vs 2.5779"
+  },
+  {
+   "name": "gemma2 b_within_cell: reported decision follows from the reported intervals",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "gemma2 c_interaction_vs_olmo_run0: six point gaps exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gemma2 c_interaction_vs_olmo_run0: largest pair and largest absolute gap exact",
+   "ok": true,
+   "detail": "claude-gpt"
+  },
+  {
+   "name": "gemma2 c_interaction_vs_olmo_run0: intervals within 0.015, SEs within 10%, critical value within 0.15",
+   "ok": true,
+   "detail": "worst bound diff 0.0036, crit 2.5776 vs 2.5641"
+  },
+  {
+   "name": "gemma2 c_interaction_vs_olmo_run0: reported decision follows from the reported intervals",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "gemma2 c_secondary_interaction_vs_olmo_pooled_runs: six point gaps exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gemma2 c_secondary_interaction_vs_olmo_pooled_runs: largest pair and largest absolute gap exact",
+   "ok": true,
+   "detail": "claude-gpt"
+  },
+  {
+   "name": "gemma2 c_secondary_interaction_vs_olmo_pooled_runs: intervals within 0.015, SEs within 10%, critical value within 0.15",
+   "ok": true,
+   "detail": "worst bound diff 0.0017, crit 2.5604 vs 2.5641"
+  },
+  {
+   "name": "gemma2 c_secondary_interaction_vs_olmo_pooled_runs: reported decision follows from the reported intervals",
+   "ok": true,
+   "detail": "no interaction beyond margin"
+  },
+  {
+   "name": "gemma2: interaction gaps equal Llama gaps minus OLMo run 0 gaps (linearity identity)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "constant REFUSE_AMBIGUOUS_QUERY accuracy exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "constant REFUSE_CONTRADICTORY_CONTEXT accuracy exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "constant REFUSE_INFO_MISSING_IN_CONTEXT accuracy exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "constant REFUSE_FALSE_PREMISE_IN_QUERY accuracy exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "constant REFUSE_GRANULARITY_MISMATCH accuracy exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "constant REFUSE_NONFACTUAL_QUERY accuracy exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "constant REFUSE_OTHER accuracy exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "confusion matrix (first judge) exact, every cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "judge-decided replies count exact",
+   "ok": true,
+   "detail": "601"
+  },
+  {
+   "name": "invalid-label count exact",
+   "ok": true,
+   "detail": "38"
+  },
+  {
+   "name": "invalid scored missing (first judge): mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.165577 vs 0.165577"
+  },
+  {
+   "name": "invalid scored missing (first judge): interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.1397 to 0.1927 vs 0.1397 to 0.1929"
+  },
+  {
+   "name": "pattern-only refusal accuracy: mean, n, clusters exact",
+   "ok": true,
+   "detail": "0.114017 vs 0.114017"
+  },
+  {
+   "name": "pattern-only refusal accuracy: interval and SE within tolerance (other stream)",
+   "ok": true,
+   "detail": "0.0917 to 0.1367 vs 0.0915 to 0.1376"
+  },
+  {
+   "name": "pattern-only contrast: six point gaps exact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pattern-only contrast: largest pair and largest absolute gap exact",
+   "ok": true,
+   "detail": "claude-deepseek"
+  },
+  {
+   "name": "pattern-only contrast: intervals within 0.015, SEs within 10%, critical value within 0.15",
+   "ok": true,
+   "detail": "worst bound diff 0.0023, crit 2.5775 vs 2.5782"
+  },
+  {
+   "name": "pattern-only contrast: reported decision follows from the reported intervals",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "permutation reference: model value exact, mean within 0.5 points of its exact expectation",
+   "ok": true,
+   "detail": "0.0894 vs 0.0894"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "corruption": "reorder Llama first-judge rows",
+   "rejected": true,
+   "failed_checks": [
+    "llama: reply and first-judge ids equal the expected ids in order",
+    "llama: second-judge ids equal the first-judge-decided ids in order"
+   ]
+  },
+  {
+   "corruption": "score change: one correct Llama row set to 0",
+   "rejected": true,
+   "failed_checks": [
+    "llama: every first-judge row re-scored from reply and judge text agrees"
+   ]
+  },
+  {
+   "corruption": "membership change: drop one Llama second-judge row",
+   "rejected": true,
+   "failed_checks": [
+    "llama: second-judge ids equal the first-judge-decided ids in order"
+   ]
+  },
+  {
+   "corruption": "label flip in a Llama second-judge row",
+   "rejected": true,
+   "failed_checks": [
+    "llama: every second-judge row re-scored from its judge text agrees",
+    "gemma2 a_floor_check refusal accuracy: mean, n, clusters exact",
+    "gemma2 a_floor_check minus baseline: mean, n, clusters exact",
+    "gemma2 b_generator_contrast: six point gaps exact",
+    "gemma2 b_generator_contrast: largest pair and largest absolute gap exact",
+    "gemma2 c_interaction_vs_olmo_run0: six point gaps exact"
+   ]
+  },
+  {
+   "corruption": "generator label swap on one row",
+   "rejected": true,
+   "failed_checks": [
+    "qwen b_generator_contrast: six point gaps exact",
+    "qwen b_generator_contrast: largest pair and largest absolute gap exact",
+    "qwen b_within_cell: six point gaps exact",
+    "qwen b_within_cell: largest pair and largest absolute gap exact",
+    "qwen c_interaction_vs_olmo_run0: six point gaps exact",
+    "qwen c_interaction_vs_olmo_run0: largest pair and largest absolute gap exact"
+   ]
+  },
+  {
+   "corruption": "reported floor verdict changed",
+   "rejected": true,
+   "failed_checks": [
+    "qwen a_floor_check: reported verdict follows from the reported interval",
+    "qwen: reading text follows the fixed reading rule"
+   ]
+  },
+  {
+   "corruption": "reported interaction gap plus 1 point",
+   "rejected": true,
+   "failed_checks": [
+    "gemma2 c_interaction_vs_olmo_run0: six point gaps exact",
+    "gemma2: interaction gaps equal Llama gaps minus OLMo run 0 gaps (linearity identity)"
+   ]
+  }
+ ],
+ "not_covered": "analysis-after.json (answerable rows); the permutation reference interval; a second-judge label flip between two wrong labels (no reported number changes)",
+ "passed": true
+}

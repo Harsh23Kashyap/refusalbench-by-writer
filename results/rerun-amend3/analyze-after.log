@@ -1,0 +1,3 @@
+{"n_resamples": 10000, "resampling_stream": 0, "qwen": ["answer_accuracy", "frr", "mrr", "refusal_accuracy"], "gemma2": ["answer_accuracy", "frr", "mrr", "refusal_accuracy"], "judge_agreement": ["correctness_kappa", "first_judge_correct", "label_agreement", "max_prompt_eval_count", "second_judge_correct", "units"]}
+
+--- stderr ---

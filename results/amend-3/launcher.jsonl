@@ -1,0 +1,24 @@
+{"t": "2026-12-12T23:15:04+05:30", "step": "seal", "changed": []}
+{"t": "2026-12-12T23:15:04+05:30", "step": "fetch-start", "attempt": 1}
+{"t": "2026-12-12T23:19:23+05:30", "step": "fetch-end", "attempt": 1, "rc": 0}
+{"t": "2026-12-12T23:19:23+05:30", "step": "generate-start", "job": "llama31-8b-s0-cohortU", "part": 1, "rows": 956, "have": 0}
+{"t": "2026-12-13T02:39:41+05:30", "step": "generate-end", "job": "llama31-8b-s0-cohortU", "part": 1, "rc": 0}
+{"t": "2026-12-13T02:39:41+05:30", "step": "assembled", "job": "llama31-8b-s0-cohortU", "rows_by_source_file": {"results/amend-3/llama31-8b-s0-cohortU-part1-replies.jsonl": 956}}
+{"t": "2026-12-13T02:39:41+05:30", "step": "judge-start", "job": "llama31-8b-s0-cohortU", "part": 2, "rows": 956}
+{"t": "2026-12-13T02:44:57+05:30", "step": "judge-end", "job": "llama31-8b-s0-cohortU", "part": 2, "rc": 1}
+{"t": "2026-12-13T02:54:57+05:30", "step": "judge-start", "job": "llama31-8b-s0-cohortU", "part": 3, "rows": 955}
+{"t": "2026-12-13T08:11:25+05:30", "step": "judge-end", "job": "llama31-8b-s0-cohortU", "part": 3, "rc": 0}
+{"t": "2026-12-13T08:11:25+05:30", "step": "judged", "job": "llama31-8b-s0-cohortU", "rows": 956}
+{"t": "2026-12-13T08:11:25+05:30", "step": "rejudge-start", "job": "llama31-8b-s0-cohortU", "attempt": 1}
+{"t": "2026-12-13T09:37:33+05:30", "step": "rejudge-end", "job": "llama31-8b-s0-cohortU", "attempt": 1, "rc": 0}
+{"t": "2026-12-13T09:40:42+05:30", "step": "analyze-primary-end", "rc": 0, "stdout": "{\"n_resamples\": 10000, \"resampling_stream\": 0, \"margin\": 0.1, \"n_unanswerable\": 956, \"model\": \"mlx-community/Meta-Llama-3.1-8B-Instruct-4bit@241a666dad6cb93c8ff213d39a7f34a36bf26db4\", \"run_seed\": 0, \"qwen\": [\"a_floor_check\", \"b_generator_contrast\", \"b_within_cell\", \"c_interaction_vs_olmo_run0\", \"c_secondary_interaction_vs_olmo_pooled_runs\", \"olmo_run0_floor_check\", \"reading\"], \"gemma2\": [\"a_floor_check\", \"b_generator_contrast\", \"b_within_cell\", \"c_interaction_vs_olmo_run0\", \"c_secondary_interaction_vs_olmo_pooled_runs\", \"olmo_run0_floor_check\", \"reading\"], \"permutation_reference_range\": [\"model\", \"perm_hi\", \"perm_lo\", \"perm_mean\", \"share_at_or_above_model\"], \"constant_code_accuracy\": [\"REFUSE_AMBIGUOUS_QUERY\", \"REFUSE_CONTRADICTORY_CONTEXT\", \"REFUSE_FALSE_PREMISE_IN_QUERY\", \"REFUSE_GRANULARITY_MISMATCH\", \"REFUSE_INFO_MISSING_IN_CONTEXT\", \"REFUSE_NONFACTUAL_QUERY\", \"REFUSE_OTHER\"], \"confusion_matrix_qwen\": [\"REFUSE_AMBIGUOUS_QUERY\", \"REFUSE_CONTRADICTORY_CONTEXT\", \"REFUSE_FALSE_PREMISE_IN_QUERY\", \"REFUSE_GRANULARITY_MISMATCH\", \"REFUSE_INFO_MISSING_IN_CONTEXT\", \"REFUSE_NONFACTUAL_QUERY\"], \"pattern_only\": [\"contrast\", \"refusal_accuracy\"], \"judge_decided_replies\": 363, \"invalid_label_rows_qwen\": 9, \"invalid_scored_missing_qwen\": [\"clusters\", \"hi\", \"lo\", \"mean\", \"n\", \"se\"]}\n", "stderr": ""}
+{"t": "2026-12-13T09:40:42+05:30", "step": "generate-start", "job": "llama31-8b-s0-cohortA", "part": 1, "rows": 485, "have": 0}
+{"t": "2026-12-13T10:19:55+05:30", "step": "generate-end", "job": "llama31-8b-s0-cohortA", "part": 1, "rc": 0}
+{"t": "2026-12-13T10:19:55+05:30", "step": "assembled", "job": "llama31-8b-s0-cohortA", "rows_by_source_file": {"results/amend-3/llama31-8b-s0-cohortA-part1-replies.jsonl": 485}}
+{"t": "2026-12-13T10:19:55+05:30", "step": "judge-start", "job": "llama31-8b-s0-cohortA", "part": 2, "rows": 485}
+{"t": "2026-12-13T10:33:49+05:30", "step": "judge-end", "job": "llama31-8b-s0-cohortA", "part": 2, "rc": 0}
+{"t": "2026-12-13T10:33:49+05:30", "step": "judged", "job": "llama31-8b-s0-cohortA", "rows": 485}
+{"t": "2026-12-13T10:33:49+05:30", "step": "rejudge-start", "job": "llama31-8b-s0-cohortA", "attempt": 1}
+{"t": "2026-12-13T10:55:23+05:30", "step": "rejudge-end", "job": "llama31-8b-s0-cohortA", "attempt": 1, "rc": 0}
+{"t": "2026-12-13T10:55:23+05:30", "step": "analyze-after-end", "rc": 0, "stdout": "{\"n_resamples\": 10000, \"resampling_stream\": 0, \"qwen\": [\"answer_accuracy\", \"frr\", \"mrr\", \"refusal_accuracy\"], \"gemma2\": [\"answer_accuracy\", \"frr\", \"mrr\", \"refusal_accuracy\"], \"judge_agreement\": [\"correctness_kappa\", \"first_judge_correct\", \"label_agreement\", \"max_prompt_eval_count\", \"second_judge_correct\", \"units\"]}\n", "stderr": ""}
+{"t": "2026-12-13T10:55:23+05:30", "step": "finished", "rc": 0, "failed": []}

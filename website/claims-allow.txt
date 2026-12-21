@@ -1,0 +1,17 @@
+# Numbers on the site that are names, labels or structure, not results (each token as the claims scan reads it).
+# Model and checkpoint names: OLMo-2-7B-DPO, GPT-4o, Claude-4-Sonnet, DeepSeek-R1, qwen2.5:7b-instruct, Llama-3.1-8B-Instruct
+2
+4
+7
+8
+2.5
+3.1
+# 4-bit weights; temperature 1.0; sampling runs 0 and 1; six writer pairs; the year in the paper's venue line
+1.0
+2026
+# the protocol seal date (10 Dec) and Figure 10 in the paper
+# the font licence version (SIL Open Font License 1.1) and the sealed bootstrap size (10,000 resamples, PROTOCOL.md)
+1.1
+10000
+# the paper section quoted in the release notes (Section 4.2, "across all scales")
+4.2

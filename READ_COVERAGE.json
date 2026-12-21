@@ -1,0 +1,65 @@
+{
+  "paper": {
+    "title": "RefusalBench: Generative Evaluation of Selective Refusal in Grounded Language Models",
+    "version": "EACL 2026 camera-ready, doi 10.18653/v1/2026.eacl-long.321 (arXiv 2510.10390v1 checked against it for key numbers)",
+    "url": "https://aclanthology.org/2026.eacl-long.321.pdf",
+    "pdf_sha256": "d4e14d1457855fb313c5a87693a6b13b5febc77cd134cdaa559784ed6af20ad2"
+  },
+  "pages_total": 46,
+  "pages_read": 46,
+  "figures_total": 32,
+  "tables_total": 4,
+  "figures_inspected": [
+    "Figure 1 (p2, image)", "Figure 2 (p5, image)", "Figure 3 (p5, image)", "Figure 4 (p6, image)",
+    "Figure 5 (p7, image)", "Figure 6 (p7, image)", "Figure 7 (p7, image)", "Figure 8 (p7, image)",
+    "Figure 9 (p8, image at 300 dpi)", "Figure 10 (p8, image at 300 dpi)", "Figure 11 (p8, image)",
+    "Figure 12 (p19, image)", "Figure 13 (p19, image)", "Figure 14 (p20, image)", "Figure 15 (p21, image)",
+    "Figure 16 (p21, image)", "Figure 17 (p22, image)", "Figure 18 (p22, image)", "Figure 19 (p23, image)",
+    "Figure 20 (p24, image)", "Figure 21 (p24, image)", "Figure 22 (p25, image)", "Figure 23 (p25, image)",
+    "Figure 24 (p26, image)", "Figure 25 (p26, image)", "Figure 26 (p27, image)", "Figure 27 (p28, image)",
+    "Figure 28 (p29, image)", "Figure 29 (p30, image)", "Figure 30 (p31, image)", "Figure 31 (p31, image)",
+    "Figure 32 (p31, image)"
+  ],
+  "code": {
+    "repo": "https://github.com/aashiqmuhamed/refusalbench",
+    "commit": "ff92b1b8467fe8eb3ba782850cc74b91a050c0ce",
+    "license": "Apache-2.0 (LICENSE file)",
+    "files_read": [
+      {"path": "refusalbench/naturalquestions/run_models.py", "lines": 889},
+      {"path": "refusalbench/naturalquestions/run_models_all.py", "lines": 888, "note": "read as a line diff against run_models.py; the differences are the released-dataset field mapping and provenance columns"},
+      {"path": "refusalbench/naturalquestions/extract_metrics_final.py", "lines": 510, "note": "lines 1-160 (NQ metrics), 323-457 (scaling, thinking and SFT vs DPO analysis), 857-1071 (per-class and per-intensity breakdowns)"},
+      {"path": "README.md", "lines": 328},
+      {"path": "requirements.txt", "lines": 28},
+      {"path": "refusalbench/naturalquestions/config_template.py", "lines": 25}
+    ]
+  },
+  "data": {
+    "repo": "https://huggingface.co/datasets/aashiqmuhamed/RefusalBench-NQ",
+    "revision": "b3684f805563e6ce465e7e9b055b840a48f519c2",
+    "license": "apache-2.0 (dataset card)",
+    "file": "refusalbench-nq.jsonl",
+    "sha256": "d1bddaec4fdb7e0e2e7bf9a520ef104c3758800fc16769ac6e34baef0d90d1ed",
+    "rows": 1600
+  },
+  "excluded": [
+    {"path": "refusalbench/naturalquestions/generate_perturbations.py", "reason": "benchmark construction; the released 1,600 rows are used as is"},
+    {"path": "refusalbench/naturalquestions/verify_all.py", "reason": "benchmark construction (verifier calls to paid APIs)"},
+    {"path": "refusalbench/naturalquestions/filter_data.py", "reason": "benchmark construction"},
+    {"path": "refusalbench/naturalquestions/filter_all_2.py", "reason": "benchmark construction"},
+    {"path": "refusalbench/naturalquestions/filter_stratified.py", "reason": "benchmark construction (stratified sampling of verified items)"},
+    {"path": "refusalbench/naturalquestions/prompt_guidelines.py", "reason": "lever catalogue for generation; the paper's Appendix K table was read instead"},
+    {"path": "refusalbench/naturalquestions/extract_metrics_final.py (lines 161-322, 458-856, 1072-1904)", "reason": "calibration, generator-verifier pass rates, GaRAGe metrics and plotting, none reproduced"},
+    {"path": "refusalbench/garage/", "reason": "RefusalBench-GaRAGe is not reproduced (CC-BY-NC-4.0 data, multi-document RAF judge)"},
+    {"path": "LICENSE", "reason": "header read (Apache License 2.0); standard license text not re-read"}
+  ],
+  "open_questions": [
+    "Section 4.2 says DPO gives refusal improvements 'across all scales', but Figure 10 labels the 1B refusal gap -4.0% (DPO about 0.05, SFT about 0.09). Which is correct?",
+    "Table 3 lists only OLMo-2 DPO checkpoints. The SFT checkpoints behind Figure 10 are not named; the released alignment code names OLMo-1 pairs ('OLMo-7B-SFT', 'OLMo-7B-0424-DPO-preferred').",
+    "Appendix G reports bootstrap standard errors from 1,000 resamples without naming the unit. The 1,600 rows share 100 source questions, so a row-level bootstrap would understate the error.",
+    "The paper's evaluation prompt (Appendix I.1.3) ends with a 'Precedence Order for Refusal' list. The released run_models.py and run_models_all.py prompts do not contain that list. Which prompt produced the reported numbers?",
+    "Appendix J says open models used temperature 1.0 and top_p 1.0, and the judge ran at the same defaults; each model appears to be evaluated once, so run-to-run variance is unreported.",
+    "The released file has 17 groups of rows with identical perturbed_query and perturbed_context (36 rows in total, 19 beyond the first copy). One group carries two different gold labels (ANSWER_CORRECTLY from a GranularityMismatch LOW item and REFUSE_INFO_MISSING_IN_CONTEXT from a MissingInfo MEDIUM item), so no reply can be correct on both.",
+    "Figure 2 shows class-by-intensity cells from 69 to 94 rows; the exact balance is by generator (400 each), not by the 18 strata.",
+    "Does a model's refusal accuracy depend on which generator wrote the item, after holding source question, class and intensity fixed? The paper does not report this."
+  ]
+}

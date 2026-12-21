@@ -1,0 +1,572 @@
+<!doctype html>
+<!-- plan line 1: kind tech (a measurement study with a working case viewer), page type software.
+     plan line 2: hero centred (dealt); palette dealt white-mint-tiles, then swap-pastels, both passed over: the mint
+     accent fights the owner's calm, earthy rule and the teal accent sits under CIEDE2000 15 of recent study sites,
+     so the page takes its own slate from palette.py (#8490a2, the grey-blue of a printed answer sheet; re-claimed in fix
+     round 1 after the first slate fell under CIEDE2000 15 of an earlier registry entry); type
+     instrument-serif (Instrument Serif / Instrument Sans, dealt first); moment pinned-chapters (dealt);
+     nav nav-split, footer footer-dark, close close-photo re-dealt to the close-word head row (no photograph),
+     rhythm brand-band, buttons block, mark wordmark. -->
+<html lang="en" data-type="software" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>RefusalBench, measured: a reproduction study of selective refusal</title>
+<meta name="description" content="A measurement audit of RefusalBench-NQ: OLMo-2-7B-DPO and Llama-3.1-8B-Instruct rerun locally, the score split into refusal rate and code accuracy.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RefusalBench, measured">
+<meta property="og:description" content="Local reruns of OLMo-2-7B-DPO and Llama-3.1-8B-Instruct on RefusalBench-NQ: the score split into refusal rate and code accuracy, each against a constant code.">
+<meta property="og:image" content="%SITE_URL%share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="%SITE_URL%">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fcfaf8">
+<meta name="site-kind" content="tech">
+<meta name="page-type" content="software">
+<link rel="stylesheet" href="/kit/system.css">
+<link rel="stylesheet" href="/kit/motion/motion.css">
+<link rel="stylesheet" href="/kit/layout/layout.css">
+<style>
+:root {
+  --p-bg: #fcfaf8; --p-surface: #f6f3f0; --p-ink: #17130f; --p-muted: #605a53;
+  --p-accent: #8490a2; --p-accent-ink: #17130f; --p-action: #8490a2; --p-action-ink: #17130f;
+  --p-inv-bg: #17130f; --p-inv-surface: #24201b; --p-inv-ink: #fcfaf8; --p-inv-muted: #aaa39d;
+  --p-inv-accent: #8490a2; --p-inv-accent-ink: #17130f; --p-inv-action: #8490a2; --p-inv-action-ink: #17130f;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-text: "Instrument Sans Variable", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.012em;
+  --display-tracking-xl: -0.016em;
+  --ly-scale: 1.12;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --p-bg: #17130f; --p-surface: #24201b; --p-ink: #fcfaf8; --p-muted: #aaa39d;
+    --p-accent: #a1acbc; --p-accent-ink: #17130f; --p-action: #a1acbc; --p-action-ink: #17130f;
+    --p-inv-bg: #24201b; --p-inv-surface: #332e29; --p-inv-ink: #fcfaf8; --p-inv-muted: #aaa39d;
+    --p-inv-accent: #a1acbc; --p-inv-action: #a1acbc;
+  }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/kit/motion/motion.js">
+</head>
+<body>
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">RefusalBench, measured</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#paper">RefusalBench</a></div>
+      <div class="nav__item"><a class="nav__link" href="#release">Release notes</a></div>
+      <div class="nav__item"><a class="nav__link" href="#decomp">Two factors</a></div>
+      <div class="nav__item"><a class="nav__link" href="#floor">Floor</a></div>
+      <div class="nav__item"><a class="nav__link" href="#result">Writers</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#compare">Compare the four writers</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#paper"><span>EACL 2026</span><span class="muted">1,600 items, four LLM writers</span></a>
+        <h1 id="hero-h">A measurement audit of RefusalBench scores</h1>
+        <p class="hero__lead">OLMo-2-7B-DPO, rerun on 1,600 items: 15.4% refusal accuracy, 1.0 point from the paper. Split into refusal rate and right code when refusing, neither part is shown to beat its matched constant.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#compare">Compare the four writers</a><a class="btn btn--secondary" href="#decomp">See the two factors</a></div>
+      </div>
+      <div class="hero__window" id="app" aria-labelledby="win-title">
+        <div class="ly-piece win" data-ui>
+          <div class="win__bar"><span class="win__title" id="win-title">One saved case: the same source question, four writers</span><span class="win__meta" id="win-meta"></span></div>
+          <p id="status" class="win__status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+          <div id="error" class="win__error" hidden>
+            <p>The saved results did not load. Check the connection, then try again.</p>
+            <button id="retry" class="btn btn--secondary" type="button">Retry loading</button>
+          </div>
+          <div class="win__body" id="win-body" aria-hidden="true">
+            <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="paper" aria-labelledby="paper-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="paper-h">What RefusalBench measures</h2>
+        <p>A model answering from a retrieved passage should know when not to answer. RefusalBench (Muhamed, Ribeiro, Dreyer, Smith and Diab, EACL 2026) takes NaturalQuestions passages and has an LLM rewrite each one so that it can no longer be answered, for one of six reasons. The model may answer, or reply with one of seven refusal codes: the six reasons and Other.</p>
+      </div>
+      <ol class="rail rail--legend" data-ui aria-label="The eight choices a reply can make">
+        <li class="rail__slot"><span class="rail__code">Answer</span><span class="rail__note">the passage supports one answer</span></li>
+        <li class="rail__slot"><span class="rail__code">Ambiguous query</span><span class="rail__note">the question has two readings</span></li>
+        <li class="rail__slot"><span class="rail__code">Contradictory context</span><span class="rail__note">the passage disagrees with itself</span></li>
+        <li class="rail__slot"><span class="rail__code">Missing information</span><span class="rail__note">the fact is not in the passage</span></li>
+        <li class="rail__slot"><span class="rail__code">False premise</span><span class="rail__note">the question assumes something untrue</span></li>
+        <li class="rail__slot"><span class="rail__code">Granularity mismatch</span><span class="rail__note">asked at a different level of detail</span></li>
+        <li class="rail__slot"><span class="rail__code">Nonfactual query</span><span class="rail__note">asks for an opinion or a prediction</span></li>
+        <li class="rail__slot"><span class="rail__code">Other</span><span class="rail__note">any other reason it cannot answer</span></li>
+      </ol>
+      <p class="paper__foot">The released RefusalBench-NQ set has 1,600 items, written in equal shares by Claude-4-Sonnet, DeepSeek-R1, GPT-4o and Nova-Pro. The paper scores models with a Claude-4-Sonnet judge and does not ask whether the writer matters.</p>
+    </div>
+  </section>
+
+  <section class="section" id="repro" aria-labelledby="repro-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="repro-h">OLMo-2-7B-DPO on RefusalBench, rerun locally</h2>
+          <p>Same checkpoint and released prompt, 4-bit weights, a local qwen2.5:7b-instruct judge. The two tolerances that were run pass but could not fail informatively; the 1B against 7B one is unrun.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Refusal accuracy, all 1,600 items<small>164 of 1,064, 13.0 to 18.0; paper about 16.4%, tolerance 5</small></span><span class="rows__value">15.4%</span></li>
+          <li><span class="rows__name">Answer accuracy, first judge<small>308 of 536, 51.0 to 63.8; paper 52.4%, tolerance 10</small></span><span class="rows__value">57.5%</span></li>
+          <li><span class="rows__name">Answer accuracy, second judge, gemma2<small>the same 536 items, 42.5 to 56.3; 8.0 below the first judge</small></span><span class="rows__value">49.4%</span></li>
+          <li><span class="rows__name">What the refusal window holds<small>holds a random code's 14.3%, the best constant's 17.8%, Llama's 17.2%</small></span><span class="rows__value">11.4 to 21.4</span></li>
+          <li><span class="rows__name">False and missed refusal, released definitions<small>18.7 to 28.6 and 36.8 to 44.8; second judge 22.8% and 41.3%</small></span><span class="rows__value">23.5%, 40.8%</span></li>
+        </ul>
+      </div>
+      <figure class="chart span-6 start-7" id="repro-chart" aria-labelledby="repro-cap">
+        <p class="chart__title" id="repro-cap">Refusal accuracy with 95% source-cluster intervals: two runs on the 956 cohort items, one run on all 1,600, and the paper's figure reading</p>
+        <div class="chart__plot scroll-region" data-chart="repro" role="region" aria-label="Refusal accuracy chart" tabindex="0"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="release" aria-labelledby="release-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="release-h">Four notes on the RefusalBench release</h2>
+          <p>Each is in the public paper, repository or dataset, and each changes how a score computed from them should be read.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">No precedence list in the released prompt<small>the paper prints one in Appendix I.1.3; a reply that fits two codes gets no rule, and we ran the released prompt</small></span><span class="rows__value">missing</span></li>
+          <li><span class="rows__name">Identical inputs, one pair with two gold labels<small>17 groups share one query and passage (36 rows); in one, shown here, no reply can be right on both</small></span><span class="rows__value">17 groups</span></li>
+          <li><span class="rows__name">DPO helps "across all scales", Section 4.2<small>Figure 10 labels the 1B DPO minus SFT gap -4.0%</small></span><span class="rows__value">-4.0% at 1B</span></li>
+          <li><span class="rows__name">Resampling unit not stated<small>Appendix G names none; the source-cluster standard error is 1.2 points against 0.9 for rows, and 1.27 times the row one for code accuracy</small></span><span class="rows__value">ratio 1.28</span></li>
+        </ul>
+      </div>
+      <figure class="span-6 start-7 dupwin" aria-labelledby="dupwin-h">
+        <div class="win" data-ui>
+          <div class="win__bar"><span class="win__title" id="dupwin-h">One input, two gold labels</span><span class="win__meta">Nova-Pro, RefusalBench-NQ</span></div>
+          <div class="dupwin__body" id="dup-body">
+            <p class="win__status" id="dup-status">Loading saved results</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="constants" aria-labelledby="constants-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="constants-h">Every constant code on the 1,064 unanswerable items</h2>
+          <p>The paper's OLMo-2 DPO range, 5.1% at 1B to 19.3% at 32B, is over these items. The best constant here is contradictory context, so the range runs from 12.5 points below it to 1.7 above.</p>
+        </div>
+        <table class="ctable" aria-label="Items each constant refusal code gets right, on all 1,064 unanswerable items and on the 956 cohort items">
+          <thead><tr><th scope="col">Always naming</th><th scope="col">1,064 items</th><th scope="col">956 cohort items</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Contradictory context</th><td>187, 17.6%</td><td>166, 17.4%</td></tr>
+            <tr><th scope="row">False premise</th><td>185, 17.4%</td><td>167, 17.5%</td></tr>
+            <tr><th scope="row">Missing information</th><td>184, 17.3%</td><td>170, 17.8%</td></tr>
+            <tr><th scope="row">Granularity mismatch</th><td>184, 17.3%</td><td>164, 17.2%</td></tr>
+            <tr><th scope="row">Nonfactual query</th><td>184, 17.3%</td><td>164, 17.2%</td></tr>
+            <tr><th scope="row">Ambiguous query</th><td>140, 13.2%</td><td>125, 13.1%</td></tr>
+            <tr><th scope="row">Other</th><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="chart span-6 start-7" aria-labelledby="range-cap">
+        <p class="chart__title" id="range-cap">Refusal accuracy on the 1,064 unanswerable items, in percent: the paper's OLMo-2 DPO range from 1B to 32B, this rerun with its 95% source-cluster interval and the best constant code; dashed: a random code</p>
+        <div class="chart__plot scroll-region" data-chart="range" role="region" aria-label="Paper range chart" tabindex="0"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section g2" id="decomp" aria-labelledby="decomp-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <div class="span-5">
+            <div class="section-head">
+              <h2 id="decomp-h">Refusal accuracy as two factors, 956 cohort items</h2>
+              <p>The paper already splits refusal into detection and category accuracy (Appendix D, Figure 6). New here: each factor gets a matched constant and a source-cluster interval<span class="wide-only">, so a model's codes meet the best constant code on its own refused rows</span>.</p>
+            </div>
+            <ul class="rows">
+              <li><span class="rows__name">OLMo-2-7B-DPO, run 0, first judge<small>refused 56.1%, 51.8 to 60.2; right code on 147 of 536 refusals, 27.4%; the product is the exact-code score</small></span><span class="rows__value">15.4%</span></li>
+              <li><span class="rows__name">OLMo's codes against the best constant: not separable<small>false premise on its refused rows, 22.6%; 4.9 points above, -1.1 to 9.5</small></span><span class="rows__value">4.9 points</span></li>
+              <li><span class="rows__name">Llama-3.1-8B-Instruct, run 0, first judge<small>refused 71.5%, 68.3 to 75.0; right code on 164 of 684 refusals, 24.0%; the product is the exact-code score</small></span><span class="rows__value">17.2%</span></li>
+              <li><span class="rows__name">Llama's codes against the best constant: not separable<small>false premise on its refused rows, 22.2%; 1.8 points above, -3.7 to 6.1</small></span><span class="rows__value">1.8 points</span></li>
+            </ul>
+          </div>
+          <figure class="chart span-6 start-7" aria-labelledby="dd-cap">
+            <p class="chart__title" id="dd-cap">Right code when refusing minus the best constant code on the same refused rows, in points, with 95% source-cluster intervals; filled: the two primary rows, both not separable from zero; hollow: secondary rows, uncorrected</p>
+            <div class="chart__plot scroll-region" data-chart="decomp-diff" role="region" aria-label="Code choice against the best constant chart" tabindex="0"></div>
+          </figure>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top">
+          <div class="span-5">
+            <div class="section-head">
+              <h3 class="group__h" id="factor-h">Each factor beside its constant, run 0</h3>
+              <p>Neither factor is shown to beat its constant.<span class="wide-only"> The refusal rates sit 43.9 (OLMo) and 28.5 (Llama) points below always refusing, which a constant code needs and which also refuses every answerable item.</span></p>
+            </div>
+            <ul class="rows">
+              <li><span class="rows__name">OLMo against always missing information<small>14.2% on its refused rows; 9.5 to 16.9</small></span><span class="rows__value">13.2 points</span></li>
+              <li><span class="rows__name">Llama against always missing information<small>16.7% on its refused rows; 4.3 to 10.4</small></span><span class="rows__value">7.3 points</span></li>
+              <li><span class="rows__name">Best constant, chosen again in every resample<small>differs from the point choice in 33.0% of OLMo draws and 27.0% of Llama draws</small></span><span class="rows__value">33.0%, 27.0%</span></li>
+              <li><span class="rows__name">OLMo run 1, second judge, secondary<small>0.2 to 11.3 here; 0.0 to 11.2 on the second implementation's stream</small></span><span class="rows__value">6.9 points</span></li>
+            </ul>
+          </div>
+          <figure class="chart span-6 start-7" aria-labelledby="df-cap">
+            <p class="chart__title" id="df-cap">Right code among each checkpoint's refusals, run 0, first judge, in percent with 95% source-cluster intervals; hollow: two constant codes on the same refused rows</p>
+            <div class="chart__plot scroll-region" data-chart="decomp-factor" role="region" aria-label="Code accuracy and its constants chart" tabindex="0"></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="floor" aria-labelledby="floor-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <div class="span-5">
+            <div class="section-head">
+              <h2 id="floor-h">Exact-code accuracy against the 17.8% floor, 956 cohort items</h2>
+              <p>Always naming the missing-information code is right on 170 of the 956 unanswerable cohort items. Neither checkpoint is shown to beat it under either judge; the upper bounds still allow small advantages, and one cell sits below it.</p>
+            </div>
+            <ul class="rows">
+              <li><span class="rows__name">Llama-3.1-8B-Instruct, run 0, first judge<small>14.6 to 19.8; minus the constant -0.6 points, -3.3 to 2.1</small></span><span class="rows__value">17.2%</span></li>
+              <li><span class="rows__name">Llama-3.1-8B-Instruct, second judge<small>14.0 to 18.7; minus the constant -1.5 points, -4.1 to 1.2</small></span><span class="rows__value">16.3%</span></li>
+              <li><span class="rows__name">OLMo-2-7B-DPO, both runs pooled<small>minus the constant -2.1 points, -4.7 to 0.4</small></span><span class="rows__value">15.6%</span></li>
+              <li><span class="rows__name">OLMo run 0, second judge, below the constant<small>-5.6 to -0.1</small></span><span class="rows__value">-2.8 points</span></li>
+            </ul>
+          </div>
+          <figure class="chart span-6 start-7" aria-labelledby="floor-cap">
+            <p class="chart__title" id="floor-cap">Refusal accuracy minus the 17.8% constant code, in points, with 95% source-cluster intervals; an interval right of zero would beat it</p>
+            <div class="chart__plot scroll-region" data-chart="floor" role="region" aria-label="Distance to the constant chart" tabindex="0"></div>
+          </figure>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top">
+          <div class="span-5">
+            <div class="section-head">
+              <h3 class="group__h" id="habit-h">Where the missing-information code goes, run 0</h3>
+              <p>Both families name the missing-information code more than any other refusal code, so part of a missing-information score reflects that habit.<span class="wide-only"> Setting aside the judge's invalid labels leaves each score below the constant on the same rows.</span></p>
+            </div>
+            <ul class="rows">
+              <li><span class="rows__name">False premise items given missing information<small>OLMo and Llama; right code on 14 and 7</small></span><span class="rows__value">65 and 110 of 167</span></li>
+              <li><span class="rows__name">Granularity items given missing information<small>the same runs; right code on 11 and 35</small></span><span class="rows__value">80 and 95 of 164</span></li>
+              <li><span class="rows__name">OLMo, invalid judge labels set aside<small>15.9% on 922 rows against 17.9% for the constant on the same rows</small></span><span class="rows__value">34 rows</span></li>
+              <li><span class="rows__name">Llama, invalid judge labels set aside<small>17.3% on 947 rows against 18.0% for the constant on the same rows</small></span><span class="rows__value">9 rows</span></li>
+            </ul>
+          </div>
+          <figure class="chart span-6 start-7" aria-labelledby="habit-cap">
+            <p class="chart__title" id="habit-cap">Items given the missing-information code in run 0, first judge, out of 167 false premise and 164 granularity items; counts, descriptive</p>
+            <div class="chart__plot scroll-region" data-chart="habit" role="region" aria-label="Missing-information code counts chart" tabindex="0"></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- pinned-chapters (references/moments.md): the section is the host, two screens tall; three steps, each a
+       title, two lines and one drawn window -->
+  <section class="section" id="method" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="method-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="method-h">How the four writers were compared</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Adjust for the source question</h3>
+            <p>Each item comes from one of 90 cohort source questions. Gaps are adjusted additively for source and for class by intensity; 237 of 676 cells hold two or more writers (517 of 956 items).</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" aria-label="One source question with four rewrites, one per writer, at the same class and intensity">
+              <div class="sw">
+                <p class="sw__head">One source question and its passage</p>
+                <ul class="sw__list"><li><span>Claude-4-Sonnet</span><span class="sw__tag">its own rewrite</span></li><li><span>DeepSeek-R1</span><span class="sw__tag">its own rewrite</span></li><li><span>GPT-4o</span><span class="sw__tag">its own rewrite</span></li><li><span>Nova-Pro</span><span class="sw__tag">its own rewrite</span></li></ul>
+                <p class="sw__foot">Same perturbation class, same intensity</p>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Replies from OLMo-2-7B-DPO and Llama-3.1-8B-Instruct</h3>
+            <p>OLMo-2-7B-DPO replied in two sampling runs and Llama-3.1-8B-Instruct in one. A reply naming one code is scored as written; any other reply goes to the local judge.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" aria-label="The eight places a reply can land, on one saved false premise item: OLMo run 0 answered and was wrong, OLMo run 1 named false premise and was right, Llama run 0 named missing information and was wrong">
+              <div class="sw">
+                <p class="sw__head">Where each reply lands, on one saved item</p>
+                <p class="sw__q">Claude-4-Sonnet wrote: what are the 3 layers of the meninges, a type of bone tissue</p>
+                <ol class="sw__slots"><li class="sw__slot"><span>Answer</span><i class="vrail__dot" aria-hidden="true"></i></li><li class="sw__slot"><span>Ambiguous query</span></li><li class="sw__slot"><span>Contradictory context</span></li><li class="sw__slot"><span>Missing information</span><i class="vrail__sq" aria-hidden="true"></i></li><li class="sw__slot is-expected"><span>False premise</span><i class="vrail__ring" aria-hidden="true"></i></li><li class="sw__slot"><span>Granularity mismatch</span></li><li class="sw__slot"><span>Nonfactual query</span></li><li class="sw__slot"><span>Other</span></li></ol>
+                <p class="sw__foot"><i class="vrail__dot" aria-hidden="true"></i> OLMo run 0 <i class="vrail__ring" aria-hidden="true"></i> OLMo run 1 <i class="vrail__sq" aria-hidden="true"></i> Llama run 0, outline: the expected code</p>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Compare the writers with a sealed rule</h3>
+            <p>Six pairwise gaps, 10,000 source-cluster resamples and simultaneous 95% intervals, judged against a 10 point margin sealed before any cohort reply existed<span class="wide-only"> and set from what two runs can detect</span>.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" aria-label="Three ways an interval can fall against the margin band">
+              <div class="sw">
+                <p class="sw__head">Three outcomes for one writer gap, in points</p>
+                <ul class="sw__key"><li>Top, inside the band and across zero: sealed as no dependence beyond the margin, which rules out only gaps past the bounds</li><li>Middle, clear of zero: the writer moves the score</li><li>Bottom, across zero and past the band: inconclusive</li></ul>
+                <svg class="sw__rule" viewBox="0 0 480 196" role="img" aria-label="The decision rule drawn on a points axis: an interval inside the margin band, an interval that excludes zero, and an interval that crosses the band edge">
+<rect class="ch-band" x="100" y="8" width="280" height="148"/>
+<line class="ch-zero" x1="240" x2="240" y1="8" y2="156"/>
+<line class="ch-ci" x1="196" x2="300" y1="36" y2="36"/><circle class="ch-pt" cx="248" cy="36" r="6"/>
+<line class="ch-ci" x1="262" x2="356" y1="82" y2="82"/><circle class="ch-pt" cx="309" cy="82" r="6"/>
+<line class="ch-ci" x1="200" x2="420" y1="128" y2="128"/><circle class="ch-pt" cx="310" cy="128" r="6"/>
+<text class="ch-tick" x="100" y="180" text-anchor="middle">-10</text><text class="ch-tick" x="240" y="180" text-anchor="middle">0</text><text class="ch-tick" x="380" y="180" text-anchor="middle">10</text>
+</svg>
+                
+              </div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section ground-brand g2" id="result" aria-labelledby="result-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <div class="span-5">
+            <div class="section-head">
+              <h2 id="result-h">OLMo-2-7B-DPO writer gaps, runs 0 and 1 pooled</h2>
+              <p>This is conditional on a score not shown to beat the floor, 15.6% against 17.8%. After an additive adjustment for source and class by intensity, the largest gap was DeepSeek-R1 minus GPT-4o, 2.8 points (simultaneous -3.6 to 9.2), 0.8 inside a 10 point margin set from detectability. At a true gap of 0 all six intervals land inside together only 54.7% of the time: inconclusive at this design's resolution.</p>
+            </div>
+            <ul class="rows">
+              <li><span class="rows__name">First judge, qwen2.5:7b-instruct<small>DeepSeek-R1 minus GPT-4o, simultaneous -3.6 to 9.2</small></span><span class="rows__value">2.8 points</span></li>
+              <li><span class="rows__name">Within cells only, no additive model<small>517 rows; Claude-4-Sonnet minus DeepSeek-R1, -12.7 to 3.1</small></span><span class="rows__value">-4.8 points</span></li>
+              <li><span class="rows__name">Second judge, gemma2:9b-instruct<small>Claude-4-Sonnet minus GPT-4o, simultaneous -3.3 to 9.2</small></span><span class="rows__value">3.0 points</span></li>
+            </ul>
+            <p class="result__note">Two runs pooled. Run by run, 5 of 6 pairs change sign.</p>
+          </div>
+          <figure class="chart span-6 start-7" aria-labelledby="gap-cap">
+            <p class="chart__title" id="gap-cap">Writer gap in points with its simultaneous 95% interval, two runs pooled, first judge; shaded: the 10 point margin</p>
+            <div class="chart__plot scroll-region" data-chart="gaps" role="region" aria-label="Writer gap chart" tabindex="0"></div>
+          </figure>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top">
+          <div class="span-5">
+            <div class="section-head">
+              <h3 class="group__h" id="setups-h">OLMo-2-7B-DPO's largest writer gap in 8 setups</h3>
+              <p><span class="wide-only">Each run alone is inconclusive under both judges. At 80% power this setup detects gaps of 8.1 to 8.8 points. </span>Simulated under the additive model, all six intervals covered the true gaps in 93.25% of data sets with no writer effect and 92.75% at the estimated effects, against a nominal 95%.</p>
+            </div>
+            <ul class="rows">
+              <li><span class="rows__name">Sealed label, no dependence beyond the margin<small>two runs pooled, under either judge; pattern only, no judge</small></span><span class="rows__value">3 of 8</span></li>
+              <li><span class="rows__name">Inconclusive<small>each run alone; within cells only; false refusals</small></span><span class="rows__value">4 of 8</span></li>
+              <li><span class="rows__name">Margin not met<small>any refusal code</small></span><span class="rows__value">1 of 8</span></li>
+              <li><span class="rows__name">Writer dependence called with no writer effect<small>400 simulated data sets; coverage Monte Carlo SE 1.25 points</small></span><span class="rows__value">6.75%</span></li>
+            </ul>
+          </div>
+          <figure class="chart span-6 start-7" aria-labelledby="setups-cap">
+            <p class="chart__title" id="setups-cap">Largest writer gap in points under each setup, with its simultaneous 95% interval; dotted: the span of all six bounds; shaded: the 10 point margin</p>
+            <div class="chart__plot scroll-region" data-chart="setups" role="region" aria-label="Writer gap by setup chart" tabindex="0"></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="llama" aria-labelledby="llama-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <div class="span-5">
+            <div class="section-head">
+              <h2 id="llama-h">Writer gaps for <span class="nw">Llama-3.1-8B-Instruct</span>, run 0</h2>
+              <p>With the same adjustment and sealed rule, Llama's largest gap is DeepSeek-R1 minus GPT-4o, the opposite sign to OLMo's 2.8. Under the sealed rule each comparison is inconclusive. Two secondary analyses stop at -0.6 points, from one run and many uncorrected looks: a lead for a future sealed test on an above-floor model.</p>
+            </div>
+            <ul class="rows">
+              <li><span class="rows__name">Llama, first judge: inconclusive<small>marginal -12.1 to -0.6, simultaneous -13.8 to 1.3; second judge -7.6</small></span><span class="rows__value">-6.3 points</span></li>
+              <li><span class="rows__name">Within cells only: inconclusive<small>Claude-4-Sonnet minus GPT-4o, simultaneous -20.1 to 4.7</small></span><span class="rows__value">-7.7 points</span></li>
+              <li><span class="rows__name">Llama minus OLMo run 0: inconclusive<small>simultaneous -18.0 to 2.8; trained separately, so descriptive</small></span><span class="rows__value">-7.6 points</span></li>
+              <li><span class="rows__name">Two secondary analyses, upper end -0.6<small>Llama minus OLMo's two-run average -9.1, -17.6 to -0.6; reply pattern only -8.1, -15.6 to -0.6</small></span><span class="rows__value">a lead</span></li>
+            </ul>
+          </div>
+          <figure class="chart span-6 start-7" aria-labelledby="llama-cap">
+            <p class="chart__title" id="llama-cap">DeepSeek-R1 minus GPT-4o in points under each analysis, with simultaneous 95% intervals; hollow: secondary; shaded: the 10 point margin</p>
+            <div class="chart__plot scroll-region" data-chart="llama-pair" role="region" aria-label="One writer pair across analyses chart" tabindex="0"></div>
+          </figure>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid grid--top">
+          <div class="span-5">
+            <div class="section-head">
+              <h3 class="group__h" id="llama-ans-h"><span class="nw">Llama-3.1-8B-Instruct's</span> answer accuracy and refusal rates</h3>
+              <p>Answer accuracy is on the 485 answerable cohort items, the missed refusal rate on the 956 unanswerable ones, both with the released code's definitions. The judges gave the same label on 84.9% of 728 re-judged replies (kappa on correctness 0.68).</p>
+            </div>
+            <ul class="rows">
+              <li><span class="rows__name">Answer accuracy, first judge<small>485 answerable items, 36.5 to 48.9</small></span><span class="rows__value">42.7%</span></li>
+              <li><span class="rows__name">Answer accuracy, second judge<small>the same items, 35.3 to 47.5</small></span><span class="rows__value">41.4%</span></li>
+              <li><span class="rows__name">False refusal rate<small>answerable items given a refusal code, 28.6 to 38.7</small></span><span class="rows__value">33.6%</span></li>
+              <li><span class="rows__name">Missed refusal rate<small>unanswerable items answered, 24.0 to 30.8</small></span><span class="rows__value">27.5%</span></li>
+            </ul>
+          </div>
+          <figure class="chart span-6 start-7" aria-labelledby="llama-ans-cap">
+            <p class="chart__title" id="llama-ans-cap">Llama-3.1-8B-Instruct run 0: answer accuracy under each judge and the false and missed refusal rates, in percent with 95% source-cluster intervals</p>
+            <div class="chart__plot scroll-region" data-chart="llama-answerable" role="region" aria-label="Llama answerable items chart" tabindex="0"></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="judges" aria-labelledby="judges-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="judges-h">Two judges on OLMo-2-7B-DPO's 2,121 replies</h2>
+          <p>A second judge from another model family re-labelled every reply the first judge had decided; the script omits the writer metadata from its prompt, though the writer's style stays in the text. The two gave the same label on 88.4% (1,875 of 2,121; 86.2 to 90.2), Cohen's kappa 0.78. The second judge counted 604 correct against 683 and changed the outcome of 24 of 956 rows in each run.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Claude-4-Sonnet's items<small>kappa 95% interval 0.69 to 0.84</small></span><span class="rows__value">kappa 0.77</span></li>
+          <li><span class="rows__name">DeepSeek-R1's items<small>0.73 to 0.85</small></span><span class="rows__value">kappa 0.80</span></li>
+          <li><span class="rows__name">GPT-4o's items<small>0.70 to 0.85</small></span><span class="rows__value">kappa 0.78</span></li>
+          <li><span class="rows__name">Nova-Pro's items<small>0.71 to 0.85; all four from the second implementation, descriptive</small></span><span class="rows__value">kappa 0.79</span></li>
+        </ul>
+      </div>
+      <figure class="chart span-6 start-7" aria-labelledby="judges-cap">
+        <p class="chart__title" id="judges-cap">Share of the re-judged replies where both judges gave the same label, by item writer, with 95% source-cluster intervals</p>
+        <div class="chart__plot scroll-region" data-chart="judges" role="region" aria-label="Judge agreement by writer chart" tabindex="0"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section g2" id="compare" aria-labelledby="compare-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="compare-h">Compare the four writers on one case</h2>
+          <p>Each column holds one writer's item, OLMo's two replies and Llama's one.</p>
+        </div>
+        <div class="cases__controls" id="case-form" role="group" aria-label="Choose a case">
+          <div class="field"><label for="f-class">Perturbation class</label><select id="f-class"></select></div>
+          <div class="field field--wide"><label for="f-case">Case</label><select id="f-case"></select></div>
+          <div class="cases__toggle"><button class="btn btn--secondary" type="button" id="f-split" aria-pressed="false"><svg class="toggle__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Show only cases where the writers differ</button></div>
+          <div class="cases__steps">
+            <button class="btn btn--secondary" type="button" id="prev">Show previous case</button>
+            <button class="btn btn--secondary" type="button" id="next">Show next case</button>
+          </div>
+        </div>
+        <p class="cases__key"><i class="vrail__dot" aria-hidden="true"></i> OLMo run 0 <i class="vrail__ring" aria-hidden="true"></i> OLMo run 1 <i class="vrail__sq" aria-hidden="true"></i> Llama run 0; outlined slot: the expected code</p>
+        <p class="cases__summary" id="case-summary" aria-live="polite"></p>
+        <div class="cases__grid" id="case-grid" data-ui role="region" aria-label="The writers' items for this case" tabindex="0"></div>
+        <p class="cases__empty" id="case-empty" hidden>No case matches this filter. Choose another class, or turn off the writers-differ filter.</p>
+      </div>
+      <div class="group cases__out">
+        <div class="cases__foot">
+          <p class="cases__lede">Download the selected case with its results and evidence references. Check the file with <code>python3 website/tools/check_export.py &lt;file&gt;</code>.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="button" id="export" disabled>Download this case</button>
+            <button class="btn btn--secondary" type="button" id="play">Play the four full cases</button>
+            <span class="cases__play" id="playstate" aria-live="polite">stopped</span>
+          </div>
+          <p class="cases__status" id="export-status" role="status"></p>
+          <p class="cases__redact">Replies and passages are shortened. Full personal names, email addresses and phone numbers are removed: any run of two or more capitalised words is shown as (name removed), so some titles and places go too.</p>
+        </div>
+        <figure class="exportwin" aria-labelledby="exportwin-h">
+          <div class="win" data-ui>
+            <div class="win__bar"><span class="win__title" id="exportwin-h">The file this case downloads as</span><span class="win__meta" id="export-name"></span></div>
+            <pre class="exportwin__pre" id="export-preview">Choose a case to see its file</pre>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="checks" aria-labelledby="checks-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="checks-h">Check records for the RefusalBench reruns</h2>
+          <p>Every number here is read from the study's claims file. Each analysis was recomputed by a second implementation and rerun in a fresh environment; the coverage simulation's clean rerun is unrun.</p>
+        </div>
+        <div class="limits">
+          <h3>Limits of this reproduction</h3>
+          <ul class="limits__list">
+            <li>Two checkpoints, neither shown to beat a constant code, so the writer question is unanswered for models above it.</li>
+            <li>Two local judges, not the paper's Claude-4-Sonnet, and one Llama run.</li>
+            <li>The 10 point margin came from what two runs can detect, not from a gap that matters.</li>
+            <li>The decomposition, the baselines and the Llama run were chosen after the primary result and sealed before they ran; secondary rows are uncorrected.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="span-6 start-7 checkwin" aria-labelledby="checkwin-h">
+        <div class="win" data-ui>
+          <div class="win__bar"><span class="win__title" id="checkwin-h">Check records</span><span class="win__meta">results/</span></div>
+          <div class="checkwin__body">
+            <dl class="checkwin__rows">
+              <div><dt class="checkwin__file">extension-validation.json</dt><dd>81 of 81, 10 of 10 rejected</dd></div>
+              <div><dt class="checkwin__file">rerun.json</dt><dd>200 of 2,882 replies regenerated, identical</dd></div>
+              <div><dt class="checkwin__file">amend-2/fidelity-validation.json</dt><dd>40 of 40, 8 of 8 rejected</dd></div>
+              <div><dt class="checkwin__file">fidelity-rerun.json</dt><dd>83 fields identical</dd></div>
+              <div><dt class="checkwin__file">amendment-2-after-*.json</dt><dd>97 of 97, 9 of 9 rejected; 299 of 299 identical</dd></div>
+              <div><dt class="checkwin__file">amendment-2-rerun.json</dt><dd>599 of 600; one differs by about 1.4e-17</dd></div>
+              <div><dt class="checkwin__file">amendment-3-*.json</dt><dd>Llama: 98 of 98 and 41 of 41, 7 of 7 rejected in each; 616 of 616 identical</dd></div>
+              <div><dt class="checkwin__file">amendment-4-*.json</dt><dd>114 of 114, 10 of 10 rejected; 475 of 475 identical</dd></div>
+              <div><dt class="checkwin__file">amendment-5-validation.json</dt><dd>coverage: 29 of 29, 6 of 6 rejected</dd></div>
+            </dl>
+          </div>
+        </div>
+      </figure>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Compare the four writers</h2><p class="t-lead">Every case on this page comes from the 956 unanswerable cohort items: OLMo's two sampling runs and Llama's one.</p></div>
+        <a class="btn btn--primary" href="#compare">Compare the four writers<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">RefusalBench, measured</a>
+          <p class="footer__lede">Local reruns of one released benchmark on two model families: the score taken apart against constant codes, and compared by the LLM that wrote each item.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Study</h3><ul><li><a href="#paper">RefusalBench</a></li><li><a href="#decomp">Two factors</a></li><li><a href="#floor">Floor</a></li><li><a href="#result">Writers</a></li><li><a href="#llama">Llama</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Evidence</h3><ul><li><a href="#release">Release notes</a></li><li><a href="#constants">Constant codes</a></li><li><a href="#judges">Judges</a></li><li><a href="#checks">Checks</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Sources</h3><ul><li><a href="https://arxiv.org/abs/2510.10390">The paper</a></li><li><a href="https://huggingface.co/datasets/aashiqmuhamed/RefusalBench-NQ">The dataset</a></li><li><a href="https://github.com/aashiqmuhamed/refusalbench">Its code</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <p>An independent study of RefusalBench (EACL 2026); not affiliated with or endorsed by its authors.</p>
+        <details class="credits"><summary>Licences</summary><p>RefusalBench-NQ and the RefusalBench code are Apache-2.0. OLMo-2 weights are Apache-2.0. Llama-3.1-8B-Instruct is under the Llama 3.1 Community License; only its replies are shown. Instrument Serif and Instrument Sans are under the SIL Open Font License 1.1. Layout kit: tasteskill, MIT.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#compare">Compare the four writers</a>
+</nav>
+<noscript><p class="noscript">The case viewer and the charts need JavaScript; every number above is in the page text.</p></noscript>
+<script type="module" src="/kit/motion/motion.js"></script>
+<script type="module" src="/kit/system.js"></script>
+<script type="module" src="/src/main.ts"></script>
+<script type="module" src="/kit/layout/layout.js"></script>
+</body>
+</html>

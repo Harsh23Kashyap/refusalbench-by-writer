@@ -1,0 +1,3 @@
+{"n_resamples": 10000, "resampling_stream": 0, "margin": 0.1, "fidelity": ["full_1600_summary", "inputs", "slice_summary", "verdict"], "judge_agreement": ["all", "per_generator"], "second_judge_primary": ["per_run_contrast", "pooled_contrast", "refusal_accuracy"]}
+
+--- stderr ---

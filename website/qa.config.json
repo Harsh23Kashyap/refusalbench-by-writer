@@ -1,0 +1,164 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": [
+    "refusalbench-prefs"
+  ],
+  "steps": [
+    {
+      "name": "choose the false premise class",
+      "actions": [
+        {
+          "select": [
+            "#f-class",
+            "P-FalsePremise"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#case-summary",
+            "False premise at"
+          ]
+        },
+        {
+          "count": [
+            "#prev[disabled]",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "show the next case",
+      "actions": [
+        {
+          "click": "#next"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#case-summary",
+            "False premise at"
+          ]
+        },
+        {
+          "count": [
+            "#prev[disabled]",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open one writer's passage and reply",
+      "actions": [
+        {
+          "click": "#case-grid .wcol__toggle"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#case-grid .wcol__more:not([hidden]) .wcol__ctx"
+        }
+      ]
+    },
+    {
+      "name": "keep only cases where the writers differ",
+      "actions": [
+        {
+          "click": "#f-split"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#case-grid .wcol"
+        }
+      ]
+    },
+    {
+      "name": "pick a case from the list",
+      "actions": [
+        {
+          "select": [
+            "#f-class",
+            ""
+          ]
+        },
+        {
+          "wait": 200
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#case-summary",
+            "Llama right in run 0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "manual class selection pauses playback and stays selected",
+      "actions": [
+        {
+          "click": "#play"
+        },
+        {
+          "select": [
+            "#f-class",
+            "P-FalsePremise"
+          ]
+        },
+        {
+          "wait": 3300
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#playstate",
+            "paused"
+          ]
+        },
+        {
+          "text": [
+            "#case-summary",
+            "False premise at"
+          ]
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "reducedExpect": [
+      {
+        "hidden": "#play"
+      }
+    ],
+    "play": "#play",
+    "pausedExpect": [
+      {
+        "text": [
+          "#playstate",
+          "paused"
+        ]
+      }
+    ]
+  },
+  "export": {
+    "trigger": "#export",
+    "checker": "python3 website/tools/check_export.py {file}"
+  },
+  "colorSchemes": [
+    "dark"
+  ],
+  "expand": [
+    "details"
+  ],
+  "minTabStops": 5
+}

@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "./validate/validate_amend2_after.py", line 576, in <module>
+    main()
+  File "./validate/validate_amend2_after.py", line 530, in main
+    rec = recompute(d, chk, rng)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "./validate/validate_amend2_after.py", line 420, in recompute
+    c = fe_contrast(yy, gU, sU, tU, rng)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./validate/validate_amend2_after.py", line 143, in fe_contrast
+    boot[b] = fe_gaps(y[i], gen[i], r, strat[i])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./validate/validate_amend2_after.py", line 124, in fe_gaps
+    beta = np.linalg.lstsq(X, y, rcond=None)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./environment/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 2516, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./environment/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 116, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares

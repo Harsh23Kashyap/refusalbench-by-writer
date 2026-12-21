@@ -1,0 +1,9 @@
+{
+ "compared": "results/amend-5/coverage.json vs results/rerun-amend5/coverage.json, every leaf except timing fields",
+ "fields": 56,
+ "n_differences": 0,
+ "differences": [],
+ "matched": true,
+ "environment": "fresh venv rerun/env-fix3 built from environment/uv.lock via prt heavy",
+ "by": "orchestrator, 13 Dec"
+}
