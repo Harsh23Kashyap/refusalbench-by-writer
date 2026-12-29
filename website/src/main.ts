@@ -83,7 +83,7 @@ async function start(): Promise<void> {
     status.hidden = true;
     errorBox.hidden = false;
     const dup = document.querySelector<HTMLElement>("#dup-status");
-    if (dup) dup.textContent = "The saved results did not load. Use Retry loading at the top of the page.";
+    if (dup) dup.textContent = "The saved results could not load. Use Retry loading at the top of the page.";
   }
 }
 

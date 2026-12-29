@@ -7,3 +7,5 @@ Workstation paths are replaced with relative paths. RELEASE_COPY_PROVENANCE.json
 The dataset is separately licensed Apache-2.0. Fetch the revision and verify the SHA-256 in environment/README.md, then set REFUSALBENCH_DATASET to that file for website build and projection checks. The external dataset hash is still required to match the historical validation input.
 
 Private outreach, contact records and working design notes are excluded. Historical QA reports describe their recorded versions; current publication QA is recorded separately. The coverage simulation's clean rerun remains unrun.
+
+Humanizer review: clarified page headings, evidence labels and loading instructions without changing numerical claims. Active case playback now pauses when reduced motion is enabled. Build/projection used the exact locally retained dataset through REFUSALBENCH_DATASET; no new model inference or statistical study was run. Targeted browser and export checks are recorded separately.

@@ -159,7 +159,7 @@ export function initCases(data: StudyData): void {
     if (playing) { pb.pause(); return; }
     pb.reset(); pb.play();
   });
-  const syncMotion = () => { play.hidden = reducedMotion.matches; if (reducedMotion.matches) playState.textContent = ""; };
+  const syncMotion = () => { play.hidden = reducedMotion.matches; if (reducedMotion.matches) { pb.pause(); playState.textContent = ""; } };
   reducedMotion.addEventListener("change", syncMotion);
   syncMotion();
 

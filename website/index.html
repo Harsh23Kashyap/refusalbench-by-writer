@@ -81,7 +81,7 @@
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
         <a class="pill" href="#paper"><span>EACL 2026</span><span class="muted">1,600 items, four LLM writers</span></a>
-        <h1 id="hero-h">A measurement audit of RefusalBench scores</h1>
+        <h1 id="hero-h">What do RefusalBench scores tell us?</h1>
         <p class="hero__lead">OLMo-2-7B-DPO, rerun on 1,600 items: 15.4% refusal accuracy, 1.0 point from the paper. Split into refusal rate and right code when refusing, neither part is shown to beat its matched constant.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#compare">Compare the four writers</a><a class="btn btn--secondary" href="#decomp">See the two factors</a></div>
       </div>
@@ -90,7 +90,7 @@
           <div class="win__bar"><span class="win__title" id="win-title">One saved case: the same source question, four writers</span><span class="win__meta" id="win-meta"></span></div>
           <p id="status" class="win__status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
           <div id="error" class="win__error" hidden>
-            <p>The saved results did not load. Check the connection, then try again.</p>
+            <p>The saved results could not load. Check your connection and try again.</p>
             <button id="retry" class="btn btn--secondary" type="button">Retry loading</button>
           </div>
           <div class="win__body" id="win-body" aria-hidden="true">
@@ -148,7 +148,7 @@
       <div class="span-5">
         <div class="section-head">
           <h2 id="release-h">Four notes on the RefusalBench release</h2>
-          <p>Each is in the public paper, repository or dataset, and each changes how a score computed from them should be read.</p>
+          <p>These details in the released paper, repository and dataset affect how the scores should be interpreted.</p>
         </div>
         <ul class="rows">
           <li><span class="rows__name">No precedence list in the released prompt<small>the paper prints one in Appendix I.1.3; a reply that fits two codes gets no rule, and we ran the released prompt</small></span><span class="rows__value">missing</span></li>
@@ -290,7 +290,7 @@
   <section class="section" id="method" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="method-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
-        <h2 id="method-h">How the four writers were compared</h2>
+        <h2 id="method-h">How we compared the four writers</h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
             <h3>Adjust for the source question</h3>
@@ -316,7 +316,7 @@
             </figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Compare the writers with a sealed rule</h3>
+            <h3>Apply the comparison rule fixed before the run</h3>
             <p>Six pairwise gaps, 10,000 source-cluster resamples and simultaneous 95% intervals, judged against a 10 point margin sealed before any cohort reply existed<span class="wide-only"> and set from what two runs can detect</span>.</p>
             <figure class="mo-pc__visual mo-pc__visual--lit" aria-label="Three ways an interval can fall against the margin band">
               <div class="sw">
@@ -485,8 +485,8 @@
         </div>
         <figure class="exportwin" aria-labelledby="exportwin-h">
           <div class="win" data-ui>
-            <div class="win__bar"><span class="win__title" id="exportwin-h">The file this case downloads as</span><span class="win__meta" id="export-name"></span></div>
-            <pre class="exportwin__pre" id="export-preview">Choose a case to see its file</pre>
+            <div class="win__bar"><span class="win__title" id="exportwin-h">Preview the case download</span><span class="win__meta" id="export-name"></span></div>
+            <pre class="exportwin__pre" id="export-preview">Choose a case to preview its download</pre>
           </div>
         </figure>
       </div>
@@ -498,8 +498,8 @@
       <div class="grid grid--top">
       <div class="span-5">
         <div class="section-head">
-          <h2 id="checks-h">Check records for the RefusalBench reruns</h2>
-          <p>Every number here is read from the study's claims file. Each analysis was recomputed by a second implementation and rerun in a fresh environment; the coverage simulation's clean rerun is unrun.</p>
+          <h2 id="checks-h">Evidence from the RefusalBench reruns</h2>
+          <p>The numbers come from the study's claims file. A second implementation recomputed each analysis, and each was rerun in a fresh environment. The coverage simulation has not had a clean rerun.</p>
         </div>
         <div class="limits">
           <h3>Limits of this reproduction</h3>
