@@ -14,3 +14,7 @@ REFUSALBENCH_DATASET=/absolute/path/refusalbench-nq.jsonl npm run check
 ```
 
 The site builder still checks that file against the original validation hashes. This override only relocates the dataset for the website; the sealed research loader and scientific runners retain their original paths. The site emits no sitemap and remains noindex.
+
+## Public viewer build
+
+See [PUBLIC_BUILD.md](PUBLIC_BUILD.md) for the saved-viewer build and the separate research regeneration commands.
