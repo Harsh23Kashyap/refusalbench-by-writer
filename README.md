@@ -2,6 +2,8 @@
 
 [Open the website](https://harsh-refusalbench-measurement.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/refusalbench-by-writer)
 
+[Saved reply-routing check](SAVED_REPLY_ROUTING.md)
+
 **Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md) · [Release notes](SOURCE_RELEASE_NOTES.md)
 
 An independent local study of RefusalBench (Muhamed, Ribeiro, Dreyer, Smith and Diab, "RefusalBench: Generative Evaluation of Selective Refusal in Grounded Language Models", EACL 2026, arXiv:2510.10390). RefusalBench-NQ holds 1,600 items built from 100 NaturalQuestions sources (1,064 unanswerable, 536 answerable); each of Claude-4-Sonnet, DeepSeek-R1, GPT-4o and Nova-Pro wrote 400 of them. This study set out to ask whether an evaluated model's refusal accuracy changes with the LLM that wrote the item, after an additive adjustment for the source question and the perturbation class by intensity. On two checkpoints not shown to beat a constant code that question stays unanswered, so the note leads with what the audit of the score found.
