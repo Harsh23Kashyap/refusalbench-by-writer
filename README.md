@@ -72,7 +72,7 @@ cd website && npm ci && npm run build && npm run check && npm run preview
 - authored diagnostic: findings/diagnostics.py, results/findings/diagnostics.json (written after the sealed analysis)
 - locally QA checked: the website (qa/qa-report.json)
 - unrun: tier 2 (7B SFT, 1B DPO, 1B SFT), runs 2 and 3, the 1B against 7B ordering tolerance, a human hand check of the judges, and the next design: an above-floor model (Qwen2.5-14B, 4-bit) screened on the development slice, several sampling runs, DeepSeek-R1 minus GPT-4o as its single pre-specified contrast (more than a day of laptop time)
-- awaiting deployment: the website
+- Public website: [interactive study](https://harsh-refusalbench-measurement.dhruv249983.chatgpt.site)
 
 ## Limits
 
